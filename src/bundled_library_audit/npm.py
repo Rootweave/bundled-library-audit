@@ -111,7 +111,7 @@ def scan_node_modules(root: str | os.PathLike[str]) -> Scan:
             for key, ver in sorted(versions.items()) if isinstance(versions, dict) else []:
                 if key in _SKIP or not isinstance(ver, str) or not _VERSION.match(ver) or not _VERSION.match(str(key)):
                     continue
-                found.append(Bundled(name, version, str(manifest), Found(SHARP_NAMES.get(key, key), ver, "the package's versions.json")))
+                found.append(Bundled(name, version, str(manifest), Found(SHARP_NAMES.get(str(key), str(key)), ver, "the package's versions.json")))
             result.bundled.extend(found)
             continue
         for dirpath, dirnames, filenames in os.walk(pkg):

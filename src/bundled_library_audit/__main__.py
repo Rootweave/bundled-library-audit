@@ -11,6 +11,7 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from typing import Any
 
 from .jar import scan_jar
 from .npm import scan_node_modules
@@ -50,9 +51,9 @@ def main(argv: list[str] | None = None) -> int:
     sites = [a for a in args if not a.endswith(".whl") and not a.lower().endswith(".jar")]
     # A directory of JARs (no Python or npm installation in it): its JARs.
     for s in list(sites):
-        d = Path(s)
-        if d.is_dir() and d.name != "node_modules" and not (d / "node_modules").is_dir() and not any(d.glob("*.dist-info")):
-            found_jars = sorted(str(j) for j in d.rglob("*") if j.suffix.lower() == ".jar" and j.is_file())
+        sd = Path(s)
+        if sd.is_dir() and sd.name != "node_modules" and not (sd / "node_modules").is_dir() and not any(sd.glob("*.dist-info")):
+            found_jars = sorted(str(j) for j in sd.rglob("*") if j.suffix.lower() == ".jar" and j.is_file())
             if found_jars:
                 jars += found_jars
                 sites.remove(s)
@@ -104,7 +105,7 @@ def main(argv: list[str] | None = None) -> int:
                 warnings.append("no installed distributions (*.dist-info) found in " + (", ".join(sites) if sites else "the environment") + ": nothing was scanned")
     for w in warnings:
         print(f"bundled-library-audit: warning: {w}", file=sys.stderr)
-    rows = []
+    rows: list[dict[str, Any]] = []
     for b in bundled:
         image = build_image(b.found.library, b.found.version, b.path, static=b.found.evidence.endswith("(statically linked)")) if b.found.version else None
         vulns = affected(b.found.library, b.found.version) if b.found.version and image is None else []
@@ -121,7 +122,7 @@ def main(argv: list[str] | None = None) -> int:
     else:
         # One line per distribution, library and version (a library's files: libssl and libcrypto, one per platform in
         # a JAR); --json lists every file.
-        groups: dict[tuple, list[dict]] = {}
+        groups: dict[tuple[Any, ...], list[dict[str, Any]]] = {}
         for r in rows:
             key = (r["distribution"].lower(), r["distribution"], r["distribution_version"], r["library"], r["version"] or "", tuple(r["vulnerabilities"]), r["build_image"] or "", r["vulnerability_data"])
             groups.setdefault(key, []).append(r)

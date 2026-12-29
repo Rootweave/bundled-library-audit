@@ -16,7 +16,8 @@ import re
 from dataclasses import dataclass
 from functools import cache
 from importlib import resources
-from typing import IO, Callable
+from typing import IO, Any
+from collections.abc import Callable
 
 __all__ = ["Found", "LIBRARIES", "STATIC", "identify", "identify_stream", "is_extension_module", "library_of", "static_libraries", "static_libraries_stream"]
 
@@ -180,7 +181,7 @@ _TABLE_STEMS = {"libwebp": "libwebp", "freetype": "libfreetype", "zeromq": "libz
 
 
 @cache
-def _tables() -> dict[str, dict[str, list[str]]]:
+def _tables() -> dict[str, dict[str, Any]]:
     return json.loads(resources.files(__package__).joinpath("data/sonames.json").read_text("utf-8"))
 
 
@@ -215,7 +216,8 @@ def identify_stream(filename: str, f: IO[bytes] | None, budget: list[int] | None
 
 def sqlite_release(source_id: str) -> str | None:
     """The SQLite release of a source id's check-in (its first 10 hex digits), or None if not a release's."""
-    return _tables().get("sqlite-source-id", {}).get(source_id[:10])
+    release = _tables().get("sqlite-source-id", {}).get(source_id[:10])
+    return release if isinstance(release, str) else None
 
 
 def _identified(filename: str, lib: _Library, numbers: str | None, m: re.Match[bytes] | None) -> Found:
@@ -281,11 +283,11 @@ def static_libraries_stream(f: IO[bytes], budget: list[int] | None = None) -> li
 
 def _static(matches: list[re.Match[bytes] | None]) -> list[Found]:
     out = []
-    for (name, _), m in zip(STATIC, matches):
+    for (name, _), m in zip(STATIC, matches, strict=True):
         if not m:
             continue
         version: str | None = m.group(1).decode("ascii")
-        if name == "sqlite":
+        if name == "sqlite" and version is not None:
             version = sqlite_release(version)
             if version is None:
                 continue  # a date and hash that is not a SQLite release's check-in

@@ -110,7 +110,7 @@ def scan_wheel(wheel: str | os.PathLike[str] | IO[bytes], contents: Iterable[str
         if meta is not None:
             with z.open(meta) as f:
                 dist, version = _metadata(f.read(min(meta.file_size, SMALL)).decode("utf-8", "replace"))
-        out = []
+        out: list[Bundled] = []
         budget_noted = False
         for info in infos:
             n = info.filename
@@ -224,9 +224,9 @@ def scan_environment(paths: Iterable[str] | None = None) -> Scan:
                                 found.append(Bundled(name, version, str(path), x))
                 except (OSError, ValueError) as e:
                     result.warnings.append(f"{site / rel}: not read ({e})")
-                    named = library_of(rel)
-                    if named is not None:
-                        found.append(Bundled(name, version, str(site / rel), identify_stream(rel, None)))
+                    named_only = identify_stream(rel, None)
+                    if named_only is not None:
+                        found.append(Bundled(name, version, str(site / rel), named_only))
         result.bundled.extend(_siblings(found))
     if budget[0] <= 0:
         result.warnings.append(f"stopped reading after {BUDGET} bytes; some files were not searched")

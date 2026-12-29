@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import re
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 
 from . import __version__
 from .vulns import cpe_product, data_info
@@ -55,7 +55,7 @@ def to_cyclonedx(rows: list[dict]) -> dict:
         "serialNumber": f"urn:uuid:{uuid.uuid4()}",
         "version": 1,
         "metadata": {
-            "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "timestamp": datetime.now(UTC).isoformat(timespec="seconds"),
             "tools": {"components": [{"type": "application", "name": "bundled-library-audit", "version": __version__}]},
             "properties": [{"name": "bundled-library-audit:data-built", "value": str(info["built"])}],
         },
