@@ -1,6 +1,12 @@
 # bundled-library-audit
 
-**Not released yet** (a first release is being prepared; nothing is on PyPI yet).
+Version 0.1; the command's output, the JSON fields and the API may still
+change in 0.x. The vulnerability data in each release is as of its build
+(the CycloneDX output records the date).
+
+```
+pipx install bundled-library-audit        # or: pip install bundled-library-audit
+```
 
 Finds the native libraries bundled in installed Python wheels (or wheel
 files), npm packages and Java archives, and the browsers that Playwright and
