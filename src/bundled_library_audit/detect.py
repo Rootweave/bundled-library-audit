@@ -11,8 +11,11 @@ None: not guessed.
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass
+from functools import cache
+from importlib import resources
 from typing import Callable
 
 __all__ = ["Found", "LIBRARIES", "STATIC", "identify", "is_extension_module", "library_of", "static_libraries"]
@@ -121,6 +124,25 @@ def library_of(filename: str) -> tuple[_Library, str | None] | None:
     return None
 
 
+# Libraries whose main file's shared library version maps to releases by a table (data/sonames.json, from the
+# libtool version-info at each upstream release tag: scripts/soname-tables.py): library -> its main file's stem.
+_TABLE_STEMS = {"libwebp": "libwebp", "freetype": "libfreetype"}
+
+
+@cache
+def _tables() -> dict[str, dict[str, list[str]]]:
+    return json.loads(resources.files(__package__).joinpath("data/sonames.json").read_text("utf-8"))
+
+
+def _stem(filename: str) -> str | None:
+    base = filename.replace("\\", "/").rsplit("/", 1)[-1]
+    for pattern in (_ELF, _MACHO, _PE):
+        m = pattern.match(base)
+        if m:
+            return m.group("stem")
+    return None
+
+
 def identify(filename: str, data: bytes | None = None) -> Found | None:
     """The library a bundled file is and its version (from ``data``, the file's contents, where it says), or None."""
     named = library_of(filename)
@@ -132,6 +154,12 @@ def identify(filename: str, data: bytes | None = None) -> Found | None:
         if m:
             version = m.group(1).decode("ascii")
             return Found(lib.name, version, "version string")
+    if numbers is not None and _TABLE_STEMS.get(lib.name) == _stem(filename):
+        releases = _tables().get(lib.name, {}).get(numbers)
+        if releases is not None and len(releases) == 1:
+            return Found(lib.name, releases[0], f"shared library version {numbers} (release table)")
+        if releases:
+            return Found(lib.name, None, f"shared library version {numbers}: one of {', '.join(releases)}")
     if numbers is not None and lib.soname is not None:
         version = lib.soname(numbers)
         if version is not None:

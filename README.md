@@ -40,9 +40,12 @@ libavcodec but not the bundled OpenSSL, libwebp or libpq.
   strings checked against real bundled copies (OpenSSL, libpng, libtiff,
   libjpeg-turbo, Kerberos, FFmpeg, curl) or from shared library numbers where
   they are the release (zstd, Brotli, xz, OpenJPEG, Little CMS, HarfBuzz,
-  GEOS, SQLite). Libraries whose files do not say their release (libwebp,
-  FreeType, libpq, OpenLDAP, ...) are reported with an unknown version, not
-  a guessed one. Statically linked copies are found by version strings
+  GEOS, SQLite), or from release tables where a library numbers its shared
+  library independently (libwebp, FreeType: the libtool version-info at each
+  upstream release tag, `scripts/soname-tables.py`; Pillow 10.0.0's
+  `libwebp.so.7.1.7` is libwebp 1.3.1, affected by CVE-2023-4863). Libraries
+  whose files do not say their release (libpq, OpenLDAP, ...) are reported
+  with an unknown version, not a guessed one. Statically linked copies are found by version strings
   specific enough to count (OpenSSL with its release date, as in
   cryptography's `_rust.abi3.so`; zlib's copyright line).
 - Known vulnerabilities: OpenSSL and curl from the CVE records these
@@ -66,9 +69,7 @@ opencv-python-headless 5.1.0.95: openssl 1.1.1w (libcrypto-5d91a9a8.so.1.1) - 34
 (the manylinux2014 x86_64 wheel)
 ```
 
-Planned next: release tables for libraries that number their shared
-libraries independently (libwebp, FreeType), vulnerability data for the other
-bundled libraries, more statically linked libraries (libxml2 in lxml), and OSV
+Planned next: more statically linked libraries (libxml2 in lxml), and OSV
 records under the Python package (for example, the opencv-python-headless
 versions whose binary wheels bundle OpenSSL 1.1.1w), so that existing
 scanners see them without changes; these have to say which wheels

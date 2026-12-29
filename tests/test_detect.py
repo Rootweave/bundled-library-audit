@@ -40,9 +40,9 @@ def test_shared_library_versions(name: str, library: str, version: str) -> None:
 
 
 @pytest.mark.parametrize(("name", "library"), [
-    # Sonames numbered independently of releases: not guessed.
-    ("Pillow.libs/libwebp-74f033ac.so.7.1.7", "libwebp"),
-    ("Pillow.libs/libfreetype-aaad44f2.so.6.20.0", "freetype"),
+    # Sonames numbered independently of releases, not in the release table: not guessed.
+    ("x.libs/libwebp-74f033ac.so.7.99.1", "libwebp"),
+    ("x.libs/libwebpmux-45add3a6.so.3.0.12", "libwebp"),
     ("shapely.libs/libgeos_c-ac38a227.so.1.20.5", "geos"),
     ("psycopg2_binary.libs/libpq-a17e3caa.so.5.17", "libpq"),
     ("x.libs/libsqlite3-12345678.so.0.8.6", "sqlite"),
@@ -72,3 +72,14 @@ def test_static() -> None:
     assert static_libraries(b"\x00OpenSSL 3's legacy provider\x00") == []
     assert is_extension_module("cryptography/hazmat/bindings/_rust.abi3.so") and is_extension_module("x/_m.cp312-win_amd64.pyd")
     assert not is_extension_module("demo.libs/libcrypto-5d91a9a8.so.3") and not is_extension_module("x/__init__.py")
+
+
+def test_release_tables() -> None:
+    # Pillow 10.0.0 bundled libwebp 1.3.1 (CVE-2023-4863) and FreeType 2.13.1.
+    webp = identify("Pillow.libs/libwebp-74f033ac.so.7.1.7", b"")
+    ft = identify("Pillow.libs/libfreetype-aaad44f2.so.6.20.0", b"")
+    assert webp is not None and (webp.library, webp.version) == ("libwebp", "1.3.1")
+    assert ft is not None and (ft.library, ft.version) == ("freetype", "2.13.1")
+    # The table is for the main file only.
+    mux = identify("Pillow.libs/libwebpmux-45add3a6.so.3.0.12", b"")
+    assert mux is not None and mux.version is None

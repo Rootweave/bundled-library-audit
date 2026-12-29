@@ -15,7 +15,7 @@ def test_cli_wheel(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
         z.writestr("demo.libs/libwebp-74f033ac.so.7.1.7", b"\x00")
     assert main([str(wheel)]) == 1
     out = capsys.readouterr().out
-    assert "demo 1.0: openssl 1.1.1w (libcrypto-5d91a9a8.so.1.1) - 3" in out and "libwebp ? (libwebp-74f033ac.so.7.1.7) - version unknown" in out
+    assert "demo 1.0: openssl 1.1.1w (libcrypto-5d91a9a8.so.1.1) - 3" in out and "libwebp 1.3.1 (libwebp-74f033ac.so.7.1.7) - 1 known vulnerabilities: CVE-2023-4863" in out
     assert main(["--json", str(wheel)]) == 1
     rows = json.loads(capsys.readouterr().out)
     assert {r["library"] for r in rows} == {"openssl", "libwebp"}

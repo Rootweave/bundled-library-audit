@@ -20,7 +20,7 @@ def test_scan_wheel(tmp_path: Path) -> None:
     found = {(b.distribution, b.distribution_version, b.path, b.found.library, b.found.version) for b in scan_wheel(wheel)}
     assert found == {
         ("demo", "1.0", "demo.libs/libcrypto-5d91a9a8.so.1.1", "openssl", "1.1.1w"),
-        ("demo", "1.0", "demo.libs/libwebp-74f033ac.so.7.1.7", "libwebp", None),
+        ("demo", "1.0", "demo.libs/libwebp-74f033ac.so.7.1.7", "libwebp", "1.3.1"),
     }
 
 
@@ -34,7 +34,7 @@ def test_scan_environment(tmp_path: Path) -> None:
     (site / "stray.libs").mkdir()
     (site / "stray.libs/libssl-12345678.so.3").write_bytes(b"OpenSSL 3.0.1 x")
     found = sorted((b.distribution, b.found.library, b.found.version) for b in scan_environment([str(site), str(site)]))
-    assert found == [("demo", "libwebp", None), ("demo", "openssl", "1.1.1w")]
+    assert found == [("demo", "libwebp", "1.3.1"), ("demo", "openssl", "1.1.1w")]
 
 
 def test_siblings_share_a_version(tmp_path: Path) -> None:
