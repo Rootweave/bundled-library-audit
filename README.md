@@ -74,8 +74,20 @@ scanners see them without changes; these have to say which wheels
 (platforms) are affected, since releases bundle different library versions
 per platform.
 
-Precision of the version detection and of the NVD-derived data has not been
-measured yet; it will be before a release.
+How good is NVD's data for libraries? Measured where the library's own CNA
+writes ranges (`scripts/nvd-vs-cna.py`, 2026-12-29), on each release version
+of the library and the CVEs both sources have:
+
+- OpenSSL: NVD's "affected" decisions agree with the OpenSSL CNA's in 93.9%
+  (precision) and cover 99.1% of them (recall); NVD has configurations for
+  144 of the CNA's 160 CVEs.
+- curl: precision 97.3%, recall 96.0%; NVD has configurations for 65 of the
+  CNA's 108 CVEs.
+
+So the NVD-based libraries miss a share of recent CVEs (NVD's analysis
+backlog), and are mostly right about the versions of those NVD analysed. The
+precision of the version detection has not been measured yet; it will be
+before a release.
 
 Why, who needs it, and what exists today:
 [notes on the gap](https://github.com/Rootweave/bundled-library-audit/blob/main/docs/why.md).
