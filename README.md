@@ -80,7 +80,9 @@ JSON fields: `distribution`, `distribution_version`, `path`, `library`,
   as in cryptography's `_rust.abi3.so`; zlib's copyright line; libpng,
   libtiff and libjpeg-turbo with their dates, as in Pillow's Windows wheels).
 - Versions from version strings in the files (OpenSSL, libpng, libtiff,
-  libjpeg-turbo, Kerberos, FFmpeg, curl, Qt, HDF5, bzip2), from shared library
+  libjpeg-turbo, Kerberos, FFmpeg, curl, Qt, HDF5, bzip2; SQLite's source id,
+  mapped to its release by sqlite.org's release chronology, also in
+  statically linked copies), from shared library
   numbers or file names where they are the release (zstd, Brotli, xz,
   OpenJPEG, Little CMS, HarfBuzz, GEOS, SQLite, zlib, libheif, OpenBLAS), or
   from release tables where a library numbers its shared library

@@ -147,3 +147,14 @@ def test_ambiguous_release_table() -> None:
     # dav1d's soname 7.0.0 is that of several releases: no version, the candidates in the evidence.
     found = identify("opencv_python.libs/libdav1d-e132294f.so.7.0.0", b"")
     assert found is not None and found.version is None and "one of" in found.evidence
+
+
+def test_sqlite_source_id() -> None:
+    from bundled_library_audit.detect import static_libraries
+    # sqlite-jdbc 3.45.1.0's libsqlitejdbc.so and pyproj's libsqlite3 (2026-12-29).
+    sid = b"2024-01-30 16:01:20 e876e51a0ed5c5b3126f52e532044363a014bc594cfefa87ffb5b82257cc467a"
+    assert [(f.library, f.version) for f in static_libraries(b"\x00" + sid + b"\x00")] == [("sqlite", "3.45.1")]
+    found = identify("pyproj.libs/libsqlite3-59ea7a87.so.0.8.6", b"\x002026-07-24 19:02:57 bf7c7f30031888f4e796e429ab3978879485813aaca6f641c7b33e4e09459bcc\x00")
+    assert found is not None and (found.version, found.evidence) == ("3.53.4", "source id")
+    # A date and hash that is no release's check-in: nothing.
+    assert static_libraries(b"\x002024-01-30 16:01:20 " + b"0" * 64 + b"\x00") == []

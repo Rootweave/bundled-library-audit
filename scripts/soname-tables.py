@@ -76,6 +76,16 @@ for lib, (repo, tag_re, path, extract) in TABLES.items():
             table.setdefault(so, []).append(release)
     result[lib] = {k: sorted(v, key=lambda x: [int(p) for p in x.split(".")]) for k, v in sorted(table.items())}
     print(lib, len(result[lib]), "shared library versions", file=sys.stderr)
+# SQLite: the source id compiled into every copy ("2024-01-30 16:01:20 e876e51a0e...") -> release, from sqlite.org's
+# release chronology (each release's check-in, as the first 10 hex digits).
+with urllib.request.urlopen("https://sqlite.org/chronology.html", timeout=60) as r:
+    page = r.read().decode("utf-8", "replace")
+rows = re.findall(r"timeline\?c=([0-9a-f]{10,})&y=ci'>\d{4}-\d\d-\d\d</a></td>\s*<td[^>]*><a href=\"releaselog/[^\"]+\">([\d.]+)</a>", page)
+if len(rows) < 200:
+    sys.exit(f"sqlite.org chronology: only {len(rows)} releases read")
+result["sqlite-source-id"] = {h[:10]: v for h, v in sorted(rows)}
+print("sqlite", len(rows), "releases", file=sys.stderr)
+
 with open(sys.argv[1], "w", encoding="utf-8") as f:
     json.dump(result, f, indent=1, sort_keys=True)
     f.write("\n")

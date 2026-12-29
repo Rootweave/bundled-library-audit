@@ -122,9 +122,10 @@ LIBRARIES: tuple[_Library, ...] = (
     # "requires libcurl 7.19.4" and the like.
     _Library("curl", ("libcurl",), re.compile(rb"libcurl(?:/(\d+\.\d+\.\d+)(?![\w.])| (\d+\.\d+\.\d+)\r?\n)")),
     _Library("expat", ("libexpat",)),
-    # Builds that number the shared library with the release (libsqlite3.so.3.53.4, pyproj's); libtool's default
+    # The source id compiled into every copy (mapped to the release by data/sonames.json's "sqlite-source-id"), or
+    # builds that number the shared library with the release (libsqlite3.so.3.53.4, pyproj's); libtool's default
     # numbering (libsqlite3.so.0.8.6) is not the release.
-    _Library("sqlite", ("libsqlite3",), None, lambda v: v if re.fullmatch(r"3\.\d+\.\d+", v) else None),
+    _Library("sqlite", ("libsqlite3",), re.compile(rb"\d{4}-\d\d-\d\d \d\d:\d\d:\d\d ([0-9a-f]{10})[0-9a-f]{30,54}"), lambda v: v if re.fullmatch(r"3\.\d+\.\d+", v) else None),
     _Library("openblas", ("libopenblas", "libscipy_openblas", "libscipy_openblas64_", "libopenblasp", "libopenblaso")),
     _Library("libpq", ("libpq",)),
     _Library("openldap", ("libldap", "liblber", "libldap_r")),
@@ -212,10 +213,19 @@ def identify_stream(filename: str, f: IO[bytes] | None, budget: list[int] | None
     return _identified(filename, lib, numbers, m)
 
 
+def sqlite_release(source_id: str) -> str | None:
+    """The SQLite release of a source id's check-in (its first 10 hex digits), or None if not a release's."""
+    return _tables().get("sqlite-source-id", {}).get(source_id[:10])
+
+
 def _identified(filename: str, lib: _Library, numbers: str | None, m: re.Match[bytes] | None) -> Found:
     if m:
         version = next(g for g in m.groups() if g is not None).decode("ascii")
-        return Found(lib.name, version, "version string")
+        if lib.name != "sqlite":
+            return Found(lib.name, version, "version string")
+        release = sqlite_release(version)
+        if release is not None:
+            return Found(lib.name, release, "source id")
     if numbers is not None and _TABLE_STEMS.get(lib.name) == _stem(filename):
         releases = _tables().get(lib.name, {}).get(numbers)
         if releases is not None and len(releases) == 1:
@@ -247,6 +257,8 @@ STATIC: tuple[tuple[str, re.Pattern[bytes]], ...] = (
     ("libtiff", re.compile(rb"LIBTIFF, Version (\d+\.\d+\.\d+)")),
     ("libjpeg-turbo", re.compile(rb"libjpeg-turbo version (\d+\.\d+\.\d+(?:\.\d+)?) \(build \d{8}\)")),
     ("curl", re.compile(rb"libcurl/(\d+\.\d+\.\d+)(?![\w.])")),
+    # SQLite's source id (the amalgamation linked into better-sqlite3, sqlite-jdbc, apsw, ...): see sqlite_release.
+    ("sqlite", re.compile(rb"\d{4}-\d\d-\d\d \d\d:\d\d:\d\d ([0-9a-f]{10})[0-9a-f]{30,54}")),
 )
 
 _EXTENSION = re.compile(r"\.(?:so|pyd|dylib|dll)(?:\.\d+)*$", re.I)
@@ -268,4 +280,14 @@ def static_libraries_stream(f: IO[bytes], budget: list[int] | None = None) -> li
 
 
 def _static(matches: list[re.Match[bytes] | None]) -> list[Found]:
-    return [Found(name, m.group(1).decode("ascii"), "version string (statically linked)") for (name, _), m in zip(STATIC, matches) if m]
+    out = []
+    for (name, _), m in zip(STATIC, matches):
+        if not m:
+            continue
+        version: str | None = m.group(1).decode("ascii")
+        if name == "sqlite":
+            version = sqlite_release(version)
+            if version is None:
+                continue  # a date and hash that is not a SQLite release's check-in
+        out.append(Found(name, version, "version string (statically linked)"))
+    return out
