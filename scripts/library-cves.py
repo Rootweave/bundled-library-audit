@@ -54,7 +54,8 @@ with zipfile.ZipFile(sys.argv[1]) as outer:
                     out[lib].append({"id": meta["cveId"], "published": meta.get("datePublished"), "summary": cna_c.get("title"), "ranges": ranges})
 for lib in out:
     out[lib].sort(key=lambda x: x["id"])
-# NVD: library -> CPE vendor:product pairs.
+# NVD: library -> CPE vendor:product pairs (products numbered with the library's releases: NVD's generic
+# mit:kerberos uses protocol-era versions like 4.0 and 5.0, so only mit:kerberos_5).
 NVD_PRODUCTS = {
     "libpng": ["libpng:libpng"], "libtiff": ["libtiff:libtiff"], "libjpeg-turbo": ["libjpeg-turbo:libjpeg-turbo"],
     "libwebp": ["webmproject:libwebp", "google:libwebp"], "freetype": ["freetype:freetype"],
@@ -62,7 +63,7 @@ NVD_PRODUCTS = {
     "sqlite": ["sqlite:sqlite"], "expat": ["libexpat_project:libexpat"], "zlib": ["zlib:zlib", "gnu:zlib"],
     "xz": ["tukaani:xz"], "zstd": ["facebook:zstandard"], "brotli": ["google:brotli"], "openjpeg": ["uclouvain:openjpeg"],
     "lcms2": ["littlecms:little_cms", "littlecms:lcms2"], "harfbuzz": ["harfbuzz_project:harfbuzz"], "ffmpeg": ["ffmpeg:ffmpeg"],
-    "geos": ["osgeo:geos"], "kerberos": ["mit:kerberos_5", "mit:kerberos"], "openldap": ["openldap:openldap"],
+    "geos": ["osgeo:geos"], "kerberos": ["mit:kerberos_5"], "openldap": ["openldap:openldap"],
     "libsodium": ["libsodium_project:libsodium"], "zeromq": ["zeromq:libzmq", "zeromq:zeromq"], "libavif": ["aomedia:libavif"],
     "aom": ["aomedia:aomedia", "aomedia:libaom"], "cyrus-sasl": ["cmu:cyrus-sasl"],
 }

@@ -9,7 +9,25 @@ from dataclasses import dataclass
 from functools import cache
 from importlib import resources
 
-__all__ = ["Vulnerability", "affected", "version_key"]
+__all__ = ["BUILD_IMAGE_VERSIONS", "Vulnerability", "affected", "build_image", "version_key"]
+
+# Library versions that the manylinux build images' distributions package (manylinux2014: CentOS 7; manylinux_2_28:
+# AlmaLinux 8; manylinux_2_34: AlmaLinux 9): auditwheel copies such a library from the image when a project links the
+# system's copy. Those distribution packages carry backported fixes that the upstream version number does not show,
+# so upstream vulnerabilities are not reported for them.
+BUILD_IMAGE_VERSIONS: dict[tuple[str, str], str] = {
+    ("kerberos", "1.15.1"): "CentOS 7 (manylinux2014)",
+    ("kerberos", "1.18.2"): "AlmaLinux 8 (manylinux_2_28)",
+    ("kerberos", "1.21.1"): "AlmaLinux 9 (manylinux_2_34)",
+    ("openssl", "1.0.2k"): "CentOS 7 (manylinux2014)",
+    ("openssl", "1.1.1k"): "AlmaLinux 8 (manylinux_2_28)",
+    ("openssl", "3.0.7"): "AlmaLinux 9 (manylinux_2_34)",
+}
+
+
+def build_image(library: str, version: str) -> str | None:
+    """The build image whose distribution packages this library version (backports possible), or None."""
+    return BUILD_IMAGE_VERSIONS.get((library, version))
 
 
 @dataclass(frozen=True)

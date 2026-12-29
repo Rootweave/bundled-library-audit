@@ -43,8 +43,17 @@ libavcodec but not the bundled OpenSSL, libwebp or libpq.
   GEOS, SQLite). Libraries whose files do not say their release (libwebp,
   FreeType, libpq, OpenLDAP, ...) are reported with an unknown version, not
   a guessed one.
-- Known vulnerabilities for OpenSSL and curl, from the CVE records that these
-  projects publish as their own CNAs (`scripts/library-cves.py`).
+- Known vulnerabilities: OpenSSL and curl from the CVE records these
+  projects publish as their own CNAs; 25 more libraries (libpng, libtiff,
+  libjpeg-turbo, libwebp, FreeType, libxml2, SQLite, expat, zlib, FFmpeg,
+  Kerberos, OpenLDAP, ...) from NVD's CPE configurations
+  (`scripts/library-cves.py`). NVD's analysis lags (its newest analysed
+  libwebp CVE is from 2023, libpng's from April 2026), and NVD often marks
+  FFmpeg CVEs as affecting every release up to the newest one at the time.
+- A library whose version is the one a manylinux build image's distribution
+  packages (Kerberos 1.15.1 is CentOS 7's) is reported as probably that
+  package, whose backported fixes its version number does not show, and is
+  not checked.
 - A command: `python -m bundled_library_audit [--json] [WHEEL | SITE-PACKAGES
   ...]` (default: the running interpreter's environment); exit status 1 if a
   bundled library has known vulnerabilities.
@@ -65,9 +74,8 @@ scanners see them without changes; these have to say which wheels
 (platforms) are affected, since releases bundle different library versions
 per platform.
 
-Limitations to keep in mind: a library copied from the build image (CentOS 7's
-Kerberos 1.15.1 in psycopg2-binary) carries that distribution's backported
-fixes, which its version number does not show.
+Precision of the version detection and of the NVD-derived data has not been
+measured yet; it will be before a release.
 
 Why, who needs it, and what exists today:
 [notes on the gap](https://github.com/Rootweave/bundled-library-audit/blob/main/docs/why.md).

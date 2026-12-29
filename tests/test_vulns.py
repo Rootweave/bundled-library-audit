@@ -20,3 +20,9 @@ def test_affected_curl() -> None:
     # CVE-2026-9546: 8.18.0 up to 8.20.1.
     ids = lambda v: {x.id for x in affected("curl", v)}  # noqa: E731
     assert "CVE-2026-9546" in ids("8.20.0") and "CVE-2026-9546" not in ids("8.20.1") and "CVE-2026-9546" not in ids("8.17.0")
+
+
+def test_build_image_versions() -> None:
+    from bundled_library_audit.vulns import build_image
+    assert build_image("kerberos", "1.15.1") == "CentOS 7 (manylinux2014)"
+    assert build_image("openssl", "1.1.1w") is None
