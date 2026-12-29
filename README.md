@@ -25,14 +25,38 @@ Two examples, checked on 2026-12-29:
 Syft 1.58.0 (`syft dir:`) on these unpacked wheels reports FFmpeg's
 libavcodec but not the bundled OpenSSL, libwebp or libpq.
 
-Planned:
+## State (on main)
 
-1. Detect the libraries bundled in installed wheels (and wheel files) and
-   their versions, per library (version strings, symbols, sonames).
-2. Match them against the libraries' known vulnerabilities.
-3. Publish OSV records under the Python package (for example, the Pillow
-   versions whose binary wheels bundle a vulnerable libwebp), so that existing
-   scanners see them without changes.
+- Detection of bundled library files in installed environments (by each
+  distribution's `RECORD`) and in wheel files, with versions from version
+  strings checked against real bundled copies (OpenSSL, libpng, libtiff,
+  libjpeg-turbo, Kerberos, FFmpeg, curl) or from shared library numbers where
+  they are the release (zstd, Brotli, xz, OpenJPEG, Little CMS, HarfBuzz,
+  GEOS, SQLite). Libraries whose files do not say their release (libwebp,
+  FreeType, libpq, OpenLDAP, ...) are reported with an unknown version, not
+  a guessed one.
+- Known vulnerabilities for OpenSSL and curl, from the CVE records that these
+  projects publish as their own CNAs (`scripts/library-cves.py`).
+- A command: `python -m bundled_library_audit [--json] [WHEEL | SITE-PACKAGES
+  ...]` (default: the running interpreter's environment); exit status 1 if a
+  bundled library has known vulnerabilities.
+
+```
+$ python -m bundled_library_audit opencv_python_headless-5.1.0.95-...manylinux...whl
+opencv-python-headless 5.1.0.95: openssl 1.1.1w (libcrypto-5d91a9a8.so.1.1) - 34 known vulnerabilities: CVE-2023-5678, CVE-2024-0727, ...
+```
+
+Planned next: release tables for libraries that number their shared
+libraries independently (libwebp, FreeType), vulnerability data for the other
+bundled libraries (NVD CPE configurations where the projects write no ranges
+themselves), libraries linked statically into extension modules, and OSV
+records under the Python package (for example, the opencv-python-headless
+versions whose binary wheels bundle OpenSSL 1.1.1w), so that existing
+scanners see them without changes.
+
+Limitations to keep in mind: a library copied from the build image (CentOS 7's
+Kerberos 1.15.1 in psycopg2-binary) carries that distribution's backported
+fixes, which its version number does not show.
 
 Why, who needs it, and what exists today:
 [notes on the gap](https://github.com/Rootweave/bundled-library-audit/blob/main/docs/why.md).

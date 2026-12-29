@@ -22,6 +22,22 @@ from .detect import Found, identify, library_of
 
 __all__ = ["Bundled", "scan_environment", "scan_wheel"]
 
+
+def _siblings(found: list[Bundled]) -> list[Bundled]:
+    """Files of one library in one directory of one distribution (libssl next to libcrypto, the Kerberos libraries)
+    come from one build: those without a version of their own get the others' version, if they all agree."""
+    groups: dict[tuple[str, str, str], set[str]] = {}
+    for b in found:
+        if b.found.version is not None:
+            groups.setdefault((b.distribution, os.path.dirname(b.path), b.found.library), set()).add(b.found.version)
+    out = []
+    for b in found:
+        versions = groups.get((b.distribution, os.path.dirname(b.path), b.found.library), set())
+        if b.found.version is None and len(versions) == 1:
+            b = Bundled(b.distribution, b.distribution_version, b.path, Found(b.found.library, next(iter(versions)), "another file of the same library and directory"))
+        out.append(b)
+    return out
+
 # Bundled libraries are rarely larger than this; bigger files are read only up to it (version strings sit early
 # enough in the read-only data of every library checked so far).
 MAX_READ = 64 * 1024 * 1024
@@ -72,7 +88,7 @@ def scan_wheel(wheel: str | os.PathLike[str] | IO[bytes], contents: Iterable[str
             found = identify(n, data)
             if found is not None:
                 out.append(Bundled(dist, version, n, found))
-        return out
+        return _siblings(out)
 
 
 def _records(site: Path) -> Iterator[tuple[str, str, list[str]]]:
@@ -107,4 +123,4 @@ def scan_environment(paths: Iterable[str] | None = None) -> list[Bundled]:
                 found = identify(rel, data)
                 if found is not None:
                     out.append(Bundled(name, version, str(path), found))
-    return out
+    return _siblings(out)

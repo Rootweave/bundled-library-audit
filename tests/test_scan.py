@@ -35,3 +35,16 @@ def test_scan_environment(tmp_path: Path) -> None:
     (site / "stray.libs/libssl-12345678.so.3").write_bytes(b"OpenSSL 3.0.1 x")
     found = sorted((b.distribution, b.found.library, b.found.version) for b in scan_environment([str(site), str(site)]))
     assert found == [("demo", "libwebp", None), ("demo", "openssl", "1.1.1w")]
+
+
+def test_siblings_share_a_version(tmp_path: Path) -> None:
+    wheel = tmp_path / "demo-1.0-py3-none-manylinux_2_17_x86_64.whl"
+    with zipfile.ZipFile(wheel, "w") as z:
+        z.writestr("demo-1.0.dist-info/METADATA", "Name: demo\nVersion: 1.0\n")
+        z.writestr("demo.libs/libcrypto-5d91a9a8.so.3", b"\x00OpenSSL 3.5.8 25 Aug 2026\x00")
+        z.writestr("demo.libs/libssl-8bd944e8.so.3", b"\x00")
+        z.writestr("other.libs/libssl-11111111.so.3", b"\x00")
+    got = {b.path: (b.found.version, b.found.evidence) for b in scan_wheel(wheel)}
+    assert got["demo.libs/libssl-8bd944e8.so.3"] == ("3.5.8", "another file of the same library and directory")
+    # Another directory: not inferred.
+    assert got["other.libs/libssl-11111111.so.3"] == (None, "file name")
