@@ -15,8 +15,9 @@ publishes its own advisory.
 
 Across the releases since 2025-01-01 of the 38 projects among the 2,000 most
 downloaded on PyPI whose newest Linux wheel bundles shared libraries, 269 of
-496 manylinux x86_64 wheels bundle at least one library version with known
-vulnerabilities, and so do the newest releases of 16 of the 38 projects
+496 manylinux x86_64 wheels (one per release: the first listed) bundle at
+least one library version with known vulnerabilities, and so do those of
+the newest releases of 16 of the 38 projects
 (cadquery-ocp, faiss-cpu, h5py, memray, netcdf4, opencv-python and its
 variants, pikepdf, pillow, psycopg-binary, psycopg2-binary, pyogrio, pyproj,
 rasterio, scs; `scripts/versions.py`, 2026-12-29). Examples:
@@ -29,7 +30,8 @@ rasterio, scs; `scripts/versions.py`, 2026-12-29). Examples:
   2.28 or newer, so 1.1.1w now reaches older systems (CentOS 7, Amazon Linux
   2, ...). The 1.1.1 line is past its end of life; the OpenSSL project's CVE
   records list 34 vulnerabilities whose affected ranges include 1.1.1w, fixed
-  only in non-public releases. OSV has no advisory for these versions.
+  only in non-public releases. OSV's API returns no advisory for
+  opencv-python-headless 5.1.0.95 or opencv-python 4.10.0.84.
 - psycopg2-binary 2.9.13 bundles OpenSSL 3.5.8 in its glibc Linux and macOS
   wheels (3.5.7 in the musllinux ones, 3.6.3 on Windows); 3.5.8 is in the
   affected ranges of 26 CVEs fixed in 3.5.9 and 3.5.10. OSV has no advisory
@@ -57,8 +59,8 @@ bundled-library-audit --cyclonedx ...                 # a CycloneDX 1.6 SBOM (se
 
 ```
 $ bundled-library-audit opencv_python_headless-5.1.0.95-...-manylinux2014_x86_64.whl
-opencv-python-headless 5.1.0.95: ffmpeg 9.0.2 (libavcodec-f4f7a259.so.63.1.102) - 195 known vulnerabilities: ...
-opencv-python-headless 5.1.0.95: openssl 1.1.1w (libcrypto-5d91a9a8.so.1.1) - 34 known vulnerabilities: CVE-2023-5678, CVE-2024-0727, ...
+opencv-python-headless 5.1.0.95: ffmpeg 9.0.2 (libavcodec-f4f7a259.so.63.1.102 and 4 more files) - 195 known vulnerabilities: ...
+opencv-python-headless 5.1.0.95: openssl 1.1.1w (libcrypto-5d91a9a8.so.1.1 and 1 more file) - 34 known vulnerabilities: CVE-2023-5678, CVE-2024-0727, ...
 ...
 ```
 
