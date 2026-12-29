@@ -85,3 +85,12 @@ def test_release_tables() -> None:
     # The table is for the main file only.
     mux = identify("Pillow.libs/libwebpmux-45add3a6.so.3.0.12", b"")
     assert mux is not None and mux.version is None
+
+
+def test_static_windows_pillow() -> None:
+    from bundled_library_audit.detect import static_libraries
+    # Pillow 13.0.0's _imaging.cp312-win_amd64.pyd (strings as found there; libpng's format from its own sources).
+    data = b"\x00LIBTIFF, Version 4.7.2\x00libjpeg-turbo version 3.2.0 (build 20261015)\x00 libpng version 1.6.58 - October 3, 2026\x00"
+    assert {(f.library, f.version) for f in static_libraries(data)} == {("libtiff", "4.7.2"), ("libjpeg-turbo", "3.2.0"), ("libpng", "1.6.58")}
+    # Without their build dates, the jpeg-turbo and libpng strings are not specific enough.
+    assert static_libraries(b"\x00libjpeg-turbo version 3.2.0\x00libpng version 1.6.58\x00") == []

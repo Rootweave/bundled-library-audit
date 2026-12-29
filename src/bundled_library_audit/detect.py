@@ -178,6 +178,11 @@ def identify(filename: str, data: bytes | None = None) -> Found | None:
 STATIC: tuple[tuple[str, re.Pattern[bytes]], ...] = (
     ("openssl", re.compile(rb"OpenSSL (\d+\.\d+\.\d+[a-z]{0,2}) {1,2}\d{1,2} [A-Z][a-z]{2} \d{4}")),
     ("zlib", re.compile(rb"(?:inflate|deflate) (1\.\d+(?:\.\d+)*) Copyright 1995-\d{4} ")),
+    # Pillow's Windows wheels link these into _imaging.pyd.
+    ("libpng", re.compile(rb"libpng version (1\.\d+\.\d+) - [A-Z][a-z]+ \d{1,2}, \d{4}")),
+    ("libtiff", re.compile(rb"LIBTIFF, Version (\d+\.\d+\.\d+)")),
+    ("libjpeg-turbo", re.compile(rb"libjpeg-turbo version (\d+\.\d+\.\d+(?:\.\d+)?) \(build \d{8}\)")),
+    ("curl", re.compile(rb"libcurl/(\d+\.\d+\.\d+)")),
 )
 
 _EXTENSION = re.compile(r"\.(?:so|pyd|dylib)(?:\.\d+)*$")
