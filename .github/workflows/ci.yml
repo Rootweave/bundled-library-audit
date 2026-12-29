@@ -38,6 +38,9 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Test
         run: uv run --with pytest==9.2.0 pytest
+      - name: Type check
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.15'
+        run: uvx mypy@1.20.2 src
       - name: Coverage
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.15'
         run: |
