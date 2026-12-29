@@ -89,3 +89,11 @@ scipy psycopg2-binary psycopg-binary scikit-learn google-crc32c pyzmq shapely op
 confluent-kafka pymssql h5py pillow-heif opencv-python xgboost sentencepiece ctranslate2 pyproj torchvision
 pikepdf pyogrio faiss-cpu rtree opencv-contrib-python memray ortools rasterio rdkit scs netcdf4 pycurl sherpa-onnx
 pygit2 pi-heif cadquery-ocp); statically linked libraries not counted yet.
+
+## Platforms differ (2026-12-29, scripts/platforms.py)
+
+Every binary wheel (one per platform tag) of the releases since 2025-06-01 of pillow, psycopg2-binary, pycurl,
+opencv-python-headless, pyproj, h5py, netcdf4: 360 wheels, 38 releases. In 37 releases the bundled libraries' known
+CVEs differ between the platforms' wheels; of 3,126 (release, CVE) pairs, 657 hold for every platform and 2,469 for
+some only. So advisories keyed by package version (OSV records under PyPI) would either flag users whose wheel is not
+affected or miss most cases: the installed files are what tells.

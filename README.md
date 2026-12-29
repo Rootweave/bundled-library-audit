@@ -141,9 +141,14 @@ both sources have:
 - A version number does not show patches a project applied to its bundled
   copy; the build-image rule above covers only the manylinux images'
   distribution packages.
-- No OSV records under the Python packages yet (so that pip-audit or
-  osv-scanner could report these without this tool): releases bundle
-  different library versions per platform, which such records have to state.
+- No OSV records under the Python packages (so that pip-audit or osv-scanner
+  could report these without this tool): releases bundle different library
+  versions per platform, and records by package version cannot say which
+  wheel a user has. Measured on every platform's wheel of 38 releases since
+  2025-06 of pillow, psycopg2-binary, pycurl, opencv-python-headless, pyproj,
+  h5py and netcdf4 (`scripts/platforms.py`, 2026-12-29): in 37 releases the
+  known CVEs differ between platforms, and of 3,126 (release, CVE) pairs only
+  657 hold for every platform's wheel.
 
 ## Data and license
 
