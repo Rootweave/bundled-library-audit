@@ -1,8 +1,8 @@
-"""bundled-library-audit [--json | --cyclonedx] [--python INTERPRETER] [WHEEL | SITE-PACKAGES | NODE_MODULES ...]
+"""bundled-library-audit [--json | --cyclonedx] [--python INTERPRETER] [WHEEL | SITE-PACKAGES | NODE_MODULES | JAR ...]
 
 The native libraries bundled in installed wheels (default: the environment of the Python running this command, or of
-INTERPRETER), in wheel files, or in npm packages (a node_modules directory, or a project directory with one), their
-versions, and the known vulnerabilities in them.
+INTERPRETER), in wheel files, in npm packages (a node_modules directory, or a project directory with one), or in Java
+archives (JAR files, or a directory of them), their versions, and the known vulnerabilities in them.
 Exit status: 0 if no bundled library has a known vulnerability, 1 if one has, 2 on errors (nothing could be scanned)."""
 
 from __future__ import annotations
@@ -12,6 +12,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from .jar import scan_jar
 from .npm import scan_node_modules
 from .scan import Bundled, scan_environment, scan_wheel
 from .vulns import affected, build_image, has_data
@@ -45,7 +46,14 @@ def main(argv: list[str] | None = None) -> int:
     bundled: list[Bundled] = []
     warnings: list[str] = []
     wheels = [a for a in args if a.endswith(".whl")]
-    sites = [a for a in args if not a.endswith(".whl")]
+    jars = [a for a in args if a.lower().endswith(".jar")]
+    sites = [a for a in args if not a.endswith(".whl") and not a.lower().endswith(".jar")]
+    # A directory of JARs (no Python or npm installation in it): its JARs.
+    for s in list(sites):
+        d = Path(s)
+        if d.is_dir() and d.name != "node_modules" and not (d / "node_modules").is_dir() and not any(d.glob("*.dist-info")) and any(d.glob("*.jar")):
+            jars += sorted(str(j) for j in d.glob("*.jar"))
+            sites.remove(s)
     scanned = 0  # wheels read, plus installed distributions found
     if python is not None and args:
         print("bundled-library-audit: --python scans that interpreter's environment; it cannot be combined with wheels or directories", file=sys.stderr)
@@ -56,6 +64,12 @@ def main(argv: list[str] | None = None) -> int:
             scanned += 1
         except Exception as e:  # noqa: BLE001 - any broken wheel: zip, zlib, lzma, OS errors
             warnings.append(f"{w}: not a readable wheel ({type(e).__name__}: {e})")
+    for j in jars:
+        try:
+            bundled += scan_jar(j, warnings=warnings)
+            scanned += 1
+        except Exception as e:  # noqa: BLE001 - any broken archive
+            warnings.append(f"{j}: not a readable JAR ({type(e).__name__}: {e})")
     for s in sites:
         if not Path(s).is_dir():
             warnings.append(f"{s}: not a directory")
@@ -68,7 +82,7 @@ def main(argv: list[str] | None = None) -> int:
         warnings += result.warnings
         scanned += result.distributions
     sites = [s for s in sites if s not in npm_dirs]
-    if sites or not (wheels or npm_dirs):
+    if sites or not (wheels or npm_dirs or jars):
         try:
             # Directories given: those (never the running environment instead); else INTERPRETER's or this one's.
             paths = [s for s in sites if Path(s).is_dir()] if sites else (_interpreter_paths(python) if python else None)
