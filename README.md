@@ -87,9 +87,20 @@ of the library and the CVEs both sources have:
   CNA's 108 CVEs.
 
 So the NVD-based libraries miss a share of recent CVEs (NVD's analysis
-backlog), and are mostly right about the versions of those NVD analysed. The
-precision of the version detection has not been measured yet; it will be
-before a release.
+backlog), and are mostly right about the versions of those NVD analysed.
+
+How good is the version detection? Measured against what the packages
+themselves report at runtime (`scripts/ground-truth.py`: Pillow's
+`features.version`, pycurl's `pycurl.version`, cryptography's
+`openssl_version_text()`, shapely's `geos_version_string`, pyzmq's
+`zmq_version()`, psycopg2's `libpq_version()`, lxml's `LIBXML_VERSION`), on
+27 installed releases of pillow, pycurl, cryptography, shapely, psycopg2-binary,
+lxml and pyzmq (Linux x86_64, Python 3.12; 2026-12-29;
+`docs/measurements/ground-truth-2026-12-29.json`): of 84 library versions the
+packages report, 76 detected with the same version, none with a different one,
+4 found without a version (libpq: its shared library number gives only the
+major version; OpenJPEG built with CMake's `.so.7`), 4 not found (libxml2 and
+libxslt linked statically into lxml).
 
 Why, who needs it, and what exists today:
 [notes on the gap](https://github.com/Rootweave/bundled-library-audit/blob/main/docs/why.md).
