@@ -1,10 +1,17 @@
-"""Builds src/bundled_library_audit/data/vulnerabilities.json from a cvelistV5 baseline zip: the CVE records that a
-library's own CNA writes with version ranges (OpenSSL: CNA "openssl", product OpenSSL; curl: CNA "curl", product
-curl). Git commit ranges are left out; ranges ("version" .. "lessThan"/"lessThanOrEqual") and single versions kept.
-Usage: python3 -I scripts/library-cves.py BASELINE.zip.zip OUT.json"""
+"""Builds src/bundled_library_audit/data/vulnerabilities.json:
+- from a cvelistV5 baseline zip, the CVE records that a library's own CNA writes with version ranges (OpenSSL: CNA
+  "openssl", product OpenSSL; curl: CNA "curl", product curl). Git commit ranges are left out; ranges ("version" ..
+  "lessThan"/"lessThanOrEqual") and single versions are kept;
+- for the other libraries, from NVD's JSON 2.0 CVE feeds (NVD_DIR/nvdcve-2.0-YYYY.json.gz), the vulnerable CPE matches
+  of the library's CPE products: version bounds (versionStart/End Including/Excluding) or the version in the CPE
+  name. Configurations that combine the library with a platform count as the library alone (NVD's "running on").
+Usage: [NVD_DIR=DIR] python3 -I scripts/library-cves.py BASELINE.zip.zip OUT.json"""
 import datetime
+import glob
+import gzip
 import io
 import json
+import os
 import sys
 import zipfile
 
@@ -47,7 +54,67 @@ with zipfile.ZipFile(sys.argv[1]) as outer:
                     out[lib].append({"id": meta["cveId"], "published": meta.get("datePublished"), "summary": cna_c.get("title"), "ranges": ranges})
 for lib in out:
     out[lib].sort(key=lambda x: x["id"])
-data = {"built": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "cvelist": release, "sources": {k: f"CVE records of CNA {v[0]}" for k, v in SOURCES.items()}, "libraries": out}
+# NVD: library -> CPE vendor:product pairs.
+NVD_PRODUCTS = {
+    "libpng": ["libpng:libpng"], "libtiff": ["libtiff:libtiff"], "libjpeg-turbo": ["libjpeg-turbo:libjpeg-turbo"],
+    "libwebp": ["webmproject:libwebp", "google:libwebp"], "freetype": ["freetype:freetype"],
+    "libxml2": ["xmlsoft:libxml2", "gnome:libxml2"], "libxslt": ["xmlsoft:libxslt", "gnome:libxslt"],
+    "sqlite": ["sqlite:sqlite"], "expat": ["libexpat_project:libexpat"], "zlib": ["zlib:zlib", "gnu:zlib"],
+    "xz": ["tukaani:xz"], "zstd": ["facebook:zstandard"], "brotli": ["google:brotli"], "openjpeg": ["uclouvain:openjpeg"],
+    "lcms2": ["littlecms:little_cms", "littlecms:lcms2"], "harfbuzz": ["harfbuzz_project:harfbuzz"], "ffmpeg": ["ffmpeg:ffmpeg"],
+    "geos": ["osgeo:geos"], "kerberos": ["mit:kerberos_5", "mit:kerberos"], "openldap": ["openldap:openldap"],
+    "libsodium": ["libsodium_project:libsodium"], "zeromq": ["zeromq:libzmq", "zeromq:zeromq"], "libavif": ["aomedia:libavif"],
+    "aom": ["aomedia:aomedia", "aomedia:libaom"], "cyrus-sasl": ["cmu:cyrus-sasl"],
+}
+nvd_dir = os.environ.get("NVD_DIR")
+nvd_stats = {}
+if nvd_dir:
+    wanted = {vp: lib for lib, vps in NVD_PRODUCTS.items() for vp in vps}
+    found = {lib: {} for lib in NVD_PRODUCTS}
+    for path in sorted(glob.glob(os.path.join(nvd_dir, "nvdcve-2.0-*.json.gz"))):
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            items = json.load(f).get("vulnerabilities", [])
+        for it in items:
+            cve = it.get("cve", {})
+            if cve.get("vulnStatus") == "Rejected":
+                continue
+            for conf in cve.get("configurations", []) or []:
+                for node in conf.get("nodes", []) or []:
+                    if node.get("negate"):
+                        continue
+                    for m in node.get("cpeMatch", []) or []:
+                        if not m.get("vulnerable"):
+                            continue
+                        parts = str(m.get("criteria", "")).split(":")
+                        if len(parts) < 6 or parts[2] != "a":
+                            continue
+                        lib = wanted.get(f"{parts[3]}:{parts[4]}")
+                        if lib is None:
+                            continue
+                        r = {}
+                        if parts[5] not in ("*", "-"):
+                            # A version in the name (with an update field: a pre-release, kept as written).
+                            r = {"version": parts[5] if parts[6] in ("*", "-", "") else f"{parts[5]}-{parts[6]}"}
+                        else:
+                            lo = m.get("versionStartIncluding") or m.get("versionStartExcluding") or "0"
+                            if "versionEndExcluding" in m:
+                                r = {"introduced": lo, "fixed": m["versionEndExcluding"]}
+                            elif "versionEndIncluding" in m:
+                                r = {"introduced": lo, "last_affected": m["versionEndIncluding"]}
+                            elif lo != "0":
+                                r = {"introduced": lo}
+                            else:
+                                continue  # every version, no bound: not usable
+                        if "versionStartExcluding" in m:
+                            r["introduced_exclusive"] = True
+                        entry = found[lib].setdefault(cve["id"], {"id": cve["id"], "published": cve.get("published"), "summary": None, "ranges": []})
+                        if r not in entry["ranges"]:
+                            entry["ranges"].append(r)
+    for lib, entries in found.items():
+        out[lib] = sorted(entries.values(), key=lambda x: x["id"])
+        nvd_stats[lib] = len(entries)
+
+data = {"built": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "cvelist": release, "sources": {**{k: f"CVE records of CNA {v[0]}" for k, v in SOURCES.items()}, **{k: f"NVD CPE configurations ({', '.join(v)})" for k, v in NVD_PRODUCTS.items() if nvd_dir}}, "libraries": out}
 with open(sys.argv[2], "w", encoding="utf-8") as f:
     json.dump(data, f, separators=(",", ":"), sort_keys=True)
     f.write("\n")

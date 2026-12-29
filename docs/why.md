@@ -68,9 +68,15 @@ publishing its own advisories when bundled libwebp was exploited (CVE-2023-4863)
 
 The manylinux x86_64 wheel of every release since 2023-01-01:
 
-- opencv-python-headless: OpenSSL 1.1.1s (4.7.0.72) ... 1.1.1w in every release from 4.9.0.80 (2023-12-31) to
-  5.1.0.95 (2026-11-17). The OpenSSL CNA's records list 34 CVEs whose affected ranges include 1.1.1w (fixed only
-  in 1.1.1za and later, which are not public releases).
+- opencv-python-headless (manylinux2014 x86_64 wheels): OpenSSL 1.1.1s (4.7.0.72) ... 1.1.1w in every release from
+  4.9.0.80 (2023-12-31) to 5.1.0.95 (2026-11-17). The OpenSSL CNA's records list 34 CVEs whose affected ranges
+  include 1.1.1w (fixed only in 1.1.1za and later, which are not public releases). Up to 4.12.0.88 (2025-07-07)
+  manylinux2014 was its only Linux x86_64 wheel; from 4.13.0.90 on there are manylinux_2_28 wheels too, which bundle
+  no OpenSSL and which pip prefers on glibc >= 2.28; 5.1.0.95's macOS wheels bundle OpenSSL 4.1.0, its Windows
+  wheels none.
+- Platforms differ: psycopg2-binary 2.9.13 bundles OpenSSL 3.5.8 (glibc Linux, macOS), 3.5.7 (musllinux), 3.6.3
+  (Windows); pycurl 7.49.1 bundles 3.5.10 everywhere. The survey below reads one wheel per release (manylinux
+  x86_64, preferring the first listed tag).
 - psycopg2-binary: OpenSSL 1.1.1t/v/w up to 2.9.10 (2024-10-16), then 3.5.4 (2.9.11), 3.5.6 (2.9.12), 3.5.8
   (2.9.13, 2026-09-09); 3.5.8 is in the affected ranges of 26 CVEs fixed in 3.5.9 / 3.5.10. Kerberos 1.15.1 (the
   build image's, CentOS 7, with its backports) in every release.

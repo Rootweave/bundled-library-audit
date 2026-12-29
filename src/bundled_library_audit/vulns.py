@@ -1,5 +1,5 @@
 """Known vulnerabilities of libraries, by library version (data/vulnerabilities.json, built by
-scripts/library-cves.py from the CVE records the libraries' own CNAs write)."""
+scripts/library-cves.py from the CVE records the libraries' own CNAs write, or NVD's CPE configurations)."""
 
 from __future__ import annotations
 
@@ -48,11 +48,14 @@ def _in(library: str, key: tuple[object, ...], r: dict) -> bool:
     lo = version_key(library, r.get("introduced", "")) if r.get("introduced") not in (None, "", "0") else ()
     if lo is None:
         return False
+    above = lo < key if r.get("introduced_exclusive") else lo <= key
     if "fixed" in r:
         hi = version_key(library, r["fixed"])
-        return hi is not None and lo <= key < hi
-    hi = version_key(library, r.get("last_affected", ""))
-    return hi is not None and lo <= key <= hi
+        return hi is not None and above and key < hi
+    if "last_affected" in r:
+        hi = version_key(library, r["last_affected"])
+        return hi is not None and above and key <= hi
+    return above  # no end: every version from the start
 
 
 def affected(library: str, version: str) -> list[Vulnerability]:

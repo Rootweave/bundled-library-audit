@@ -11,14 +11,22 @@ invisible to them unless the Python project publishes its own advisory.
 
 Two examples, checked on 2026-12-29:
 
-- opencv-python-headless bundles `libcrypto.so.1.1`, OpenSSL 1.1.1w of
-  September 2023, in every release from 4.9.0.80 (December 2023) to 5.1.0.95
-  (November 2026). The 1.1.1 line is past its end of life; the OpenSSL
-  project's CVE records list 34 vulnerabilities whose affected ranges include
-  1.1.1w, fixed only in non-public releases. OSV has no advisory for these
-  opencv-python-headless versions.
-- psycopg2-binary 2.9.13 bundles OpenSSL 3.5.8, in the affected ranges of 26
-  CVEs fixed in 3.5.9 and 3.5.10; OSV has no advisory for it either.
+- opencv-python-headless's manylinux2014 wheels bundle `libcrypto.so.1.1`,
+  OpenSSL 1.1.1w of September 2023, in every release from 4.9.0.80 (December
+  2023) to 5.1.0.95 (November 2026). Up to 4.12.0.88 (July 2025) they were its
+  only Linux wheels; since 4.13.0.90 there are also manylinux_2_28 wheels
+  without a bundled OpenSSL, which pip prefers on Linux systems with glibc
+  2.28 or newer, so 1.1.1w now reaches older systems (CentOS 7, Amazon Linux
+  2, ...). The 1.1.1 line is past its end of life; the OpenSSL project's CVE
+  records list 34 vulnerabilities whose affected ranges include 1.1.1w, fixed
+  only in non-public releases. OSV has no advisory for these versions.
+- psycopg2-binary 2.9.13 bundles OpenSSL 3.5.8 in its glibc Linux and macOS
+  wheels (3.5.7 in the musllinux ones, 3.6.3 on Windows); 3.5.8 is in the
+  affected ranges of 26 CVEs fixed in 3.5.9 and 3.5.10. OSV has no advisory
+  for it either.
+
+Which library version a user has depends on the wheel pip chose for the
+platform, so this tool reads the installed files.
 - Pillow 10.0.0 bundles libwebp 1.3.1, affected by CVE-2023-4863 (Pillow
   published its own advisory for that one).
 
@@ -44,6 +52,7 @@ libavcodec but not the bundled OpenSSL, libwebp or libpq.
 ```
 $ python -m bundled_library_audit opencv_python_headless-5.1.0.95-...manylinux...whl
 opencv-python-headless 5.1.0.95: openssl 1.1.1w (libcrypto-5d91a9a8.so.1.1) - 34 known vulnerabilities: CVE-2023-5678, CVE-2024-0727, ...
+(the manylinux2014 x86_64 wheel)
 ```
 
 Planned next: release tables for libraries that number their shared
@@ -52,7 +61,9 @@ bundled libraries (NVD CPE configurations where the projects write no ranges
 themselves), libraries linked statically into extension modules, and OSV
 records under the Python package (for example, the opencv-python-headless
 versions whose binary wheels bundle OpenSSL 1.1.1w), so that existing
-scanners see them without changes.
+scanners see them without changes; these have to say which wheels
+(platforms) are affected, since releases bundle different library versions
+per platform.
 
 Limitations to keep in mind: a library copied from the build image (CentOS 7's
 Kerberos 1.15.1 in psycopg2-binary) carries that distribution's backported
