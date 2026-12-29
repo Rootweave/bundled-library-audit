@@ -16,23 +16,11 @@ import re
 import sys
 import zipfile
 
-SOURCES = {"openssl": ("openssl", "openssl"), "curl": ("curl", "curl")}  # library: (CNA short name, product)
+# library: (CNA short name, product). Chrome's CNA records are Chromium's (Playwright and Puppeteer download Chromium).
+SOURCES = {"openssl": ("openssl", "openssl"), "curl": ("curl", "curl"), "chromium": ("Chrome", "chrome"), "firefox": ("mozilla", "firefox")}
 
-V = r"\d+\.\d+\.\d+[a-z]*"
-
-
-def text_ranges(ver):
-    """OpenSSL's early records write versions as text: "Fixed in OpenSSL 1.1.1m (Affected 1.1.1-1.1.1l)", "(Affected
-    3.0.0,3.0.1)", "openssl-1.1.0", "1.1.0 - 1.1.0f", "Affects OpenSSL 3.0.4". Unreadable text gives no ranges."""
-    m = re.search(rf"\(Affected ({V})-({V})\)", ver) or re.fullmatch(rf"({V}) ?- ?({V})", ver)
-    if m:
-        return [{"introduced": m.group(1), "last_affected": m.group(2)}]
-    m = re.search(rf"\(Affected ((?:{V},)*{V})\)", ver)
-    if m:
-        return [{"version": x} for x in m.group(1).split(",")]
-    m = re.fullmatch(rf"(?:openssl-|Affects OpenSSL )({V})", ver)
-    return [{"version": m.group(1)}] if m else []
-
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
+from bundled_library_audit.cverecords import complement, entry_range  # noqa: E402
 
 out = {name: [] for name in SOURCES}
 unparsed = {name: set() for name in SOURCES}  # CVEs with version text that could not be read: NVD fills in
@@ -57,23 +45,24 @@ with zipfile.ZipFile(sys.argv[1]) as outer:
                 for a in r["containers"]["cna"].get("affected", []) or []:
                     if str(a.get("product", "")).strip().lower() != product:
                         continue
-                    for v in a.get("versions", []) or []:
-                        if not isinstance(v, dict) or v.get("status") != "affected" or v.get("versionType") == "git":
+                    vs = [v for v in a.get("versions", []) or [] if isinstance(v, dict)]
+                    if vs and all(v.get("status") == "unaffected" for v in vs) and a.get("defaultStatus") in (None, "affected"):
+                        comp = complement([(str(v.get("version", "")), str(v.get("lessThanOrEqual", v.get("lessThan", ""))), "lessThanOrEqual" in v) for v in vs])
+                        if comp is None:
+                            unparsed[lib].add(meta["cveId"])
+                            print(f"{meta['cveId']}: unaffected ranges not read: {vs!r}"[:300], file=sys.stderr)
+                        else:
+                            ranges.extend(comp)
+                        continue
+                    for v in vs:
+                        if v.get("status") != "affected" or v.get("versionType") == "git":
                             continue
-                        ver = str(v.get("version", "")).strip()
-                        if not re.fullmatch(r"[\d.]+[a-z]*", ver) and ver not in ("", "0"):
-                            parsed = text_ranges(ver)
-                            if not parsed:
-                                unparsed[lib].add(meta["cveId"])
-                                print(f"{meta['cveId']}: version text not read: {ver!r}", file=sys.stderr)
-                            ranges.extend(parsed)
-                            continue
-                        if "lessThan" in v:
-                            ranges.append({"introduced": ver, "fixed": str(v["lessThan"]).strip()})
-                        elif "lessThanOrEqual" in v:
-                            ranges.append({"introduced": ver, "last_affected": str(v["lessThanOrEqual"]).strip()})
-                        elif ver:
-                            ranges.append({"version": ver})
+                        got = entry_range(v, cna)
+                        if got is None:
+                            unparsed[lib].add(meta["cveId"])
+                            print(f"{meta['cveId']}: version text not read: {v.get('version')!r}", file=sys.stderr)
+                        else:
+                            ranges.extend(got)
                 if ranges:
                     cna_c = r["containers"]["cna"]
                     out[lib].append({"id": meta["cveId"], "published": meta.get("datePublished"), "summary": cna_c.get("title"), "ranges": ranges})
@@ -93,6 +82,10 @@ NVD_PRODUCTS = {
     "aom": ["aomedia:aomedia", "aomedia:libaom"], "cyrus-sasl": ["cmu:cyrus-sasl"],
     "qt": ["qt:qt"], "hdf5": ["hdfgroup:hdf5"], "bzip2": ["bzip:bzip2", "bzip2_project:bzip2"], "libheif": ["struktur:libheif"],
     "libvpx": ["webmproject:libvpx"], "dav1d": ["videolan:dav1d"], "nghttp2": ["nghttp2:nghttp2"], "openblas": ["openblas_project:openblas"],
+    # sharp-libvips (npm) libraries.
+    "cairo": ["cairographics:cairo"], "glib": ["gnome:glib"], "librsvg": ["gnome:librsvg"], "libarchive": ["libarchive:libarchive"],
+    "libexif": ["libexif_project:libexif"], "pango": ["gnome:pango"], "pixman": ["pixman:pixman"], "fontconfig": ["fontconfig_project:fontconfig"],
+    "libffi": ["libffi_project:libffi"], "libvips": ["libvips:libvips"], "fribidi": ["gnu:fribidi"],
 }
 # For the CNA libraries, NVD fills in the CVEs the CNA wrote no usable record for (curl became its own CNA in 2024).
 NVD_SUPPLEMENT = {"openssl": ["openssl:openssl"], "curl": ["haxx:curl", "haxx:libcurl"]}

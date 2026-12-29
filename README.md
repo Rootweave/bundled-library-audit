@@ -115,6 +115,29 @@ JSON fields: `distribution`, `distribution_version`, `path`, `library`,
   library, is reported as probably that package, whose backported fixes its
   version number does not show, and is not checked.
 
+## npm packages (on the node-modules branch, for a later release)
+
+A `node_modules` directory, or a project directory with one, is scanned for
+npm packages that ship native code: sharp's `@img/sharp-libvips-*` packages
+list the libraries linked into libvips in their `versions.json` (that list is
+the source), and other packages' compiled addons (`*.node`) and shared
+libraries are searched like wheels. `@img/sharp-libvips-linux-x64` 1.0.4
+(2024), for example, bundles libheif 1.18.2, libpng 1.6.43 and libtiff 4.6.0,
+which have known vulnerabilities that `npm audit` does not report.
+
+## Browsers that Playwright and Puppeteer install (on the node-modules branch)
+
+Playwright (npm `playwright-core`, PyPI `playwright`) names the Chromium and
+Firefox versions it installs in its `browsers.json`, Puppeteer the Chrome
+version in its `revisions.js`; these browsers render untrusted pages in tests
+and scraping, and package scanners do not look at them. They are reported
+with the evidence "the browser this package version installs" (the browser
+itself is downloaded to a cache, not into the package), checked against the
+Chrome CNA's CVE records (Chromium) and Mozilla's (Firefox). PyPI
+`playwright` 1.49.0 (November 2024), for example, installs Chromium
+131.0.6778.33 and Firefox 132.0, in the affected ranges of 5,132 and 1,316
+CVEs fixed in later browser releases.
+
 ## How good is it?
 
 The version detection, measured against what packages report about their
