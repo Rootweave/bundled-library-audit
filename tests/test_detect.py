@@ -1,0 +1,59 @@
+"""Identification of bundled files. The byte strings are the version strings found in real bundled copies (2026-12-29):
+opencv-python-headless 5.1.0.95, pillow 10.0.0 and psycopg2-binary 2.9.13 manylinux x86_64 wheels."""
+import pytest
+
+from bundled_library_audit.detect import identify, library_of
+
+
+@pytest.mark.parametrize(("name", "data", "library", "version"), [
+    ("opencv_python_headless.libs/libcrypto-5d91a9a8.so.1.1", b"\x00OpenSSL 1.1.1w  11 Sep 2023\x00", "openssl", "1.1.1w"),
+    ("psycopg2_binary.libs/libcrypto-fb8d5b21.so.3", b"\x00OpenSSL 3.5.8 25 Aug 2026\x00", "openssl", "3.5.8"),
+    ("Pillow.libs/libpng16-36a62686.so.16.40.0", b"\x00 libpng version 1.6.40 - June 21, 2023\x00", "libpng", "1.6.40"),
+    ("Pillow.libs/libtiff-b953f5f2.so.6.0.1", b"\x00LIBTIFF, Version 4.5.1\x00", "libtiff", "4.5.1"),
+    ("Pillow.libs/libjpeg-6d18ab84.so.62.3.0", b"\x00libjpeg-turbo version 2.1.5.1 (build 20230701)\x00", "libjpeg-turbo", "2.1.5.1"),
+    ("psycopg2_binary.libs/libkrb5-fcafa220.so.3.3", b"\x00KRB5_BRAND: krb5-1.15.1-final 1.15.1 20170302\x00", "kerberos", "1.15.1"),
+    ("opencv_python_headless.libs/libavcodec-f4f7a259.so.63.1.102", b"\x00FFmpeg version 9.0.2\x00", "ffmpeg", "9.0.2"),
+])
+def test_version_strings(name: str, data: bytes, library: str, version: str) -> None:
+    found = identify(name, data)
+    assert found is not None and (found.library, found.version, found.evidence) == (library, version, "version string")
+
+
+@pytest.mark.parametrize(("name", "library", "version"), [
+    ("Pillow.libs/libpng16-36a62686.so.16.40.0", "libpng", "1.6.40"),
+    ("Pillow.libs/liblcms2-faac3155.so.2.0.15", "lcms2", "2.15"),
+    ("Pillow.libs/liblzma-b1622f49.so.5.4.3", "xz", "5.4.3"),
+    ("Pillow.libs/libopenjp2-fca9bf24.so.2.5.0", "openjpeg", "2.5.0"),
+    ("Pillow.libs/libbrotlicommon-cf2297e4.so.1.0.9", "brotli", "1.0.9"),
+    # The library's own version string says 7.3.0.
+    ("Pillow.libs/libharfbuzz-2aec4091.so.0.60730.0", "harfbuzz", "7.3.0"),
+    ("pillow.libs/libharfbuzz-fb49c9fc.so.0.61450.0", "harfbuzz", "14.5.0"),
+    ("shapely.libs/libgeos-d1e818bb.so.3.14.1", "geos", "3.14.1"),
+])
+def test_shared_library_versions(name: str, library: str, version: str) -> None:
+    found = identify(name, b"")
+    assert found is not None and (found.library, found.version) == (library, version)
+
+
+@pytest.mark.parametrize(("name", "library"), [
+    # Sonames numbered independently of releases: not guessed.
+    ("Pillow.libs/libwebp-74f033ac.so.7.1.7", "libwebp"),
+    ("Pillow.libs/libfreetype-aaad44f2.so.6.20.0", "freetype"),
+    ("shapely.libs/libgeos_c-ac38a227.so.1.20.5", "geos"),
+    ("psycopg2_binary.libs/libpq-a17e3caa.so.5.17", "libpq"),
+    # macOS (delocate) and Windows (delvewheel) names.
+    ("PIL/.dylibs/libwebp.7.dylib", "libwebp"),
+    ("pillow.libs/libwebp-7-5d91a9a8.dll", "libwebp"),
+    ("cryptography.libs/libcrypto-3-x64-5d91a9a8.dll", "openssl"),
+])
+def test_names_only(name: str, library: str) -> None:
+    found = identify(name, b"")
+    assert found is not None and found.library == library and found.version is None
+
+
+def test_not_libraries() -> None:
+    for name in ["PIL/_imaging.cpython-312-x86_64-linux-gnu.so", "numpy/core/_multiarray_umath.so", "README", "libunknown-12345678.so.1"]:
+        assert library_of(name) is None
+    # A version string of another library in the file does not count for this one.
+    found = identify("Pillow.libs/libtiff-b953f5f2.so.6.0.1", b"\x00deflate 1.2.8 Copyright\x00")
+    assert found is not None and found.library == "libtiff" and found.version is None
