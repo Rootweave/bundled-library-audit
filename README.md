@@ -74,20 +74,22 @@ JSON fields: `distribution`, `distribution_version`, `path`, `library`,
   as in cryptography's `_rust.abi3.so`; zlib's copyright line; libpng,
   libtiff and libjpeg-turbo with their dates, as in Pillow's Windows wheels).
 - Versions from version strings in the files (OpenSSL, libpng, libtiff,
-  libjpeg-turbo, Kerberos, FFmpeg, curl), from shared library numbers where
-  they are the release (zstd, Brotli, xz, OpenJPEG, Little CMS, HarfBuzz,
-  GEOS, SQLite, zlib), or from release tables where a library numbers its
-  shared library independently (libwebp, FreeType, ZeroMQ, libsodium,
-  libavif: the libtool version-info at each upstream release tag,
+  libjpeg-turbo, Kerberos, FFmpeg, curl, Qt, HDF5, bzip2), from shared library
+  numbers or file names where they are the release (zstd, Brotli, xz,
+  OpenJPEG, Little CMS, HarfBuzz, GEOS, SQLite, zlib, libheif, OpenBLAS), or
+  from release tables where a library numbers its shared library
+  independently (libwebp, FreeType, ZeroMQ, libsodium, libavif, libvpx,
+  dav1d, nghttp2: from their build files at each upstream release tag,
   `scripts/soname-tables.py`). Files of one library in one directory (libssl
   next to libcrypto) share the version found in one of them. Libraries whose
   files do not say their release (libpq, OpenLDAP, ...) are reported with an
   unknown version, not a guessed one.
 - Known vulnerabilities: OpenSSL and curl from the CVE records these
   projects publish as their own CNAs (and from NVD for CVEs without such a
-  record: curl became its own CNA in 2024); 25 more libraries (libpng,
+  record: curl became its own CNA in 2024); 33 more libraries (libpng,
   libtiff, libjpeg-turbo, libwebp, FreeType, libxml2, SQLite, expat, zlib,
-  FFmpeg, Kerberos, OpenLDAP, ...) from NVD's CPE configurations
+  FFmpeg, Kerberos, OpenLDAP, HDF5, Qt, libvpx, ...) from NVD's CPE
+  configurations
   (`scripts/library-cves.py`). The data is rebuilt daily.
 - A library whose version is the one a manylinux build image's distribution
   packages (Kerberos 1.15.1 is CentOS 7's), bundled as a Linux shared
@@ -125,8 +127,8 @@ both sources have:
   backlog: its newest analysed libwebp CVE is from 2023, libpng's from April
   2026), and NVD often marks FFmpeg CVEs as affecting every release up to the
   newest one at the time.
-- Libraries not tracked yet are not reported (libvpx, dav1d, nghttp2, libssh2,
-  OpenBLAS without a version, ...); libraries linked statically without a
+- Libraries not tracked yet are not reported (libssh2, libde265, x265,
+  libaec, ...); libraries linked statically without a
   distinctive version string (libxml2 in lxml) are not found.
 - A version number does not show patches a project applied to its bundled
   copy; the build-image rule above covers only the manylinux images'
