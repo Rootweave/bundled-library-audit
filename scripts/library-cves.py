@@ -35,6 +35,7 @@ def text_ranges(ver):
 
 
 out = {name: [] for name in SOURCES}
+unparsed = {name: set() for name in SOURCES}  # CVEs with version text that could not be read: NVD fills in
 with zipfile.ZipFile(sys.argv[1]) as outer:
     inner = next(x for x in outer.namelist() if x.endswith(".zip"))
     release = inner
@@ -61,7 +62,11 @@ with zipfile.ZipFile(sys.argv[1]) as outer:
                             continue
                         ver = str(v.get("version", "")).strip()
                         if not re.fullmatch(r"[\d.]+[a-z]*", ver) and ver not in ("", "0"):
-                            ranges.extend(text_ranges(ver))
+                            parsed = text_ranges(ver)
+                            if not parsed:
+                                unparsed[lib].add(meta["cveId"])
+                                print(f"{meta['cveId']}: version text not read: {ver!r}", file=sys.stderr)
+                            ranges.extend(parsed)
                             continue
                         if "lessThan" in v:
                             ranges.append({"introduced": ver, "fixed": str(v["lessThan"]).strip()})
@@ -135,7 +140,11 @@ if nvd_dir:
                             entry["ranges"].append(r)
     for lib, entries in found.items():
         if lib in NVD_SUPPLEMENT:
-            have = {x["id"] for x in out[lib]}
+            have = {x["id"]: x for x in out[lib]}
+            # CVEs with unreadable version text: NVD's ranges added to the CNA's.
+            for cid in unparsed[lib]:
+                if cid in have and cid in entries:
+                    have[cid]["ranges"] += [r for r in entries[cid]["ranges"] if r not in have[cid]["ranges"]]
             extra = [e for cid, e in entries.items() if cid not in have]
             for e in extra:
                 e["source"] = "nvd"

@@ -28,26 +28,26 @@ OVERLAP = 4096
 
 def first_matches(f: IO[bytes], patterns: list[re.Pattern[bytes]], budget: list[int] | None = None) -> list[re.Match[bytes] | None]:
     """The first match of each pattern in a stream, reading it once in overlapping chunks. ``budget``: a one-element
-    list of bytes that may still be read (shared across files; reading stops when it is spent)."""
+    list of bytes that may still be read (shared across files; reading stops when it is spent, and what was read is
+    searched). A match that ends near a chunk's end is taken only from the next window, which holds it whole (all
+    patterns match far fewer than OVERLAP bytes)."""
     found: list[re.Match[bytes] | None] = [None] * len(patterns)
     tail = b""
-    while not all(found):
-        n = CHUNK if budget is None else min(CHUNK, budget[0])
-        if n <= 0:
-            break
-        chunk = f.read(n)
+    while True:
+        n = CHUNK if budget is None else min(CHUNK, max(0, budget[0]))
+        chunk = f.read(n) if n > 0 else b""
         if budget is not None:
             budget[0] -= len(chunk)
-        if not chunk:
-            break
+        last = not chunk
         window = tail + chunk
         for i, p in enumerate(patterns):
             if found[i] is None:
                 m = p.search(window)
-                if m:
+                if m and (last or m.end() <= len(window) - OVERLAP):
                     found[i] = m
-        tail = window[-OVERLAP:]
-    return found
+        if last or all(found):
+            return found
+        tail = window[-2 * OVERLAP:]
 
 
 @dataclass(frozen=True)
@@ -228,7 +228,7 @@ STATIC: tuple[tuple[str, re.Pattern[bytes]], ...] = (
     ("libpng", re.compile(rb"libpng version (1\.\d+\.\d+) - [A-Z][a-z]+ \d{1,2}, \d{4}")),
     ("libtiff", re.compile(rb"LIBTIFF, Version (\d+\.\d+\.\d+)")),
     ("libjpeg-turbo", re.compile(rb"libjpeg-turbo version (\d+\.\d+\.\d+(?:\.\d+)?) \(build \d{8}\)")),
-    ("curl", re.compile(rb"libcurl/(\d+\.\d+\.\d+)")),
+    ("curl", re.compile(rb"libcurl/(\d+\.\d+\.\d+)(?![\w.])")),
 )
 
 _EXTENSION = re.compile(r"\.(?:so|pyd|dylib|dll)(?:\.\d+)*$", re.I)

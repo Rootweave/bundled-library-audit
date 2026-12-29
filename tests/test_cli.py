@@ -34,6 +34,7 @@ def test_cli_errors(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert "nothing was scanned" in capsys.readouterr().err
     assert main(["--bogus"]) == 2
     assert main(["--python"]) == 2
+    assert main(["--python", "python3", str(empty)]) == 2
 
 
 def test_cli_zip_bomb_metadata(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

@@ -33,6 +33,9 @@ def test_build_image_only_linux() -> None:
     assert build_image("openssl", "3.0.7", "x.libs/libcrypto-12345678.so.3") is not None
     assert build_image("openssl", "3.0.7", "x/.dylibs/libcrypto.3.dylib") is None
     assert build_image("openssl", "3.0.7", "x.libs/libcrypto-3-x64-1234abcd.dll") is None
+    # A statically linked copy, or an extension module (also .so on macOS), is a build from source.
+    assert build_image("openssl", "1.1.1k", "x/_rust.abi3.so", static=True) is None
+    assert build_image("openssl", "1.1.1k", "x/_m.cpython-312-darwin.so") is None
 
 
 def test_range_semantics() -> None:

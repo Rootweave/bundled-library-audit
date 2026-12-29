@@ -115,3 +115,14 @@ def test_chunked_search_finds_late_strings() -> None:
     from bundled_library_audit.detect import CHUNK, identify_stream
     data = b"\x00" * (CHUNK * 3 - 10) + b"FFmpeg version 9.0.2\x00"
     assert identify_stream("x.libs/libavcodec-12345678.so.63", io.BytesIO(data)).version == "9.0.2"
+
+
+def test_match_at_chunk_end_waits_for_the_next_window() -> None:
+    import io
+
+    from bundled_library_audit.detect import CHUNK, identify_stream
+    # "libpng version 1.6.4" ends exactly at the chunk end and "0" follows: 1.6.40, not 1.6.4.
+    data = b"\x00" * (CHUNK - len(b"libpng version 1.6.4")) + b"libpng version 1.6.4" + b"0 - June 21, 2023\x00"
+    assert identify_stream("x.libs/libpng16-12345678.so.16.40.0", io.BytesIO(data)).version == "1.6.40"
+    data = b"\x00" * (CHUNK - len(b"FFmpeg version 6.1")) + b"FFmpeg version 6.1" + b"-snapshot-git\x00"
+    assert identify_stream("x.libs/libavcodec-12345678.so.60", io.BytesIO(data)).version is None

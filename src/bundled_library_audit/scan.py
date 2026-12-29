@@ -32,8 +32,11 @@ BUDGET = 2 * 1024 * 1024 * 1024
 # METADATA and RECORD larger than this are not read (real ones are a few KB to a few MB).
 SMALL = 16 * 1024 * 1024
 # Members that decompress to more than this many times their stored size are not read (zip bombs; real shared
-# libraries compress 2 to 10 times).
+# libraries compress 2 to 60 times): identified by name only.
 MAX_RATIO = 200
+# Extension modules and unknown shared libraries larger than this are not searched for static copies (CUDA libraries
+# of hundreds of MB would spend the budget).
+STATIC_MAX = 256 * 1024 * 1024
 STATIC_EVIDENCE = "version string (statically linked)"
 
 
@@ -85,14 +88,15 @@ def _siblings(found: list[Bundled]) -> list[Bundled]:
     return out
 
 
-def scan_wheel(wheel: str | os.PathLike[str] | IO[bytes], contents: Iterable[str] | None = None, static: bool = True) -> list[Bundled]:
+def scan_wheel(wheel: str | os.PathLike[str] | IO[bytes], contents: Iterable[str] | None = None, static: bool = True, warnings: list[str] | None = None) -> list[Bundled]:
     """The bundled libraries of a wheel file (a path or a binary file object, which may be a lazy remote file).
 
     ``contents``: the libraries whose files are read for version strings (default: all); others are identified by
     their names only, which saves reading large files from a remote wheel. ``static``: also search the extension
-    modules for statically linked libraries. Raises zipfile.BadZipFile, OSError, RuntimeError, NotImplementedError or
-    ValueError for broken wheels.
+    modules for statically linked libraries. ``warnings``: gets what could not be read. Raises (zipfile.BadZipFile,
+    OSError, ...) if the wheel itself cannot be read; a broken member is skipped with a warning.
     """
+    warn = warnings.append if warnings is not None else (lambda _: None)
     read = None if contents is None else set(contents)
     budget = [BUDGET]
     with zipfile.ZipFile(wheel) as z:
@@ -103,26 +107,37 @@ def scan_wheel(wheel: str | os.PathLike[str] | IO[bytes], contents: Iterable[str
             with z.open(meta) as f:
                 dist, version = _metadata(f.read(min(meta.file_size, SMALL)).decode("utf-8", "replace"))
         out = []
+        budget_noted = False
         for info in infos:
             n = info.filename
             if n.endswith("/"):
                 continue
-            if info.file_size > 1024 * 1024 and info.file_size > MAX_RATIO * max(1, info.compress_size):
-                continue
-            if static and is_extension_module(n):
-                if budget[0] <= 0:
-                    break
-                with z.open(info) as f:
-                    out.extend(Bundled(dist, version, n, found) for found in static_libraries_stream(f, budget))
-                continue
             named = library_of(n)
-            if named is None:
+            extension = static and named is None and is_extension_module(n)
+            if named is None and not extension:
                 continue
-            if (read is None or named[0].name in read) and named[0].content is not None and budget[0] > 0:
-                with z.open(info) as f:
-                    found = identify_stream(n, f, budget)
-            else:
-                found = identify_stream(n, None)
+            bomb = info.file_size > 1024 * 1024 and info.file_size > MAX_RATIO * max(1, info.compress_size)
+            readable = not bomb and budget[0] > 0
+            if bomb:
+                warn(f"{n}: decompresses to {info.file_size} bytes from {info.compress_size}: not read")
+            elif budget[0] <= 0 and not budget_noted:
+                warn(f"read budget of {BUDGET} bytes spent: later files identified by name only")
+                budget_noted = True
+            try:
+                if extension:
+                    if readable and info.file_size <= STATIC_MAX:
+                        with z.open(info) as f:
+                            out.extend(Bundled(dist, version, n, found) for found in static_libraries_stream(f, budget))
+                    continue
+                assert named is not None
+                if readable and (read is None or named[0].name in read) and named[0].content is not None:
+                    with z.open(info) as f:
+                        found = identify_stream(n, f, budget)
+                else:
+                    found = identify_stream(n, None)
+            except Exception as e:  # noqa: BLE001 - a broken member (zlib/lzma/bz2 errors, bad CRC, ...)
+                warn(f"{n}: not read ({type(e).__name__}: {e})")
+                found = identify_stream(n, None) if named is not None else None
             if found is not None:
                 out.append(Bundled(dist, version, n, found))
         return _siblings(out)
@@ -134,13 +149,24 @@ def _records(site: Path, warnings: list[str]) -> Iterator[tuple[str, str, list[s
             with open(info / "METADATA", "rb") as f:
                 name, version = _metadata(f.read(SMALL).decode("utf-8", "replace"))
             with open(info / "RECORD", "rb") as f:
-                text = f.read(SMALL).decode("utf-8", "replace").replace("\x00", "")
+                raw = f.read(SMALL + 1)
+            if len(raw) > SMALL:
+                warnings.append(f"{info / 'RECORD'}: larger than {SMALL} bytes, only its beginning is read")
+            text = raw[:SMALL].decode("utf-8", "replace").replace("\x00", "")
             csv.field_size_limit(max(csv.field_size_limit(), SMALL))
             rows = list(csv.reader(io.StringIO(text)))
         except (OSError, csv.Error, ValueError) as e:
             warnings.append(f"{info}: not read ({e})")
             continue
         yield name or info.name, version, [r[0] for r in rows if r and r[0]]
+
+
+def _prefix(site: Path) -> Path:
+    """The environment prefix of a site-packages directory (prefix/lib/pythonX.Y/site-packages, prefix/Lib/site-packages):
+    RECORD entries may point there (the data scheme: prefix/lib/libssl.so.3)."""
+    if site.name == "site-packages":
+        return site.parents[2] if site.parent.name.lower().startswith("python") and len(site.parents) > 2 else site.parent.parent
+    return site
 
 
 def scan_environment(paths: Iterable[str] | None = None) -> Scan:
@@ -155,6 +181,7 @@ def scan_environment(paths: Iterable[str] | None = None) -> Scan:
             continue
         seen_dirs.add(site)
         found: list[Bundled] = []
+        prefix = _prefix(site)
         for name, version, files in _records(site, result.warnings):
             result.distributions += 1
             for rel in files:
@@ -162,20 +189,30 @@ def scan_environment(paths: Iterable[str] | None = None) -> Scan:
                 if not extension and library_of(rel) is None:
                     continue
                 try:
-                    path = (site / rel).resolve()
-                    # Inside the scanned directory, a regular file, once.
-                    if site not in path.parents or path in seen_files or not stat.S_ISREG(os.stat(path).st_mode):
+                    # Inside the environment (by the path as written: an installer may link files from a cache, as uv
+                    # does), a regular file (the link's target), once.
+                    lexical = Path(os.path.normpath(site / rel))
+                    if prefix != lexical and prefix not in lexical.parents:
+                        result.warnings.append(f"{site / rel}: outside the environment, not read")
+                        continue
+                    path = lexical.resolve()
+                    st = os.stat(path)
+                    if path in seen_files or not stat.S_ISREG(st.st_mode):
                         continue
                     seen_files.add(path)
                     with open(path, "rb") as f:
                         if extension:
-                            found.extend(Bundled(name, version, str(path), x) for x in static_libraries_stream(f, budget))
+                            if st.st_size <= STATIC_MAX:
+                                found.extend(Bundled(name, version, str(path), x) for x in static_libraries_stream(f, budget))
                         else:
                             x = identify_stream(rel, f, budget)
                             if x is not None:
                                 found.append(Bundled(name, version, str(path), x))
                 except (OSError, ValueError) as e:
                     result.warnings.append(f"{site / rel}: not read ({e})")
+                    named = library_of(rel)
+                    if named is not None:
+                        found.append(Bundled(name, version, str(site / rel), identify_stream(rel, None)))
         result.bundled.extend(_siblings(found))
     if budget[0] <= 0:
         result.warnings.append(f"stopped reading after {BUDGET} bytes; some files were not searched")

@@ -9,7 +9,6 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
-import zipfile
 from pathlib import Path
 
 from .scan import Bundled, scan_environment, scan_wheel
@@ -45,12 +44,15 @@ def main(argv: list[str] | None = None) -> int:
     wheels = [a for a in args if a.endswith(".whl")]
     sites = [a for a in args if not a.endswith(".whl")]
     scanned = 0  # wheels read, plus installed distributions found
+    if python is not None and args:
+        print("bundled-library-audit: --python scans that interpreter's environment; it cannot be combined with wheels or directories", file=sys.stderr)
+        return 2
     for w in wheels:
         try:
-            bundled += scan_wheel(w)
+            bundled += scan_wheel(w, warnings=warnings)
             scanned += 1
-        except (OSError, zipfile.BadZipFile, RuntimeError, NotImplementedError, ValueError, EOFError) as e:
-            warnings.append(f"{w}: not a readable wheel ({e})")
+        except Exception as e:  # noqa: BLE001 - any broken wheel: zip, zlib, lzma, OS errors
+            warnings.append(f"{w}: not a readable wheel ({type(e).__name__}: {e})")
     for s in sites:
         if not Path(s).is_dir():
             warnings.append(f"{s}: not a directory")
@@ -72,7 +74,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"bundled-library-audit: warning: {w}", file=sys.stderr)
     rows = []
     for b in bundled:
-        image = build_image(b.found.library, b.found.version, b.path) if b.found.version else None
+        image = build_image(b.found.library, b.found.version, b.path, static=b.found.evidence.endswith("(statically linked)")) if b.found.version else None
         vulns = affected(b.found.library, b.found.version) if b.found.version and image is None else []
         rows.append({
             "distribution": b.distribution, "distribution_version": b.distribution_version, "path": b.path,

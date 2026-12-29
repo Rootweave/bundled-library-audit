@@ -1,5 +1,5 @@
 {
-"built": "2026-12-29T15:48:20+00:00",
+"built": "2026-12-29T15:55:57+00:00",
 "cvelist": "cves.zip",
 "libraries": {
 "aom": [
@@ -102929,6 +102929,81 @@
 {
 "introduced": "1.1.0",
 "last_affected": "1.1.0g"
+},
+{
+"version": "1.0.2"
+},
+{
+"version": "1.0.2-beta1"
+},
+{
+"version": "1.0.2-beta2"
+},
+{
+"version": "1.0.2-beta3"
+},
+{
+"version": "1.0.2a"
+},
+{
+"version": "1.0.2b"
+},
+{
+"version": "1.0.2c"
+},
+{
+"version": "1.0.2d"
+},
+{
+"version": "1.0.2e"
+},
+{
+"version": "1.0.2f"
+},
+{
+"version": "1.0.2g"
+},
+{
+"version": "1.0.2h"
+},
+{
+"version": "1.0.2i"
+},
+{
+"version": "1.0.2j"
+},
+{
+"version": "1.0.2k"
+},
+{
+"version": "1.0.2l"
+},
+{
+"version": "1.0.2m"
+},
+{
+"version": "1.1.0"
+},
+{
+"version": "1.1.0a"
+},
+{
+"version": "1.1.0b"
+},
+{
+"version": "1.1.0c"
+},
+{
+"version": "1.1.0d"
+},
+{
+"version": "1.1.0e"
+},
+{
+"version": "1.1.0f"
+},
+{
+"version": "1.1.0g"
 }
 ],
 "summary": null

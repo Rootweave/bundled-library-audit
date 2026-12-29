@@ -28,16 +28,15 @@ BUILD_IMAGE_VERSIONS: dict[tuple[str, str], str] = {
     ("libxml2", "2.9.1"): "CentOS 7 (manylinux2014)",
     ("libxml2", "2.9.7"): "AlmaLinux 8 (manylinux_2_28)",
     ("libxml2", "2.9.13"): "AlmaLinux 9 (manylinux_2_34)",
-    ("zlib", "1.2.7"): "CentOS 7 (manylinux2014)",
-    ("zlib", "1.2.11"): "AlmaLinux 8 (manylinux_2_28)",
 }
 
 
-def build_image(library: str, version: str, path: str = "x.so") -> str | None:
+def build_image(library: str, version: str, path: str = "libx.so", static: bool = False) -> str | None:
     """The manylinux build image whose distribution packages this library version (backports possible), or None.
-    Only for Linux shared libraries (``.so``): a macOS or Windows library of the same version is an upstream build."""
+    Only for Linux shared libraries bundled as files (libX-hash.so.N): a statically linked copy, or a macOS or Windows
+    library of the same version, is a build from source."""
     base = path.replace("\\", "/").rsplit("/", 1)[-1]
-    if ".so" not in base or base.endswith((".dylib", ".dll", ".pyd")):
+    if static or not re.match(r"lib[\w+]+(?:-[0-9a-f]{8})*\.so(?:\.|$)", base):
         return None
     return BUILD_IMAGE_VERSIONS.get((library, version))
 
