@@ -71,7 +71,7 @@ warnings on stderr.
 bundled libraries as nested components (version, the library's CPE, the
 files found, and how the version was found as evidence), and the known
 vulnerabilities as `vulnerabilities` affecting those nested components, for
-tools that read SBOMs. (Grype 0.1x on such an SBOM matched the Python
+tools that read SBOMs. (Grype 0.124.0 on such an SBOM, 2026-12-29, matched the Python
 packages' own advisories and some of the nested components by CPE, not all;
 the `vulnerabilities` section is this tool's own result.)
 
