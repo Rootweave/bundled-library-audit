@@ -5,7 +5,7 @@ from bundled_library_audit.scan import scan_environment, scan_wheel
 
 FILES = {
     "demo/__init__.py": b"",
-    "demo/_ext.cpython-312-x86_64-linux-gnu.so": b"\x7fELF OpenSSL 3.0.0 statically? not counted",
+    "demo/_ext.cpython-312-x86_64-linux-gnu.so": b"\x7fELF OpenSSL 3.0.0 is not a version string with a date",
     "demo.libs/libcrypto-5d91a9a8.so.1.1": b"\x7fELF\x00OpenSSL 1.1.1w  11 Sep 2023\x00",
     "demo.libs/libwebp-74f033ac.so.7.1.7": b"\x7fELF\x00",
     "demo-1.0.dist-info/METADATA": b"Metadata-Version: 2.1\nName: demo\nVersion: 1.0\n\nbody Name: other\n",

@@ -62,3 +62,13 @@ def test_not_libraries() -> None:
     # A version string of another library in the file does not count for this one.
     found = identify("Pillow.libs/libtiff-b953f5f2.so.6.0.1", b"\x00deflate 1.2.8 Copyright\x00")
     assert found is not None and found.library == "libtiff" and found.version is None
+
+
+def test_static() -> None:
+    from bundled_library_audit.detect import is_extension_module, static_libraries
+    # cryptography 51.0.1's _rust.abi3.so: OpenSSL linked in; other texts mentioning OpenSSL do not count.
+    data = b"\x00OpenSSL 3's legacy provider failed\x00OpenSSL 4.1.1 1 Dec 2026\x00 inflate 1.3.1 Copyright 1995-2024 Mark Adler \x00"
+    assert [(f.library, f.version) for f in static_libraries(data)] == [("openssl", "4.1.1"), ("zlib", "1.3.1")]
+    assert static_libraries(b"\x00OpenSSL 3's legacy provider\x00") == []
+    assert is_extension_module("cryptography/hazmat/bindings/_rust.abi3.so") and is_extension_module("x/_m.cp312-win_amd64.pyd")
+    assert not is_extension_module("demo.libs/libcrypto-5d91a9a8.so.3") and not is_extension_module("x/__init__.py")

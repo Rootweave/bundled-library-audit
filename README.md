@@ -42,7 +42,9 @@ libavcodec but not the bundled OpenSSL, libwebp or libpq.
   they are the release (zstd, Brotli, xz, OpenJPEG, Little CMS, HarfBuzz,
   GEOS, SQLite). Libraries whose files do not say their release (libwebp,
   FreeType, libpq, OpenLDAP, ...) are reported with an unknown version, not
-  a guessed one.
+  a guessed one. Statically linked copies are found by version strings
+  specific enough to count (OpenSSL with its release date, as in
+  cryptography's `_rust.abi3.so`; zlib's copyright line).
 - Known vulnerabilities: OpenSSL and curl from the CVE records these
   projects publish as their own CNAs; 25 more libraries (libpng, libtiff,
   libjpeg-turbo, libwebp, FreeType, libxml2, SQLite, expat, zlib, FFmpeg,
@@ -66,8 +68,7 @@ opencv-python-headless 5.1.0.95: openssl 1.1.1w (libcrypto-5d91a9a8.so.1.1) - 34
 
 Planned next: release tables for libraries that number their shared
 libraries independently (libwebp, FreeType), vulnerability data for the other
-bundled libraries (NVD CPE configurations where the projects write no ranges
-themselves), libraries linked statically into extension modules, and OSV
+bundled libraries, more statically linked libraries (libxml2 in lxml), and OSV
 records under the Python package (for example, the opencv-python-headless
 versions whose binary wheels bundle OpenSSL 1.1.1w), so that existing
 scanners see them without changes; these have to say which wheels

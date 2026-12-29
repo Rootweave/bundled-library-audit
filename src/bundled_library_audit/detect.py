@@ -15,7 +15,7 @@ import re
 from dataclasses import dataclass
 from typing import Callable
 
-__all__ = ["Found", "LIBRARIES", "identify", "library_of"]
+__all__ = ["Found", "LIBRARIES", "STATIC", "identify", "is_extension_module", "library_of", "static_libraries"]
 
 
 @dataclass(frozen=True)
@@ -142,3 +142,29 @@ def identify(filename: str, data: bytes | None = None) -> Found | None:
         if base.startswith("libgeos-") or base.startswith("libgeos.so"):
             return Found(lib.name, _same(numbers), f"shared library version {numbers}")
     return Found(lib.name, None, "file name")
+
+
+# Libraries linked statically into an extension module (cryptography links OpenSSL into _rust.abi3.so), recognized by
+# version strings specific enough not to occur otherwise: OpenSSL's OPENSSL_VERSION_TEXT with its release date, zlib's
+# copyright line. The module's name says nothing, so only such strings count.
+STATIC: tuple[tuple[str, re.Pattern[bytes]], ...] = (
+    ("openssl", re.compile(rb"OpenSSL (\d+\.\d+\.\d+[a-z]{0,2}) {1,2}\d{1,2} [A-Z][a-z]{2} \d{4}")),
+    ("zlib", re.compile(rb"(?:inflate|deflate) (1\.\d+(?:\.\d+)*) Copyright 1995-\d{4} ")),
+)
+
+_EXTENSION = re.compile(r"\.(?:so|pyd|dylib)(?:\.\d+)*$")
+
+
+def is_extension_module(filename: str) -> bool:
+    """A compiled module or shared library that is not a known bundled library (where static copies may hide)."""
+    return bool(_EXTENSION.search(filename)) and library_of(filename) is None
+
+
+def static_libraries(data: bytes) -> list[Found]:
+    """Libraries statically linked into a module, by their version strings (one per library: the first)."""
+    out = []
+    for name, pattern in STATIC:
+        m = pattern.search(data)
+        if m:
+            out.append(Found(name, m.group(1).decode("ascii"), "version string (statically linked)"))
+    return out
