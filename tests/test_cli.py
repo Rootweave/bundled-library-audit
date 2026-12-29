@@ -44,3 +44,20 @@ def test_cli_zip_bomb_metadata(tmp_path: Path, capsys: pytest.CaptureFixture[str
         z.writestr("bomb-1.0.dist-info/METADATA", b"Name: bomb\nVersion: 1.0\n\n" + b"x" * (100 * 1024 * 1024))
     assert main([str(wheel)]) == 0
     assert "0 bundled library files" in capsys.readouterr().out
+
+
+def test_cli_cyclonedx(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    wheel = tmp_path / "demo-1.0-py3-none-manylinux_2_17_x86_64.whl"
+    with zipfile.ZipFile(wheel, "w") as z:
+        z.writestr("demo-1.0.dist-info/METADATA", "Name: Demo_Pkg\nVersion: 1.0\n")
+        z.writestr("demo.libs/libcrypto-5d91a9a8.so.1.1", b"\x00OpenSSL 1.1.1w  11 Sep 2023\x00")
+        z.writestr("demo.libs/libssl-28bef1ac.so.1.1", b"\x00")
+    assert main(["--cyclonedx", str(wheel)]) == 1
+    bom = json.loads(capsys.readouterr().out)
+    assert bom["bomFormat"] == "CycloneDX" and bom["specVersion"] == "1.6"
+    (parent,) = bom["components"]
+    assert parent["purl"] == "pkg:pypi/demo-pkg@1.0"
+    (child,) = parent["components"]  # both files of one OpenSSL
+    assert child["name"] == "openssl" and child["version"] == "1.1.1w" and child["cpe"] == "cpe:2.3:a:openssl:openssl:1.1.1w:*:*:*:*:*:*:*"
+    assert len(child["evidence"]["occurrences"]) == 2
+    assert all(v["affects"] == [{"ref": child["bom-ref"]}] for v in bom["vulnerabilities"]) and len(bom["vulnerabilities"]) >= 34

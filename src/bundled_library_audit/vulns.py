@@ -66,9 +66,23 @@ def version_key(library: str, version: str) -> tuple[object, ...] | None:
 
 
 @cache
+def _file() -> dict:
+    return json.loads(resources.files(__package__).joinpath("data/vulnerabilities.json").read_text("utf-8"))
+
+
 def _data() -> dict[str, list[dict]]:
-    text = resources.files(__package__).joinpath("data/vulnerabilities.json").read_text("utf-8")
-    return json.loads(text)["libraries"]
+    return _file()["libraries"]
+
+
+def cpe_product(library: str) -> str | None:
+    """The NVD CPE "vendor:product" of a library (openssl:openssl, webmproject:libwebp), or None."""
+    return _file().get("cpe", {}).get(library)
+
+
+def data_info() -> dict[str, str | None]:
+    """When the vulnerability data was built and from which cvelistV5 release."""
+    d = _file()
+    return {"built": d.get("built"), "cvelist": d.get("cvelist")}
 
 
 def _in(library: str, key: tuple[object, ...], r: dict) -> bool:

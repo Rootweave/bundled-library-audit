@@ -1,4 +1,4 @@
-"""bundled-library-audit [--json] [--python INTERPRETER] [WHEEL | SITE-PACKAGES ...]
+"""bundled-library-audit [--json | --cyclonedx] [--python INTERPRETER] [WHEEL | SITE-PACKAGES ...]
 
 The native libraries bundled in installed wheels (default: the environment of the Python running this command, or of
 INTERPRETER) or in wheel files, their versions, and the known vulnerabilities in them.
@@ -26,7 +26,8 @@ def main(argv: list[str] | None = None) -> int:
         print(__doc__)
         return 0
     as_json = "--json" in args
-    args = [a for a in args if a != "--json"]
+    as_cyclonedx = "--cyclonedx" in args
+    args = [a for a in args if a not in ("--json", "--cyclonedx")]
     python = None
     if "--python" in args:
         i = args.index("--python")
@@ -81,7 +82,10 @@ def main(argv: list[str] | None = None) -> int:
             "library": b.found.library, "version": b.found.version, "evidence": b.found.evidence,
             "vulnerability_data": has_data(b.found.library), "vulnerabilities": [v.id for v in vulns], "build_image": image,
         })
-    if as_json:
+    if as_cyclonedx:
+        from .cyclonedx import to_cyclonedx
+        print(json.dumps(to_cyclonedx(rows), indent=1))
+    elif as_json:
         print(json.dumps(rows, indent=1))
     else:
         # One line per distribution, library and version (a library's files: libssl and libcrypto, one per platform in

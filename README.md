@@ -52,6 +52,7 @@ bundled-library-audit --python .venv/bin/python       # another environment (whe
 bundled-library-audit path/to/site-packages           # an environment's directory
 bundled-library-audit some_package-1.0-...-manylinux_2_28_x86_64.whl
 bundled-library-audit --json ...                      # one JSON object per bundled library file
+bundled-library-audit --cyclonedx ...                 # a CycloneDX 1.6 SBOM (see below)
 ```
 
 ```
@@ -65,6 +66,14 @@ Exit status: 1 if a bundled library has known vulnerabilities, 2 if nothing
 could be scanned (a broken wheel, a directory without installed
 distributions), else 0. Files that could not be read are reported as
 warnings on stderr.
+
+`--cyclonedx` writes the scanned distributions as components with their
+bundled libraries as nested components (version, the library's CPE, the
+files found, and how the version was found as evidence), and the known
+vulnerabilities as `vulnerabilities` affecting those nested components, for
+tools that read SBOMs. (Grype 0.1x on such an SBOM matched the Python
+packages' own advisories and some of the nested components by CPE, not all;
+the `vulnerabilities` section is this tool's own result.)
 
 JSON fields: `distribution`, `distribution_version`, `path`, `library`,
 `version` (null if not known), `evidence` (how the version was found),
