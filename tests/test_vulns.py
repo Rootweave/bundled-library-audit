@@ -58,3 +58,8 @@ def test_data_review_cases() -> None:
     assert "CVE-2022-3602" in ids("openssl", "3.0.6") and "CVE-2022-3602" not in ids("openssl", "3.0.7")
     # Kerberos: NVD's generic mit:kerberos (versions 4.0, 5.0) is not used.
     assert "CVE-2000-0546" not in ids("kerberos", "1.15.1")
+
+
+def test_excluded() -> None:
+    # minizip's CVE, attached by NVD to zlib, is not in libz.
+    assert "CVE-2023-45853" not in {v.id for v in affected("zlib", "1.2.13")}

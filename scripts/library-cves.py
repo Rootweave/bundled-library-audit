@@ -156,7 +156,14 @@ if nvd_dir:
             out[lib] = sorted(entries.values(), key=lambda x: x["id"])
             nvd_stats[lib] = len(entries)
 
-data = {"built": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "cvelist": release, "sources": {**{k: f"CVE records of CNA {v[0]}" + (" (and NVD for CVEs without such a record)" if nvd_dir and k in NVD_SUPPLEMENT else "") for k, v in SOURCES.items()}, **{k: f"NVD CPE configurations ({', '.join(v)})" for k, v in NVD_PRODUCTS.items() if nvd_dir}}, "libraries": out}
+# CVEs that NVD attaches to a library's product but that are not in the library as bundled (each with its reason).
+EXCLUDE = {
+    ("zlib", "CVE-2023-45853"): "in minizip (zlib's contrib directory), which is not part of libz",
+}
+for (lib, cid), _reason in EXCLUDE.items():
+    out[lib] = [x for x in out.get(lib, []) if x["id"] != cid]
+
+data = {"built": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "cvelist": release, "sources": {**{k: f"CVE records of CNA {v[0]}" + (" (and NVD for CVEs without such a record)" if nvd_dir and k in NVD_SUPPLEMENT else "") for k, v in SOURCES.items()}, **{k: f"NVD CPE configurations ({', '.join(v)})" for k, v in NVD_PRODUCTS.items() if nvd_dir}}, "excluded": {f"{lib}/{cid}": reason for (lib, cid), reason in EXCLUDE.items()}, "libraries": out}
 with open(sys.argv[2], "w", encoding="utf-8") as f:
     json.dump(data, f, indent=0, sort_keys=True)
     f.write("\n")

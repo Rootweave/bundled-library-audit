@@ -13,7 +13,14 @@ Dependabot) look up the Python package and its version only, so a vulnerable
 library inside a wheel is invisible to them unless the Python project
 publishes its own advisory.
 
-Examples, checked on 2026-12-29:
+Across the releases since 2025-01-01 of the 38 projects among the 2,000 most
+downloaded on PyPI whose newest Linux wheel bundles shared libraries, 269 of
+496 manylinux x86_64 wheels bundle at least one library version with known
+vulnerabilities, and so do the newest releases of 16 of the 38 projects
+(cadquery-ocp, faiss-cpu, h5py, memray, netcdf4, opencv-python and its
+variants, pikepdf, pillow, psycopg-binary, psycopg2-binary, pyogrio, pyproj,
+rasterio, scs; `scripts/versions.py`, 2026-12-29, before excluding minizip's
+zlib CVE). Examples:
 
 - opencv-python-headless's manylinux2014 wheels bundle `libcrypto.so.1.1`,
   OpenSSL 1.1.1w of September 2023, in every release from 4.9.0.80 (December

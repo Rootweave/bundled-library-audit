@@ -13,7 +13,7 @@ from bundled_library_audit.scan import scan_wheel  # noqa: E402
 sys.path.insert(0, "scripts")
 from survey import RangeFile, pick  # noqa: E402
 
-CONTENTS = {"openssl", "libpng", "libtiff", "libjpeg-turbo", "kerberos"}
+CONTENTS = {"openssl", "libpng", "libtiff", "libjpeg-turbo", "kerberos", "curl", "qt", "hdf5", "bzip2"}
 
 
 def releases(project, since):
