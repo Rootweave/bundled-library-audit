@@ -1,7 +1,8 @@
-"""bundled-library-audit [--json | --cyclonedx] [--python INTERPRETER] [WHEEL | SITE-PACKAGES ...]
+"""bundled-library-audit [--json | --cyclonedx] [--python INTERPRETER] [WHEEL | SITE-PACKAGES | NODE_MODULES ...]
 
 The native libraries bundled in installed wheels (default: the environment of the Python running this command, or of
-INTERPRETER) or in wheel files, their versions, and the known vulnerabilities in them.
+INTERPRETER), in wheel files, or in npm packages (a node_modules directory, or a project directory with one), their
+versions, and the known vulnerabilities in them.
 Exit status: 0 if no bundled library has a known vulnerability, 1 if one has, 2 on errors (nothing could be scanned)."""
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from .npm import scan_node_modules
 from .scan import Bundled, scan_environment, scan_wheel
 from .vulns import affected, build_image, has_data
 
@@ -57,7 +59,16 @@ def main(argv: list[str] | None = None) -> int:
     for s in sites:
         if not Path(s).is_dir():
             warnings.append(f"{s}: not a directory")
-    if sites or not wheels:
+    # node_modules directories (or a project directory with one): npm packages.
+    npm_dirs = [s for s in sites if Path(s).is_dir() and (Path(s).name == "node_modules" or (Path(s) / "node_modules").is_dir())]
+    for d in npm_dirs:
+        nm = Path(d) if Path(d).name == "node_modules" else Path(d) / "node_modules"
+        result = scan_node_modules(nm)
+        bundled += result.bundled
+        warnings += result.warnings
+        scanned += result.distributions
+    sites = [s for s in sites if s not in npm_dirs]
+    if sites or not (wheels or npm_dirs):
         try:
             # Directories given: those (never the running environment instead); else INTERPRETER's or this one's.
             paths = [s for s in sites if Path(s).is_dir()] if sites else (_interpreter_paths(python) if python else None)

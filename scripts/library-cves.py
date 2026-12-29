@@ -93,6 +93,10 @@ NVD_PRODUCTS = {
     "aom": ["aomedia:aomedia", "aomedia:libaom"], "cyrus-sasl": ["cmu:cyrus-sasl"],
     "qt": ["qt:qt"], "hdf5": ["hdfgroup:hdf5"], "bzip2": ["bzip:bzip2", "bzip2_project:bzip2"], "libheif": ["struktur:libheif"],
     "libvpx": ["webmproject:libvpx"], "dav1d": ["videolan:dav1d"], "nghttp2": ["nghttp2:nghttp2"], "openblas": ["openblas_project:openblas"],
+    # sharp-libvips (npm) libraries.
+    "cairo": ["cairographics:cairo"], "glib": ["gnome:glib"], "librsvg": ["gnome:librsvg"], "libarchive": ["libarchive:libarchive"],
+    "libexif": ["libexif_project:libexif"], "pango": ["gnome:pango"], "pixman": ["pixman:pixman"], "fontconfig": ["fontconfig_project:fontconfig"],
+    "libffi": ["libffi_project:libffi"], "libvips": ["libvips:libvips"], "fribidi": ["gnu:fribidi"],
 }
 # For the CNA libraries, NVD fills in the CVEs the CNA wrote no usable record for (curl became its own CNA in 2024).
 NVD_SUPPLEMENT = {"openssl": ["openssl:openssl"], "curl": ["haxx:curl", "haxx:libcurl"]}

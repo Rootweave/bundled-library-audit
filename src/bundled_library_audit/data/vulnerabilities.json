@@ -1,26 +1,35 @@
 {
-"built": "2026-12-29T16:27:20+00:00",
+"built": "2026-12-29T16:30:27+00:00",
 "cpe": {
 "aom": "aomedia:aomedia",
 "brotli": "google:brotli",
 "bzip2": "bzip:bzip2",
+"cairo": "cairographics:cairo",
 "curl": "haxx:curl",
 "cyrus-sasl": "cmu:cyrus-sasl",
 "dav1d": "videolan:dav1d",
 "expat": "libexpat_project:libexpat",
 "ffmpeg": "ffmpeg:ffmpeg",
+"fontconfig": "fontconfig_project:fontconfig",
 "freetype": "freetype:freetype",
+"fribidi": "gnu:fribidi",
 "geos": "osgeo:geos",
+"glib": "gnome:glib",
 "harfbuzz": "harfbuzz_project:harfbuzz",
 "hdf5": "hdfgroup:hdf5",
 "kerberos": "mit:kerberos_5",
 "lcms2": "littlecms:little_cms",
+"libarchive": "libarchive:libarchive",
 "libavif": "aomedia:libavif",
+"libexif": "libexif_project:libexif",
+"libffi": "libffi_project:libffi",
 "libheif": "struktur:libheif",
 "libjpeg-turbo": "libjpeg-turbo:libjpeg-turbo",
 "libpng": "libpng:libpng",
+"librsvg": "gnome:librsvg",
 "libsodium": "libsodium_project:libsodium",
 "libtiff": "libtiff:libtiff",
+"libvips": "libvips:libvips",
 "libvpx": "webmproject:libvpx",
 "libwebp": "webmproject:libwebp",
 "libxml2": "xmlsoft:libxml2",
@@ -30,6 +39,8 @@
 "openjpeg": "uclouvain:openjpeg",
 "openldap": "openldap:openldap",
 "openssl": "openssl:openssl",
+"pango": "gnome:pango",
+"pixman": "pixman:pixman",
 "qt": "qt:qt",
 "sqlite": "sqlite:sqlite",
 "xz": "tukaani:xz",
@@ -532,6 +543,112 @@
 "ranges": [
 {
 "fixed": "0.4.4",
+"introduced": "0"
+}
+],
+"summary": null
+}
+],
+"cairo": [
+{
+"id": "CVE-2014-5116",
+"published": "2014-07-29T14:55:08.127",
+"ranges": [
+{
+"version": "1.10.2"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2016-3190",
+"published": "2016-04-21T14:59:01.357",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "1.12.16"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2016-9082",
+"published": "2017-02-03T15:59:00.667",
+"ranges": [
+{
+"version": "1.14.6"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2017-7475",
+"published": "2017-05-19T20:29:00.207",
+"ranges": [
+{
+"version": "1.15.4"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2017-9814",
+"published": "2017-07-17T13:18:30.937",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "1.15.6"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2018-18064",
+"published": "2018-10-08T18:29:00.270",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "1.15.14"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2018-19876",
+"published": "2018-12-05T20:29:00.240",
+"ranges": [
+{
+"version": "1.16.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2019-6461",
+"published": "2019-01-16T18:29:00.510",
+"ranges": [
+{
+"version": "1.16.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2019-6462",
+"published": "2019-01-16T18:29:00.573",
+"ranges": [
+{
+"version": "1.16.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2020-35492",
+"published": "2021-03-18T19:15:13.230",
+"ranges": [
+{
+"fixed": "1.17.4",
 "introduced": "0"
 }
 ],
@@ -58974,6 +59091,29 @@
 "summary": null
 }
 ],
+"fontconfig": [
+{
+"id": "CVE-2016-5384",
+"published": "2016-08-13T01:59:05.273",
+"ranges": [
+{
+"fixed": "2.12.1",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2026-34085",
+"published": "2026-03-25T17:17:09.210",
+"ranges": [
+{
+"version": "2.17.0"
+}
+],
+"summary": null
+}
+],
 "freetype": [
 {
 "id": "CVE-2006-0747",
@@ -63609,7 +63749,1219 @@
 "summary": null
 }
 ],
+"fribidi": [
+{
+"id": "CVE-2019-18397",
+"published": "2019-11-13T14:15:10.287",
+"ranges": [
+{
+"introduced": "1.0.0",
+"last_affected": "1.0.7"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2022-25308",
+"published": "2022-09-06T18:15:11.437",
+"ranges": [
+{
+"fixed": "1.0.12",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2022-25309",
+"published": "2022-09-06T18:15:11.493",
+"ranges": [
+{
+"fixed": "1.0.12",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2022-25310",
+"published": "2022-09-06T18:15:11.557",
+"ranges": [
+{
+"fixed": "1.0.12",
+"introduced": "0"
+}
+],
+"summary": null
+}
+],
 "geos": [],
+"glib": [
+{
+"id": "CVE-2008-4316",
+"published": "2009-03-14T18:30:00.343",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "2.16.4"
+},
+{
+"version": "2.2.1"
+},
+{
+"version": "2.14.5"
+},
+{
+"version": "2.14.6"
+},
+{
+"version": "2.16.3"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2009-3289",
+"published": "2009-09-22T10:30:00.703",
+"ranges": [
+{
+"version": "2.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2012-0039",
+"published": "2012-01-14T17:55:01.257",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "2.31.8"
+},
+{
+"version": "1.1.12"
+},
+{
+"version": "1.1.12-1"
+},
+{
+"version": "1.1.15"
+},
+{
+"version": "1.2.0"
+},
+{
+"version": "1.2.1"
+},
+{
+"version": "1.2.2"
+},
+{
+"version": "1.2.3"
+},
+{
+"version": "1.2.4"
+},
+{
+"version": "1.2.5"
+},
+{
+"version": "1.2.6"
+},
+{
+"version": "1.2.7"
+},
+{
+"version": "1.2.8"
+},
+{
+"version": "1.2.9"
+},
+{
+"version": "1.2.10"
+},
+{
+"version": "1.3.9"
+},
+{
+"version": "1.3.10"
+},
+{
+"version": "1.3.11"
+},
+{
+"version": "1.3.12"
+},
+{
+"version": "1.3.13"
+},
+{
+"version": "1.3.14"
+},
+{
+"version": "1.3.15"
+},
+{
+"version": "2.0"
+},
+{
+"version": "2.0.0"
+},
+{
+"version": "2.0.1"
+},
+{
+"version": "2.0.2"
+},
+{
+"version": "2.0.3"
+},
+{
+"version": "2.0.4"
+},
+{
+"version": "2.0.5"
+},
+{
+"version": "2.0.6"
+},
+{
+"version": "2.0.7"
+},
+{
+"version": "2.1.0"
+},
+{
+"version": "2.1.1"
+},
+{
+"version": "2.1.2"
+},
+{
+"version": "2.1.3"
+},
+{
+"version": "2.1.4"
+},
+{
+"version": "2.1.5"
+},
+{
+"version": "2.2.0"
+},
+{
+"version": "2.2.1"
+},
+{
+"version": "2.2.2"
+},
+{
+"version": "2.2.3"
+},
+{
+"version": "2.3.0"
+},
+{
+"version": "2.3.1"
+},
+{
+"version": "2.3.2"
+},
+{
+"version": "2.3.3"
+},
+{
+"version": "2.3.4"
+},
+{
+"version": "2.3.5"
+},
+{
+"version": "2.3.6"
+},
+{
+"version": "2.4.0"
+},
+{
+"version": "2.4.1"
+},
+{
+"version": "2.4.2"
+},
+{
+"version": "2.4.3"
+},
+{
+"version": "2.4.4"
+},
+{
+"version": "2.4.5"
+},
+{
+"version": "2.4.6"
+},
+{
+"version": "2.4.7"
+},
+{
+"version": "2.4.8"
+},
+{
+"version": "2.5.0"
+},
+{
+"version": "2.5.1"
+},
+{
+"version": "2.5.2"
+},
+{
+"version": "2.5.3"
+},
+{
+"version": "2.5.4"
+},
+{
+"version": "2.5.5"
+},
+{
+"version": "2.5.6"
+},
+{
+"version": "2.5.7"
+},
+{
+"version": "2.6.0"
+},
+{
+"version": "2.6.1"
+},
+{
+"version": "2.6.2"
+},
+{
+"version": "2.6.3"
+},
+{
+"version": "2.6.4"
+},
+{
+"version": "2.6.5"
+},
+{
+"version": "2.6.6"
+},
+{
+"version": "2.7.0"
+},
+{
+"version": "2.7.1"
+},
+{
+"version": "2.7.2"
+},
+{
+"version": "2.7.3"
+},
+{
+"version": "2.7.4"
+},
+{
+"version": "2.7.5"
+},
+{
+"version": "2.7.6"
+},
+{
+"version": "2.7.7"
+},
+{
+"version": "2.8.0"
+},
+{
+"version": "2.8.1"
+},
+{
+"version": "2.8.2"
+},
+{
+"version": "2.8.3"
+},
+{
+"version": "2.8.4"
+},
+{
+"version": "2.8.5"
+},
+{
+"version": "2.8.6"
+},
+{
+"version": "2.9.0"
+},
+{
+"version": "2.9.1"
+},
+{
+"version": "2.9.2"
+},
+{
+"version": "2.9.3"
+},
+{
+"version": "2.9.4"
+},
+{
+"version": "2.9.5"
+},
+{
+"version": "2.9.6"
+},
+{
+"version": "2.10.0"
+},
+{
+"version": "2.10.1"
+},
+{
+"version": "2.10.2"
+},
+{
+"version": "2.10.3"
+},
+{
+"version": "2.11.0"
+},
+{
+"version": "2.11.1"
+},
+{
+"version": "2.11.2"
+},
+{
+"version": "2.11.3"
+},
+{
+"version": "2.11.4"
+},
+{
+"version": "2.12.0"
+},
+{
+"version": "2.12.1"
+},
+{
+"version": "2.12.2"
+},
+{
+"version": "2.12.3"
+},
+{
+"version": "2.12.4"
+},
+{
+"version": "2.12.5"
+},
+{
+"version": "2.12.6"
+},
+{
+"version": "2.12.7"
+},
+{
+"version": "2.12.8"
+},
+{
+"version": "2.12.9"
+},
+{
+"version": "2.12.10"
+},
+{
+"version": "2.12.11"
+},
+{
+"version": "2.12.12"
+},
+{
+"version": "2.12.13"
+},
+{
+"version": "2.13.0"
+},
+{
+"version": "2.13.1"
+},
+{
+"version": "2.13.2"
+},
+{
+"version": "2.13.3"
+},
+{
+"version": "2.13.4"
+},
+{
+"version": "2.13.5"
+},
+{
+"version": "2.13.6"
+},
+{
+"version": "2.13.7"
+},
+{
+"version": "2.14.0"
+},
+{
+"version": "2.14.1"
+},
+{
+"version": "2.14.2"
+},
+{
+"version": "2.14.3"
+},
+{
+"version": "2.14.4"
+},
+{
+"version": "2.14.5"
+},
+{
+"version": "2.14.6"
+},
+{
+"version": "2.15.0"
+},
+{
+"version": "2.15.1"
+},
+{
+"version": "2.15.2"
+},
+{
+"version": "2.15.3"
+},
+{
+"version": "2.15.4"
+},
+{
+"version": "2.15.5"
+},
+{
+"version": "2.15.6"
+},
+{
+"version": "2.16.0"
+},
+{
+"version": "2.16.1"
+},
+{
+"version": "2.16.2"
+},
+{
+"version": "2.16.3"
+},
+{
+"version": "2.16.4"
+},
+{
+"version": "2.16.5"
+},
+{
+"version": "2.16.6"
+},
+{
+"version": "2.17.0"
+},
+{
+"version": "2.17.1"
+},
+{
+"version": "2.17.2"
+},
+{
+"version": "2.17.3"
+},
+{
+"version": "2.17.4"
+},
+{
+"version": "2.17.5"
+},
+{
+"version": "2.17.6"
+},
+{
+"version": "2.17.7"
+},
+{
+"version": "2.18.0"
+},
+{
+"version": "2.18.1"
+},
+{
+"version": "2.18.2"
+},
+{
+"version": "2.18.3"
+},
+{
+"version": "2.18.4"
+},
+{
+"version": "2.19.0"
+},
+{
+"version": "2.19.1"
+},
+{
+"version": "2.19.2"
+},
+{
+"version": "2.19.3"
+},
+{
+"version": "2.19.4"
+},
+{
+"version": "2.19.5"
+},
+{
+"version": "2.19.6"
+},
+{
+"version": "2.19.7"
+},
+{
+"version": "2.19.8"
+},
+{
+"version": "2.19.9"
+},
+{
+"version": "2.19.10"
+},
+{
+"version": "2.20.0"
+},
+{
+"version": "2.20.1"
+},
+{
+"version": "2.20.2"
+},
+{
+"version": "2.20.3"
+},
+{
+"version": "2.20.4"
+},
+{
+"version": "2.20.5"
+},
+{
+"version": "2.21.0"
+},
+{
+"version": "2.21.1"
+},
+{
+"version": "2.21.2"
+},
+{
+"version": "2.21.3"
+},
+{
+"version": "2.21.4"
+},
+{
+"version": "2.21.5"
+},
+{
+"version": "2.21.6"
+},
+{
+"version": "2.22.0"
+},
+{
+"version": "2.22.1"
+},
+{
+"version": "2.22.2"
+},
+{
+"version": "2.22.3"
+},
+{
+"version": "2.22.4"
+},
+{
+"version": "2.22.5"
+},
+{
+"version": "2.23.0"
+},
+{
+"version": "2.23.1"
+},
+{
+"version": "2.23.2"
+},
+{
+"version": "2.23.3"
+},
+{
+"version": "2.23.4"
+},
+{
+"version": "2.23.5"
+},
+{
+"version": "2.23.6"
+},
+{
+"version": "2.24.0"
+},
+{
+"version": "2.24.1"
+},
+{
+"version": "2.24.2"
+},
+{
+"version": "2.25.0"
+},
+{
+"version": "2.25.1"
+},
+{
+"version": "2.25.2"
+},
+{
+"version": "2.25.3"
+},
+{
+"version": "2.25.4"
+},
+{
+"version": "2.25.5"
+},
+{
+"version": "2.25.6"
+},
+{
+"version": "2.25.7"
+},
+{
+"version": "2.25.8"
+},
+{
+"version": "2.25.9"
+},
+{
+"version": "2.25.10"
+},
+{
+"version": "2.25.11"
+},
+{
+"version": "2.25.12"
+},
+{
+"version": "2.25.13"
+},
+{
+"version": "2.25.14"
+},
+{
+"version": "2.25.15"
+},
+{
+"version": "2.25.16"
+},
+{
+"version": "2.25.17"
+},
+{
+"version": "2.26.0"
+},
+{
+"version": "2.26.1"
+},
+{
+"version": "2.27.0"
+},
+{
+"version": "2.27.1"
+},
+{
+"version": "2.27.2"
+},
+{
+"version": "2.27.3"
+},
+{
+"version": "2.27.4"
+},
+{
+"version": "2.27.5"
+},
+{
+"version": "2.27.90"
+},
+{
+"version": "2.27.91"
+},
+{
+"version": "2.27.92"
+},
+{
+"version": "2.27.93"
+},
+{
+"version": "2.28"
+},
+{
+"version": "2.28.0"
+},
+{
+"version": "2.28.1"
+},
+{
+"version": "2.28.2"
+},
+{
+"version": "2.28.3"
+},
+{
+"version": "2.28.4"
+},
+{
+"version": "2.28.5"
+},
+{
+"version": "2.28.6"
+},
+{
+"version": "2.28.7"
+},
+{
+"version": "2.28.8"
+},
+{
+"version": "2.29.2"
+},
+{
+"version": "2.29.4"
+},
+{
+"version": "2.29.6"
+},
+{
+"version": "2.29.8"
+},
+{
+"version": "2.29.10"
+},
+{
+"version": "2.29.12"
+},
+{
+"version": "2.29.14"
+},
+{
+"version": "2.29.16"
+},
+{
+"version": "2.29.18"
+},
+{
+"version": "2.29.90"
+},
+{
+"version": "2.29.92"
+},
+{
+"version": "2.30.0"
+},
+{
+"version": "2.30.1"
+},
+{
+"version": "2.30.2"
+},
+{
+"version": "2.31.0"
+},
+{
+"version": "2.31.2"
+},
+{
+"version": "2.31.4"
+},
+{
+"version": "2.31.6"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2018-16428",
+"published": "2018-09-04T00:29:01.557",
+"ranges": [
+{
+"version": "2.56.1"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2018-16429",
+"published": "2018-09-04T00:29:01.697",
+"ranges": [
+{
+"version": "2.56.1"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2019-12450",
+"published": "2019-05-29T17:29:00.413",
+"ranges": [
+{
+"introduced": "2.15.0",
+"last_affected": "2.61.1"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2019-13012",
+"published": "2019-06-28T15:15:10.970",
+"ranges": [
+{
+"fixed": "2.59.1",
+"introduced": "2.0.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2019-9633",
+"published": "2019-03-08T08:29:00.223",
+"ranges": [
+{
+"version": "2.59.2"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2020-35457",
+"published": "2020-12-14T23:15:12.173",
+"ranges": [
+{
+"fixed": "2.65.3",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2020-6750",
+"published": "2020-01-09T20:15:11.567",
+"ranges": [
+{
+"introduced": "2.60.0",
+"last_affected": "2.62.4"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2021-27218",
+"published": "2021-02-15T17:15:13.073",
+"ranges": [
+{
+"fixed": "2.66.7",
+"introduced": "0"
+},
+{
+"fixed": "2.67.4",
+"introduced": "2.67.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2021-27219",
+"published": "2021-02-15T17:15:13.137",
+"ranges": [
+{
+"fixed": "2.66.6",
+"introduced": "0"
+},
+{
+"fixed": "2.67.3",
+"introduced": "2.67.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2021-28153",
+"published": "2021-03-11T22:15:12.777",
+"ranges": [
+{
+"fixed": "2.66.8",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2021-3800",
+"published": "2022-08-23T16:15:09.980",
+"ranges": [
+{
+"fixed": "2.62.5",
+"introduced": "0"
+},
+{
+"fixed": "2.63.6",
+"introduced": "2.63.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2023-29499",
+"published": "2023-09-14T20:15:09.420",
+"ranges": [
+{
+"fixed": "2.74.4",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2023-32611",
+"published": "2023-09-14T20:15:09.550",
+"ranges": [
+{
+"fixed": "2.74.2",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2023-32636",
+"published": "2023-09-14T20:15:09.653",
+"ranges": [
+{
+"fixed": "2.74.4",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2023-32643",
+"published": "2023-09-14T20:15:09.770",
+"ranges": [
+{
+"fixed": "2.75.1",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2023-32665",
+"published": "2023-09-14T20:15:09.883",
+"ranges": [
+{
+"fixed": "2.74.4",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2024-34397",
+"published": "2024-05-07T18:15:08.350",
+"ranges": [
+{
+"fixed": "2.78.5",
+"introduced": "0"
+},
+{
+"fixed": "2.80.1",
+"introduced": "2.79.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2024-52533",
+"published": "2024-11-11T23:15:05.967",
+"ranges": [
+{
+"fixed": "2.82.1",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2025-13601",
+"published": "2025-11-26T15:15:51.723",
+"ranges": [
+{
+"fixed": "2.86.3",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2025-14087",
+"published": "2025-12-10T09:15:47.053",
+"ranges": [
+{
+"fixed": "2.86.3",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2025-14512",
+"published": "2025-12-11T07:16:00.463",
+"ranges": [
+{
+"fixed": "2.86.3",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2025-4056",
+"published": "2025-07-28T13:15:30.177",
+"ranges": [
+{
+"fixed": "2.84.1",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2025-6052",
+"published": "2025-06-13T16:15:28.230",
+"ranges": [
+{
+"introduced": "2.75.3",
+"last_affected": "2.84.3"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2026-58010",
+"published": "2026-06-30T13:19:17.067",
+"ranges": [
+{
+"fixed": "2.86.5",
+"introduced": "0"
+},
+{
+"version": "2.88.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2026-58011",
+"published": "2026-06-30T13:19:17.200",
+"ranges": [
+{
+"fixed": "2.86.5",
+"introduced": "0"
+},
+{
+"version": "2.88.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2026-58012",
+"published": "2026-06-30T13:19:17.330",
+"ranges": [
+{
+"fixed": "2.86.5",
+"introduced": "0"
+},
+{
+"version": "2.88.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2026-58013",
+"published": "2026-06-30T13:19:17.457",
+"ranges": [
+{
+"fixed": "2.88.1",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2026-58014",
+"published": "2026-06-30T13:19:17.580",
+"ranges": [
+{
+"fixed": "2.88.1",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2026-58015",
+"published": "2026-06-30T13:19:17.707",
+"ranges": [
+{
+"fixed": "2.88.1",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2026-58016",
+"published": "2026-06-30T13:19:17.840",
+"ranges": [
+{
+"fixed": "2.89.0",
+"introduced": "0"
+}
+],
+"summary": null
+}
+],
 "harfbuzz": [
 {
 "id": "CVE-2015-8947",
@@ -68621,6 +69973,785 @@
 "summary": null
 }
 ],
+"libarchive": [
+{
+"id": "CVE-2013-0211",
+"published": "2013-09-30T22:55:04.557",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.1.2"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2015-2304",
+"published": "2015-03-15T19:59:00.070",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.1.2"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2015-8915",
+"published": "2016-09-20T14:15:00.163",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.1.901a"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2015-8916",
+"published": "2016-09-20T14:15:01.633",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.1.901a"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2015-8917",
+"published": "2016-09-20T14:15:03.337",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.1.901a"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2015-8918",
+"published": "2016-09-20T14:15:04.400",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.1.901a"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2015-8919",
+"published": "2016-09-20T14:15:05.463",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.1.901a"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2015-8920",
+"published": "2016-09-20T14:15:06.447",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.1.901a"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2015-8921",
+"published": "2016-09-20T14:15:07.337",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.1.901a"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2015-8922",
+"published": "2016-09-20T14:15:08.277",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.1.901a"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2015-8923",
+"published": "2016-09-20T14:15:09.680",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.1.901a"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2015-8924",
+"published": "2016-09-20T14:15:10.743",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.1.901a"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2015-8925",
+"published": "2016-09-20T14:15:11.900",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.1.901a"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2015-8926",
+"published": "2016-09-20T14:15:13.103",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.1.901a"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2015-8927",
+"published": "2016-09-20T14:15:14.120",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.1.901a"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2015-8928",
+"published": "2016-09-20T14:15:15.103",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.1.901a"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2015-8929",
+"published": "2016-09-20T14:15:16.087",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.1.901a"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2015-8930",
+"published": "2016-09-20T14:15:17.073",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.1.901a"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2015-8931",
+"published": "2016-09-20T14:15:18.040",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.1.901a"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2015-8932",
+"published": "2016-09-20T14:15:18.963",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.1.901a"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2015-8933",
+"published": "2016-09-20T14:15:19.963",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.1.901a"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2015-8934",
+"published": "2016-09-20T14:15:20.917",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.1.901a"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2016-10209",
+"published": "2017-04-03T05:59:00.237",
+"ranges": [
+{
+"version": "3.2.2"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2016-10349",
+"published": "2017-05-01T01:59:00.187",
+"ranges": [
+{
+"version": "3.2.2"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2016-10350",
+"published": "2017-05-01T01:59:00.233",
+"ranges": [
+{
+"version": "3.2.2"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2016-1541",
+"published": "2016-05-07T10:59:04.737",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.1.901a"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2016-4300",
+"published": "2016-09-21T14:25:01.940",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.2.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2016-4301",
+"published": "2016-09-21T14:25:03.377",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.2.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2016-4302",
+"published": "2016-09-21T14:25:04.517",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.2.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2016-4809",
+"published": "2016-09-21T14:25:05.610",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.2.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2016-5418",
+"published": "2016-09-21T14:25:13.457",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.2.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2016-5844",
+"published": "2016-09-21T14:25:16.550",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.2.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2016-6250",
+"published": "2016-09-21T14:25:19.847",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.2.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2016-7166",
+"published": "2016-09-21T14:25:29.833",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.1.901a"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2016-8687",
+"published": "2017-02-15T19:59:00.580",
+"ranges": [
+{
+"version": "3.2.1"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2016-8688",
+"published": "2017-02-15T19:59:00.643",
+"ranges": [
+{
+"version": "3.2.1"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2016-8689",
+"published": "2017-02-15T19:59:00.703",
+"ranges": [
+{
+"version": "3.2.1"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2017-14166",
+"published": "2017-09-06T18:29:00.273",
+"ranges": [
+{
+"version": "3.3.2"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2017-14501",
+"published": "2017-09-17T18:29:00.217",
+"ranges": [
+{
+"version": "3.3.2"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2017-14502",
+"published": "2017-09-17T18:29:00.263",
+"ranges": [
+{
+"version": "3.3.2"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2017-14503",
+"published": "2017-09-17T18:29:00.293",
+"ranges": [
+{
+"version": "3.3.2"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2017-5601",
+"published": "2017-01-27T22:59:08.413",
+"ranges": [
+{
+"version": "3.2.2"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2018-1000877",
+"published": "2018-12-20T17:29:01.097",
+"ranges": [
+{
+"fixed": "3.4.0",
+"introduced": "3.1.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2018-1000878",
+"published": "2018-12-20T17:29:01.160",
+"ranges": [
+{
+"fixed": "3.4.0",
+"introduced": "3.1.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2018-1000879",
+"published": "2018-12-20T17:29:01.220",
+"ranges": [
+{
+"fixed": "3.4.0",
+"introduced": "3.3.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2018-1000880",
+"published": "2018-12-20T17:29:01.300",
+"ranges": [
+{
+"fixed": "3.4.0",
+"introduced": "3.2.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2019-1000019",
+"published": "2019-02-04T21:29:01.410",
+"ranges": [
+{
+"fixed": "3.4.0",
+"introduced": "3.0.2"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2019-1000020",
+"published": "2019-02-04T21:29:01.457",
+"ranges": [
+{
+"fixed": "3.4.0",
+"introduced": "2.8.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2019-11463",
+"published": "2019-04-23T03:29:00.353",
+"ranges": [
+{
+"fixed": "3.4.0",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2019-18408",
+"published": "2019-10-24T14:15:11.457",
+"ranges": [
+{
+"fixed": "3.4.0",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2019-19221",
+"published": "2019-11-21T23:15:13.887",
+"ranges": [
+{
+"version": "3.4.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2020-21674",
+"published": "2020-10-15T15:15:11.280",
+"ranges": [
+{
+"version": "3.4.1"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2020-9308",
+"published": "2020-02-20T07:15:12.013",
+"ranges": [
+{
+"fixed": "3.4.2",
+"introduced": "3.4.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2021-23177",
+"published": "2022-08-23T16:15:09.280",
+"ranges": [
+{
+"fixed": "3.5.2",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2021-31566",
+"published": "2022-08-23T16:15:09.337",
+"ranges": [
+{
+"fixed": "3.5.2",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2021-36976",
+"published": "2021-07-20T07:15:07.950",
+"ranges": [
+{
+"introduced": "3.4.1",
+"last_affected": "3.5.2"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2022-26280",
+"published": "2022-03-28T22:15:09.637",
+"ranges": [
+{
+"version": "3.6.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2022-36227",
+"published": "2022-11-22T02:15:11.003",
+"ranges": [
+{
+"fixed": "3.6.2",
+"introduced": "3.0.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2023-30571",
+"published": "2023-05-29T20:15:09.513",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.6.2"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2024-26256",
+"published": "2024-04-09T17:15:47.507",
+"ranges": [
+{
+"fixed": "3.7.4",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2024-37407",
+"published": "2024-06-08T13:15:58.337",
+"ranges": [
+{
+"version": "3.7.3"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2024-48615",
+"published": "2025-03-28T15:15:45.023",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.7.6"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2024-48957",
+"published": "2024-10-10T02:15:02.990",
+"ranges": [
+{
+"fixed": "3.7.5",
+"introduced": "3.6.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2024-48958",
+"published": "2024-10-10T02:15:03.057",
+"ranges": [
+{
+"fixed": "3.7.5",
+"introduced": "3.6.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2025-1632",
+"published": "2025-02-24T14:15:11.590",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.7.7"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2025-25724",
+"published": "2025-03-02T02:15:36.603",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.7.7"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2025-5914",
+"published": "2025-06-09T20:15:26.123",
+"ranges": [
+{
+"fixed": "3.8.0",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2025-5915",
+"published": "2025-06-09T20:15:26.317",
+"ranges": [
+{
+"fixed": "3.8.0",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2025-5916",
+"published": "2025-06-09T20:15:27.170",
+"ranges": [
+{
+"fixed": "3.8.0",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2025-5917",
+"published": "2025-06-09T20:15:27.330",
+"ranges": [
+{
+"fixed": "3.8.0",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2025-5918",
+"published": "2025-06-09T20:15:27.493",
+"ranges": [
+{
+"fixed": "3.8.0",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2025-60753",
+"published": "2025-11-05T16:15:40.430",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "3.8.1"
+}
+],
+"summary": null
+}
+],
 "libavif": [
 {
 "id": "CVE-2020-36407",
@@ -68652,6 +70783,339 @@
 "ranges": [
 {
 "fixed": "1.3.0",
+"introduced": "0"
+}
+],
+"summary": null
+}
+],
+"libexif": [
+{
+"id": "CVE-2007-6351",
+"published": "2007-12-20T02:46:00.000",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "0.6.16"
+},
+{
+"version": "0.6.14"
+},
+{
+"version": "0.6.15"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2009-3895",
+"published": "2009-11-20T18:30:00.327",
+"ranges": [
+{
+"version": "0.6.18"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2012-2812",
+"published": "2012-07-13T10:34:59.357",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "0.6.20"
+},
+{
+"version": "0.6.14"
+},
+{
+"version": "0.6.15"
+},
+{
+"version": "0.6.16"
+},
+{
+"version": "0.6.18"
+},
+{
+"version": "0.6.19"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2012-2813",
+"published": "2012-07-13T10:34:59.390",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "0.6.20"
+},
+{
+"version": "0.6.14"
+},
+{
+"version": "0.6.15"
+},
+{
+"version": "0.6.16"
+},
+{
+"version": "0.6.18"
+},
+{
+"version": "0.6.19"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2012-2814",
+"published": "2012-07-13T10:34:59.437",
+"ranges": [
+{
+"version": "0.6.20"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2012-2836",
+"published": "2012-07-13T10:34:59.467",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "0.6.20"
+},
+{
+"version": "0.6.14"
+},
+{
+"version": "0.6.15"
+},
+{
+"version": "0.6.16"
+},
+{
+"version": "0.6.18"
+},
+{
+"version": "0.6.19"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2012-2837",
+"published": "2012-07-13T10:34:59.513",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "0.6.20"
+},
+{
+"version": "0.6.14"
+},
+{
+"version": "0.6.15"
+},
+{
+"version": "0.6.16"
+},
+{
+"version": "0.6.18"
+},
+{
+"version": "0.6.19"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2012-2840",
+"published": "2012-07-13T10:34:59.547",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "0.6.20"
+},
+{
+"version": "0.6.14"
+},
+{
+"version": "0.6.15"
+},
+{
+"version": "0.6.16"
+},
+{
+"version": "0.6.18"
+},
+{
+"version": "0.6.19"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2012-2841",
+"published": "2012-07-13T10:34:59.593",
+"ranges": [
+{
+"version": "0.6.20"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2016-6328",
+"published": "2018-10-31T22:29:00.257",
+"ranges": [
+{
+"fixed": "0.6.22",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2017-7544",
+"published": "2017-09-21T21:29:00.400",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "0.6.21"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2018-20030",
+"published": "2019-02-20T17:29:00.820",
+"ranges": [
+{
+"version": "0.6.21"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2020-0093",
+"published": "2020-05-14T21:15:11.883",
+"ranges": [
+{
+"fixed": "0.6.22",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2020-0181",
+"published": "2020-06-11T15:15:15.847",
+"ranges": [
+{
+"fixed": "0.6.22_p20201105",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2020-0198",
+"published": "2020-06-11T15:15:16.940",
+"ranges": [
+{
+"fixed": "0.6.22_p20201105",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2020-12767",
+"published": "2020-05-09T21:15:11.007",
+"ranges": [
+{
+"version": "0.6.21"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2020-13112",
+"published": "2020-05-21T16:15:10.867",
+"ranges": [
+{
+"fixed": "0.6.22",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2020-13113",
+"published": "2020-05-21T17:15:10.290",
+"ranges": [
+{
+"fixed": "0.6.22",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2020-13114",
+"published": "2020-05-21T16:15:10.930",
+"ranges": [
+{
+"fixed": "0.6.22",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2026-32775",
+"published": "2026-03-16T14:19:44.413",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "0.6.25"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2026-40385",
+"published": "2026-04-12T19:16:20.480",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "0.6.25"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2026-40386",
+"published": "2026-04-12T19:16:20.640",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "0.6.25"
+}
+],
+"summary": null
+}
+],
+"libffi": [
+{
+"id": "CVE-2017-1000376",
+"published": "2017-06-19T16:29:00.577",
+"ranges": [
+{
+"fixed": "3.2",
 "introduced": "0"
 }
 ],
@@ -76284,6 +78748,388 @@
 "summary": null
 }
 ],
+"librsvg": [
+{
+"id": "CVE-2011-3146",
+"published": "2012-09-05T23:55:01.630",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "2.34.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2013-1881",
+"published": "2013-10-10T00:55:03.773",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "2.37.0"
+},
+{
+"version": "1.0.0"
+},
+{
+"version": "1.0.1"
+},
+{
+"version": "1.0.2"
+},
+{
+"version": "1.0.3"
+},
+{
+"version": "1.1.1"
+},
+{
+"version": "1.1.2"
+},
+{
+"version": "1.1.3"
+},
+{
+"version": "1.1.4"
+},
+{
+"version": "1.1.5"
+},
+{
+"version": "1.1.6"
+},
+{
+"version": "2.0.0"
+},
+{
+"version": "2.0.1"
+},
+{
+"version": "2.1.0"
+},
+{
+"version": "2.1.1"
+},
+{
+"version": "2.1.2"
+},
+{
+"version": "2.1.3"
+},
+{
+"version": "2.1.4"
+},
+{
+"version": "2.1.5"
+},
+{
+"version": "2.2.0"
+},
+{
+"version": "2.2.1"
+},
+{
+"version": "2.2.2"
+},
+{
+"version": "2.2.3"
+},
+{
+"version": "2.2.4"
+},
+{
+"version": "2.2.5"
+},
+{
+"version": "2.3.0"
+},
+{
+"version": "2.3.1"
+},
+{
+"version": "2.11.0"
+},
+{
+"version": "2.11.1"
+},
+{
+"version": "2.12.0"
+},
+{
+"version": "2.12.1"
+},
+{
+"version": "2.12.2"
+},
+{
+"version": "2.12.3"
+},
+{
+"version": "2.12.4"
+},
+{
+"version": "2.12.5"
+},
+{
+"version": "2.12.6"
+},
+{
+"version": "2.12.7"
+},
+{
+"version": "2.13.0"
+},
+{
+"version": "2.13.1"
+},
+{
+"version": "2.13.2"
+},
+{
+"version": "2.13.3"
+},
+{
+"version": "2.13.4"
+},
+{
+"version": "2.13.5"
+},
+{
+"version": "2.13.90"
+},
+{
+"version": "2.13.91"
+},
+{
+"version": "2.13.92"
+},
+{
+"version": "2.13.93"
+},
+{
+"version": "2.14.0"
+},
+{
+"version": "2.14.1"
+},
+{
+"version": "2.14.2"
+},
+{
+"version": "2.14.3"
+},
+{
+"version": "2.14.4"
+},
+{
+"version": "2.15.0"
+},
+{
+"version": "2.15.90"
+},
+{
+"version": "2.16.0"
+},
+{
+"version": "2.16.1"
+},
+{
+"version": "2.18.0"
+},
+{
+"version": "2.18.1"
+},
+{
+"version": "2.18.2"
+},
+{
+"version": "2.20.0"
+},
+{
+"version": "2.22.0"
+},
+{
+"version": "2.22.1"
+},
+{
+"version": "2.22.2"
+},
+{
+"version": "2.22.3"
+},
+{
+"version": "2.26.0"
+},
+{
+"version": "2.26.1"
+},
+{
+"version": "2.26.2"
+},
+{
+"version": "2.26.3"
+},
+{
+"version": "2.31.0"
+},
+{
+"version": "2.32.0"
+},
+{
+"version": "2.32.1"
+},
+{
+"version": "2.34.0"
+},
+{
+"version": "2.34.1"
+},
+{
+"version": "2.34.2"
+},
+{
+"version": "2.35.0"
+},
+{
+"version": "2.35.1"
+},
+{
+"version": "2.35.2"
+},
+{
+"version": "2.36.0"
+},
+{
+"version": "2.36.1"
+},
+{
+"version": "2.36.2"
+},
+{
+"version": "2.36.3"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2015-7557",
+"published": "2016-05-20T14:59:00.120",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "2.40.6"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2015-7558",
+"published": "2016-05-20T14:59:01.120",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "2.40.11"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2016-4348",
+"published": "2016-05-20T14:59:06.467",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "2.40.1"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2016-6163",
+"published": "2017-02-03T15:59:00.493",
+"ranges": [
+{
+"version": "2.40.2"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2017-11464",
+"published": "2017-07-19T21:29:00.197",
+"ranges": [
+{
+"version": "2.40.17"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2018-1000041",
+"published": "2018-02-09T23:29:01.260",
+"ranges": [
+{
+"fixed": "2.41.2",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2019-20446",
+"published": "2020-02-02T14:15:10.523",
+"ranges": [
+{
+"fixed": "2.40.21",
+"introduced": "0"
+},
+{
+"fixed": "2.42.8",
+"introduced": "2.42.0"
+},
+{
+"fixed": "2.44.16",
+"introduced": "2.44.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2023-38633",
+"published": "2023-07-22T17:15:09.810",
+"ranges": [
+{
+"fixed": "2.46.6",
+"introduced": "2.42.3"
+},
+{
+"fixed": "2.48.11",
+"introduced": "2.48.0"
+},
+{
+"fixed": "2.50.8",
+"introduced": "2.50.0"
+},
+{
+"fixed": "2.52.10",
+"introduced": "2.52.0"
+},
+{
+"fixed": "2.54.6",
+"introduced": "2.54.0"
+},
+{
+"fixed": "2.55.3",
+"introduced": "2.55.0"
+},
+{
+"fixed": "2.56.3",
+"introduced": "2.56.0"
+}
+],
+"summary": null
+}
+],
 "libsodium": [],
 "libtiff": [
 {
@@ -81672,6 +84518,223 @@
 "ranges": [
 {
 "fixed": "4.7.2",
+"introduced": "0"
+}
+],
+"summary": null
+}
+],
+"libvips": [
+{
+"id": "CVE-2018-7998",
+"published": "2018-03-09T19:29:01.070",
+"ranges": [
+{
+"fixed": "8.6.3",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2019-17534",
+"published": "2019-10-13T02:15:12.317",
+"ranges": [
+{
+"fixed": "8.8.2",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2019-6976",
+"published": "2019-01-26T23:29:00.237",
+"ranges": [
+{
+"fixed": "8.7.4",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2020-20739",
+"published": "2020-11-20T19:15:11.710",
+"ranges": [
+{
+"fixed": "8.8.2",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2021-27847",
+"published": "2021-07-15T16:15:09.493",
+"ranges": [
+{
+"version": "8.10.5"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2023-40032",
+"published": "2023-09-11T19:15:43.603",
+"ranges": [
+{
+"fixed": "8.14.4",
+"introduced": "8.12.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2025-29769",
+"published": "2025-04-07T20:15:21.090",
+"ranges": [
+{
+"fixed": "8.16.1",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2025-59933",
+"published": "2025-09-29T22:15:36.767",
+"ranges": [
+{
+"fixed": "8.17.2",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2026-2913",
+"published": "2026-02-22T04:15:59.790",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "8.19.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2026-3145",
+"published": "2026-02-25T03:16:07.193",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "8.18.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2026-3146",
+"published": "2026-02-25T03:16:07.460",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "8.18.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2026-3147",
+"published": "2026-02-25T04:16:05.670",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "8.18.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2026-3281",
+"published": "2026-02-27T02:16:20.963",
+"ranges": [
+{
+"version": "8.19.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2026-3282",
+"published": "2026-02-27T03:16:02.713",
+"ranges": [
+{
+"version": "8.19.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2026-3283",
+"published": "2026-02-27T03:16:02.940",
+"ranges": [
+{
+"version": "8.19.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2026-3284",
+"published": "2026-02-27T03:16:03.167",
+"ranges": [
+{
+"version": "8.19.0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2026-33327",
+"published": "2026-07-20T17:17:06.283",
+"ranges": [
+{
+"fixed": "8.18.1",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2026-33328",
+"published": "2026-07-20T17:17:06.430",
+"ranges": [
+{
+"fixed": "8.18.1",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2026-35590",
+"published": "2026-07-20T17:17:07.133",
+"ranges": [
+{
+"fixed": "8.18.2",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2026-35591",
+"published": "2026-07-20T17:17:07.277",
+"ranges": [
+{
+"fixed": "8.18.2",
 "introduced": "0"
 }
 ],
@@ -108667,6 +111730,139 @@
 "summary": "Out-of-Bounds Read and Incorrect IV Length Handling in AES-GCM-SIV"
 }
 ],
+"pango": [
+{
+"id": "CVE-2010-0421",
+"published": "2010-03-18T17:30:00.463",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "1.27"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2011-0020",
+"published": "2011-01-24T18:00:03.783",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "1.28.3"
+},
+{
+"version": "1.28.0"
+},
+{
+"version": "1.28.1"
+},
+{
+"version": "1.28.2"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2011-0064",
+"published": "2011-03-07T21:00:01.330",
+"ranges": [
+{
+"version": "1.28.3"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2011-3193",
+"published": "2012-06-16T00:55:03.297",
+"ranges": [
+{
+"fixed": "1.25.1",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2018-15120",
+"published": "2018-08-24T19:29:01.657",
+"ranges": [
+{
+"introduced": "1.40.8",
+"last_affected": "1.42.3"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2019-1010238",
+"published": "2019-07-19T17:15:11.690",
+"ranges": [
+{
+"introduced": "1.42.0",
+"last_affected": "1.44"
+}
+],
+"summary": null
+}
+],
+"pixman": [
+{
+"id": "CVE-2013-6424",
+"published": "2014-01-18T19:55:02.917",
+"ranges": [
+{
+"fixed": "0.31.2",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2013-6425",
+"published": "2014-01-18T19:55:07.123",
+"ranges": [
+{
+"fixed": "0.32.0",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2014-9766",
+"published": "2016-04-13T14:59:01.267",
+"ranges": [
+{
+"introduced": "0",
+"last_affected": "0.32.5"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2015-5297",
+"published": "2019-07-31T23:15:10.653",
+"ranges": [
+{
+"fixed": "0.32.8",
+"introduced": "0"
+}
+],
+"summary": null
+},
+{
+"id": "CVE-2022-44638",
+"published": "2022-11-03T06:15:10.623",
+"ranges": [
+{
+"fixed": "0.42.2",
+"introduced": "0"
+}
+],
+"summary": null
+}
+],
 "qt": [
 {
 "id": "CVE-2006-4811",
@@ -111644,23 +114840,32 @@
 "aom": "NVD CPE configurations (aomedia:aomedia, aomedia:libaom)",
 "brotli": "NVD CPE configurations (google:brotli)",
 "bzip2": "NVD CPE configurations (bzip:bzip2, bzip2_project:bzip2)",
+"cairo": "NVD CPE configurations (cairographics:cairo)",
 "curl": "CVE records of CNA curl (and NVD for CVEs without such a record)",
 "cyrus-sasl": "NVD CPE configurations (cmu:cyrus-sasl)",
 "dav1d": "NVD CPE configurations (videolan:dav1d)",
 "expat": "NVD CPE configurations (libexpat_project:libexpat)",
 "ffmpeg": "NVD CPE configurations (ffmpeg:ffmpeg)",
+"fontconfig": "NVD CPE configurations (fontconfig_project:fontconfig)",
 "freetype": "NVD CPE configurations (freetype:freetype)",
+"fribidi": "NVD CPE configurations (gnu:fribidi)",
 "geos": "NVD CPE configurations (osgeo:geos)",
+"glib": "NVD CPE configurations (gnome:glib)",
 "harfbuzz": "NVD CPE configurations (harfbuzz_project:harfbuzz)",
 "hdf5": "NVD CPE configurations (hdfgroup:hdf5)",
 "kerberos": "NVD CPE configurations (mit:kerberos_5)",
 "lcms2": "NVD CPE configurations (littlecms:little_cms, littlecms:lcms2)",
+"libarchive": "NVD CPE configurations (libarchive:libarchive)",
 "libavif": "NVD CPE configurations (aomedia:libavif)",
+"libexif": "NVD CPE configurations (libexif_project:libexif)",
+"libffi": "NVD CPE configurations (libffi_project:libffi)",
 "libheif": "NVD CPE configurations (struktur:libheif)",
 "libjpeg-turbo": "NVD CPE configurations (libjpeg-turbo:libjpeg-turbo)",
 "libpng": "NVD CPE configurations (libpng:libpng)",
+"librsvg": "NVD CPE configurations (gnome:librsvg)",
 "libsodium": "NVD CPE configurations (libsodium_project:libsodium)",
 "libtiff": "NVD CPE configurations (libtiff:libtiff)",
+"libvips": "NVD CPE configurations (libvips:libvips)",
 "libvpx": "NVD CPE configurations (webmproject:libvpx)",
 "libwebp": "NVD CPE configurations (webmproject:libwebp, google:libwebp)",
 "libxml2": "NVD CPE configurations (xmlsoft:libxml2, gnome:libxml2)",
@@ -111670,6 +114875,8 @@
 "openjpeg": "NVD CPE configurations (uclouvain:openjpeg)",
 "openldap": "NVD CPE configurations (openldap:openldap)",
 "openssl": "CVE records of CNA openssl (and NVD for CVEs without such a record)",
+"pango": "NVD CPE configurations (gnome:pango)",
+"pixman": "NVD CPE configurations (pixman:pixman)",
 "qt": "NVD CPE configurations (qt:qt)",
 "sqlite": "NVD CPE configurations (sqlite:sqlite)",
 "xz": "NVD CPE configurations (tukaani:xz)",

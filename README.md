@@ -113,6 +113,16 @@ JSON fields: `distribution`, `distribution_version`, `path`, `library`,
   library, is reported as probably that package, whose backported fixes its
   version number does not show, and is not checked.
 
+## npm packages (on the node-modules branch, for a later release)
+
+A `node_modules` directory, or a project directory with one, is scanned for
+npm packages that ship native code: sharp's `@img/sharp-libvips-*` packages
+list the libraries linked into libvips in their `versions.json` (that list is
+the source), and other packages' compiled addons (`*.node`) and shared
+libraries are searched like wheels. `@img/sharp-libvips-linux-x64` 1.0.4
+(2024), for example, bundles libheif 1.18.2, libpng 1.6.43 and libtiff 4.6.0,
+which have known vulnerabilities that `npm audit` does not report.
+
 ## How good is it?
 
 The version detection, measured against what packages report about their
