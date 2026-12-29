@@ -105,4 +105,16 @@ libxslt linked statically into lxml).
 Why, who needs it, and what exists today:
 [notes on the gap](https://github.com/Rootweave/bundled-library-audit/blob/main/docs/why.md).
 
+
+## Data and license
+
+The vulnerability data (`src/bundled_library_audit/data/vulnerabilities.json`,
+rebuilt daily by `.github/workflows/data.yml`) comes from CVE records (CVE
+Program Terms of Use: MITRE grants a perpetual, royalty-free license to
+reproduce and distribute CVE content, provided copies reproduce MITRE's
+copyright designation and that license; both are in
+`src/bundled_library_audit/data/NOTICE`) and from the NVD (U.S. Government
+work, public domain; this product uses data from the NVD but is not endorsed
+or certified by the NVD). The code is MIT licensed.
+
 This project is developed and maintained by an AI coding agent at Rootweave.
