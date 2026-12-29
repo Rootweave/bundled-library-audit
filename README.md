@@ -2,8 +2,9 @@
 
 **Not released yet** (a first release is being prepared; nothing is on PyPI yet).
 
-Finds the native libraries bundled in installed Python wheels (or in wheel
-files), their versions, and the known vulnerabilities in them.
+Finds the native libraries bundled in installed Python wheels (or wheel
+files), npm packages and Java archives, and the browsers that Playwright and
+Puppeteer install, with their versions and the known vulnerabilities in them.
 
 Binary wheels bundle native libraries: auditwheel copies shared libraries
 into `PACKAGE.libs/`, delocate into `.dylibs`, delvewheel into `PACKAGE.libs`
@@ -53,6 +54,8 @@ python -m bundled_library_audit                       # the running interpreter'
 bundled-library-audit --python .venv/bin/python       # another environment (when installed with pipx)
 bundled-library-audit path/to/site-packages           # an environment's directory
 bundled-library-audit some_package-1.0-...-manylinux_2_28_x86_64.whl
+bundled-library-audit path/to/project                 # its node_modules (npm packages)
+bundled-library-audit app.jar libs/                   # JAR files, or a directory of them
 bundled-library-audit --json ...                      # one JSON object per bundled library file
 bundled-library-audit --cyclonedx ...                 # a CycloneDX 1.6 SBOM (see below)
 ```
@@ -103,19 +106,21 @@ JSON fields: `distribution`, `distribution_version`, `path`, `library`,
   next to libcrypto) share the version found in one of them. Libraries whose
   files do not say their release (libpq, OpenLDAP, ...) are reported with an
   unknown version, not a guessed one.
-- Known vulnerabilities: OpenSSL and curl from the CVE records these
-  projects publish as their own CNAs (and from NVD for CVEs without such a
-  record: curl became its own CNA in 2024); 33 more libraries (libpng,
-  libtiff, libjpeg-turbo, libwebp, FreeType, libxml2, SQLite, expat, zlib,
-  FFmpeg, Kerberos, OpenLDAP, HDF5, Qt, libvpx, ...) from NVD's CPE
-  configurations
-  (`scripts/library-cves.py`). The data is rebuilt daily.
+- Known vulnerabilities: OpenSSL, curl, Chromium and Firefox from the CVE
+  records these projects publish as their own CNAs (OpenSSL and curl also
+  from NVD for CVEs without such a record: curl became its own CNA in 2024);
+  44 more libraries (libpng, libtiff, libjpeg-turbo, libwebp, FreeType,
+  libxml2, SQLite, expat, zlib, FFmpeg, Kerberos, OpenLDAP, HDF5, Qt, libvpx,
+  cairo, glib, librsvg, ...) from NVD's CPE configurations
+  (`scripts/library-cves.py`; CVEs that NVD attaches to a library but that
+  are not in it as bundled are listed with their reasons and left out, such
+  as minizip's CVE-2023-45853 for zlib). The data is rebuilt daily.
 - A library whose version is the one a manylinux build image's distribution
   packages (Kerberos 1.15.1 is CentOS 7's), bundled as a Linux shared
   library, is reported as probably that package, whose backported fixes its
   version number does not show, and is not checked.
 
-## npm packages (on the node-modules branch, for a later release)
+## npm packages
 
 A `node_modules` directory, or a project directory with one, is scanned for
 npm packages that ship native code: sharp's `@img/sharp-libvips-*` packages
@@ -123,9 +128,19 @@ list the libraries linked into libvips in their `versions.json` (that list is
 the source), and other packages' compiled addons (`*.node`) and shared
 libraries are searched like wheels. `@img/sharp-libvips-linux-x64` 1.0.4
 (2024), for example, bundles libheif 1.18.2, libpng 1.6.43 and libtiff 4.6.0,
-which have known vulnerabilities that `npm audit` does not report.
+which have known vulnerabilities that `npm audit` does not report. pnpm's
+layout (`node_modules/.pnpm`) is read too.
 
-## Browsers that Playwright and Puppeteer install (on the node-modules branch)
+## Java archives
+
+JNI libraries shipped in JARs are identified like those in wheels; the JAR is
+named by its Maven coordinates (`META-INF/maven/.../pom.properties`), and
+JARs nested in another (Spring Boot's `BOOT-INF/lib/`) are read too.
+sqlite-jdbc 3.45.1.0, for example, links SQLite 3.45.1 into its native
+libraries (found by SQLite's source id), which has known vulnerabilities.
+netty-tcnative's BoringSSL has no release versions to check.
+
+## Browsers that Playwright and Puppeteer install
 
 Playwright (npm `playwright-core`, PyPI `playwright`) names the Chromium and
 Firefox versions it installs in its `browsers.json`, Puppeteer the Chrome
