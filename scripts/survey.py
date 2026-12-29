@@ -44,6 +44,7 @@ def one(name):
     except Exception as e:
         return {"project": name, "error": str(e)[:100]}
 
-top = [r["project"] for r in json.load(open(sys.argv[1]))["rows"][: int(sys.argv[2])]]
-with cf.ThreadPoolExecutor(12) as ex, open(sys.argv[3], "w") as out:
-    for res in ex.map(one, top): out.write(json.dumps(res) + "\n")
+if __name__ == "__main__":
+    top = [r["project"] for r in json.load(open(sys.argv[1]))["rows"][: int(sys.argv[2])]]
+    with cf.ThreadPoolExecutor(12) as ex, open(sys.argv[3], "w") as out:
+        for res in ex.map(one, top): out.write(json.dumps(res) + "\n")

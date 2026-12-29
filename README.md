@@ -11,10 +11,14 @@ invisible to them unless the Python project publishes its own advisory.
 
 Two examples, checked on 2026-12-29:
 
-- opencv-python-headless 5.1.0.95 (its newest release) bundles
-  `libcrypto.so.1.1`, OpenSSL 1.1.1w of September 2023. The 1.1.1 line is
-  past its end of life; vulnerabilities found since are not fixed in any
-  public release.
+- opencv-python-headless bundles `libcrypto.so.1.1`, OpenSSL 1.1.1w of
+  September 2023, in every release from 4.9.0.80 (December 2023) to 5.1.0.95
+  (November 2026). The 1.1.1 line is past its end of life; the OpenSSL
+  project's CVE records list 34 vulnerabilities whose affected ranges include
+  1.1.1w, fixed only in non-public releases. OSV has no advisory for these
+  opencv-python-headless versions.
+- psycopg2-binary 2.9.13 bundles OpenSSL 3.5.8, in the affected ranges of 26
+  CVEs fixed in 3.5.9 and 3.5.10; OSV has no advisory for it either.
 - Pillow 10.0.0 bundles libwebp 1.3.1, affected by CVE-2023-4863 (Pillow
   published its own advisory for that one).
 

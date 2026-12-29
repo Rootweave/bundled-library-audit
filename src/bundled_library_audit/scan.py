@@ -49,18 +49,26 @@ def _metadata(text: str) -> tuple[str, str]:
     return name, version
 
 
-def scan_wheel(wheel: str | os.PathLike[str] | IO[bytes]) -> list[Bundled]:
-    """The bundled libraries of a wheel file (a path or a binary file object, which may be a lazy remote file)."""
+def scan_wheel(wheel: str | os.PathLike[str] | IO[bytes], contents: Iterable[str] | None = None) -> list[Bundled]:
+    """The bundled libraries of a wheel file (a path or a binary file object, which may be a lazy remote file).
+
+    ``contents``: the libraries whose files are read for version strings (default: all); others are identified by
+    their names only, which saves reading large files from a remote wheel.
+    """
+    read = None if contents is None else set(contents)
     with zipfile.ZipFile(wheel) as z:
         names = z.namelist()
         meta = next((n for n in names if n.count("/") == 1 and n.endswith(".dist-info/METADATA")), None)
         dist, version = _metadata(z.read(meta).decode("utf-8", "replace")) if meta else ("", "")
         out = []
         for n in names:
-            if n.endswith("/") or library_of(n) is None:
+            named = library_of(n)
+            if n.endswith("/") or named is None:
                 continue
-            with z.open(n) as f:
-                data = f.read(MAX_READ)
+            data = None
+            if read is None or named[0].name in read:
+                with z.open(n) as f:
+                    data = f.read(MAX_READ)
             found = identify(n, data)
             if found is not None:
                 out.append(Bundled(dist, version, n, found))

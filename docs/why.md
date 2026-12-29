@@ -63,3 +63,23 @@ publishing its own advisories when bundled libwebp was exploited (CVE-2023-4863)
   upstream releases (check per project).
 - Distribution: a PyPI CLI + library (scan an environment / wheel), plus the OSV records (data package) for
   scanners.
+
+## Measured across releases (2026-12-29, scripts/versions.py; OpenSSL CVEs from the OpenSSL CNA's CVE records)
+
+The manylinux x86_64 wheel of every release since 2023-01-01:
+
+- opencv-python-headless: OpenSSL 1.1.1s (4.7.0.72) ... 1.1.1w in every release from 4.9.0.80 (2023-12-31) to
+  5.1.0.95 (2026-11-17). The OpenSSL CNA's records list 34 CVEs whose affected ranges include 1.1.1w (fixed only
+  in 1.1.1za and later, which are not public releases).
+- psycopg2-binary: OpenSSL 1.1.1t/v/w up to 2.9.10 (2024-10-16), then 3.5.4 (2.9.11), 3.5.6 (2.9.12), 3.5.8
+  (2.9.13, 2026-09-09); 3.5.8 is in the affected ranges of 26 CVEs fixed in 3.5.9 / 3.5.10. Kerberos 1.15.1 (the
+  build image's, CentOS 7, with its backports) in every release.
+- pillow: libpng and libtiff follow upstream releases closely (libpng 1.6.39 -> 1.6.58, libtiff 4.5.0 -> 4.7.2).
+- OSV's API (`/v1/query`) returns no advisory for opencv-python-headless 5.1.0.95, opencv-python 4.10.0.84,
+  psycopg2-binary 2.9.10 or 2.9.13; for pillow 10.0.0 it returns Pillow's own advisories (87).
+
+Top 2,000 PyPI projects (newest manylinux x86_64 wheel): 357 have one, 38 bundle shared libraries (numpy pillow
+scipy psycopg2-binary psycopg-binary scikit-learn google-crc32c pyzmq shapely opencv-python-headless av ijson
+confluent-kafka pymssql h5py pillow-heif opencv-python xgboost sentencepiece ctranslate2 pyproj torchvision
+pikepdf pyogrio faiss-cpu rtree opencv-contrib-python memray ortools rasterio rdkit scs netcdf4 pycurl sherpa-onnx
+pygit2 pi-heif cadquery-ocp); statically linked libraries not counted yet.
