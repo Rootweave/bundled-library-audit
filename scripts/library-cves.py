@@ -12,10 +12,27 @@ import gzip
 import io
 import json
 import os
+import re
 import sys
 import zipfile
 
 SOURCES = {"openssl": ("openssl", "openssl"), "curl": ("curl", "curl")}  # library: (CNA short name, product)
+
+V = r"\d+\.\d+\.\d+[a-z]*"
+
+
+def text_ranges(ver):
+    """OpenSSL's early records write versions as text: "Fixed in OpenSSL 1.1.1m (Affected 1.1.1-1.1.1l)", "(Affected
+    3.0.0,3.0.1)", "openssl-1.1.0", "1.1.0 - 1.1.0f", "Affects OpenSSL 3.0.4". Unreadable text gives no ranges."""
+    m = re.search(rf"\(Affected ({V})-({V})\)", ver) or re.fullmatch(rf"({V}) ?- ?({V})", ver)
+    if m:
+        return [{"introduced": m.group(1), "last_affected": m.group(2)}]
+    m = re.search(rf"\(Affected ((?:{V},)*{V})\)", ver)
+    if m:
+        return [{"version": x} for x in m.group(1).split(",")]
+    m = re.fullmatch(rf"(?:openssl-|Affects OpenSSL )({V})", ver)
+    return [{"version": m.group(1)}] if m else []
+
 
 out = {name: [] for name in SOURCES}
 with zipfile.ZipFile(sys.argv[1]) as outer:
@@ -43,6 +60,9 @@ with zipfile.ZipFile(sys.argv[1]) as outer:
                         if not isinstance(v, dict) or v.get("status") != "affected" or v.get("versionType") == "git":
                             continue
                         ver = str(v.get("version", "")).strip()
+                        if not re.fullmatch(r"[\d.]+[a-z]*", ver) and ver not in ("", "0"):
+                            ranges.extend(text_ranges(ver))
+                            continue
                         if "lessThan" in v:
                             ranges.append({"introduced": ver, "fixed": str(v["lessThan"]).strip()})
                         elif "lessThanOrEqual" in v:
@@ -67,11 +87,13 @@ NVD_PRODUCTS = {
     "libsodium": ["libsodium_project:libsodium"], "zeromq": ["zeromq:libzmq", "zeromq:zeromq"], "libavif": ["aomedia:libavif"],
     "aom": ["aomedia:aomedia", "aomedia:libaom"], "cyrus-sasl": ["cmu:cyrus-sasl"],
 }
+# For the CNA libraries, NVD fills in the CVEs the CNA wrote no usable record for (curl became its own CNA in 2024).
+NVD_SUPPLEMENT = {"openssl": ["openssl:openssl"], "curl": ["haxx:curl", "haxx:libcurl"]}
 nvd_dir = os.environ.get("NVD_DIR")
 nvd_stats = {}
 if nvd_dir:
-    wanted = {vp: lib for lib, vps in NVD_PRODUCTS.items() for vp in vps}
-    found = {lib: {} for lib in NVD_PRODUCTS}
+    wanted = {vp: lib for lib, vps in {**NVD_PRODUCTS, **NVD_SUPPLEMENT}.items() for vp in vps}
+    found = {lib: {} for lib in {**NVD_PRODUCTS, **NVD_SUPPLEMENT}}
     for path in sorted(glob.glob(os.path.join(nvd_dir, "nvdcve-2.0-*.json.gz"))):
         with gzip.open(path, "rt", encoding="utf-8") as f:
             items = json.load(f).get("vulnerabilities", [])
@@ -112,10 +134,18 @@ if nvd_dir:
                         if r not in entry["ranges"]:
                             entry["ranges"].append(r)
     for lib, entries in found.items():
-        out[lib] = sorted(entries.values(), key=lambda x: x["id"])
-        nvd_stats[lib] = len(entries)
+        if lib in NVD_SUPPLEMENT:
+            have = {x["id"] for x in out[lib]}
+            extra = [e for cid, e in entries.items() if cid not in have]
+            for e in extra:
+                e["source"] = "nvd"
+            out[lib] = sorted(out[lib] + extra, key=lambda x: x["id"])
+            nvd_stats[lib] = len(extra)
+        else:
+            out[lib] = sorted(entries.values(), key=lambda x: x["id"])
+            nvd_stats[lib] = len(entries)
 
-data = {"built": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "cvelist": release, "sources": {**{k: f"CVE records of CNA {v[0]}" for k, v in SOURCES.items()}, **{k: f"NVD CPE configurations ({', '.join(v)})" for k, v in NVD_PRODUCTS.items() if nvd_dir}}, "libraries": out}
+data = {"built": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "cvelist": release, "sources": {**{k: f"CVE records of CNA {v[0]}" + (" (and NVD for CVEs without such a record)" if nvd_dir and k in NVD_SUPPLEMENT else "") for k, v in SOURCES.items()}, **{k: f"NVD CPE configurations ({', '.join(v)})" for k, v in NVD_PRODUCTS.items() if nvd_dir}}, "libraries": out}
 with open(sys.argv[2], "w", encoding="utf-8") as f:
     json.dump(data, f, indent=0, sort_keys=True)
     f.write("\n")

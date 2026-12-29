@@ -4,9 +4,9 @@ A file is identified by its name (auditwheel, delocate and delvewheel keep the l
 ``libcrypto-5d91a9a8.so.1.1``, ``libwebp.7.dylib``, ``libcrypto-3-x64-5d91a9a8.dll``), its version by the most
 reliable evidence the library offers: a version string compiled into it (OpenSSL, libpng, libtiff, libjpeg-turbo,
 Kerberos, FFmpeg, curl), or the shared library's version number where it is the
-release version (GEOS, zstd, Brotli, xz, OpenJPEG, Little CMS, libpng) or encodes it (HarfBuzz). Where neither
-tells the release (libwebp, libtiff and FreeType number their sonames independently of releases), the version is
-None: not guessed.
+release version (GEOS, zstd, Brotli, xz, OpenJPEG, Little CMS, libpng, zlib) or encodes it (HarfBuzz), or a release
+table built from the library's upstream tags (libwebp, FreeType, ZeroMQ, libsodium, libavif). Where nothing tells the
+release, the version is None: not guessed.
 """
 
 from __future__ import annotations
@@ -16,9 +16,38 @@ import re
 from dataclasses import dataclass
 from functools import cache
 from importlib import resources
-from typing import Callable
+from typing import IO, Callable
 
-__all__ = ["Found", "LIBRARIES", "STATIC", "identify", "is_extension_module", "library_of", "static_libraries"]
+__all__ = ["Found", "LIBRARIES", "STATIC", "identify", "identify_stream", "is_extension_module", "library_of", "static_libraries", "static_libraries_stream"]
+
+# Files are searched in chunks (version strings sit in read-only data, which can come after a large code section:
+# FFmpeg's libavcodec has it at 12.9 MB); the overlap keeps a string that spans two chunks.
+CHUNK = 8 * 1024 * 1024
+OVERLAP = 4096
+
+
+def first_matches(f: IO[bytes], patterns: list[re.Pattern[bytes]], budget: list[int] | None = None) -> list[re.Match[bytes] | None]:
+    """The first match of each pattern in a stream, reading it once in overlapping chunks. ``budget``: a one-element
+    list of bytes that may still be read (shared across files; reading stops when it is spent)."""
+    found: list[re.Match[bytes] | None] = [None] * len(patterns)
+    tail = b""
+    while not all(found):
+        n = CHUNK if budget is None else min(CHUNK, budget[0])
+        if n <= 0:
+            break
+        chunk = f.read(n)
+        if budget is not None:
+            budget[0] -= len(chunk)
+        if not chunk:
+            break
+        window = tail + chunk
+        for i, p in enumerate(patterns):
+            if found[i] is None:
+                m = p.search(window)
+                if m:
+                    found[i] = m
+        tail = window[-OVERLAP:]
+    return found
 
 
 @dataclass(frozen=True)
@@ -69,15 +98,17 @@ def _hb(n: int) -> str | None:
 # Content patterns are the ones checked against real bundled copies (see tests/test_detect.py); libraries without
 # a pattern or soname rule are identified by name only (their release tables come later).
 LIBRARIES: tuple[_Library, ...] = (
-    _Library("openssl", ("libcrypto", "libssl"), re.compile(rb"OpenSSL (\d+\.\d+\.\d+[a-z]{0,2})[ \x00]")),
+    # OPENSSL_VERSION_TEXT with its release date ("OpenSSL 1.1.1k  FIPS 25 Mar 2021", "OpenSSL 3.0.7-fips 1 Nov 2022");
+    # BoringSSL and AWS-LC write "OpenSSL 1.1.1 (compatible; BoringSSL)" and are not OpenSSL.
+    _Library("openssl", ("libcrypto", "libssl"), re.compile(rb"OpenSSL (\d+\.\d+\.\d+[a-z]{0,2})(?:-fips)? {1,2}(?:FIPS )?\d{1,2} [A-Z][a-z]{2} \d{4}")),
     _Library("libpng", ("libpng16",), re.compile(rb"libpng version (1\.\d+\.\d+)"), _png),
     _Library("libtiff", ("libtiff",), re.compile(rb"LIBTIFF, Version (\d+\.\d+\.\d+)")),
     _Library("libjpeg-turbo", ("libjpeg", "libturbojpeg"), re.compile(rb"libjpeg-turbo version (\d+\.\d+\.\d+(?:\.\d+)?)")),
     _Library("kerberos", ("libkrb5", "libgssapi_krb5", "libk5crypto", "libkrb5support"), re.compile(rb"krb5-(\d+\.\d+(?:\.\d+)?)-final")),
-    _Library("ffmpeg", ("libavcodec", "libavformat", "libavutil", "libswscale", "libswresample", "libavfilter", "libavdevice"), re.compile(rb"FFmpeg version n?(\d+\.\d+(?:\.\d+)?)")),
+    _Library("ffmpeg", ("libavcodec", "libavformat", "libavutil", "libswscale", "libswresample", "libavfilter", "libavdevice"), re.compile(rb"FFmpeg version n?(\d+\.\d+(?:\.\d+)?)(?![\w.+-])")),
     _Library("geos", ("libgeos", "libgeos_c")),
     _Library("zstd", ("libzstd",), None, _same),
-    _Library("brotli", ("libbrotlicommon", "libbrotlidec", "libbrotlienc"), None, _same),
+    _Library("brotli", ("libbrotlicommon", "libbrotlidec", "libbrotlienc", "brotlicommon", "brotlidec", "brotlienc"), None, _same),
     _Library("xz", ("liblzma",), None, _same),
     _Library("openjpeg", ("libopenjp2",), None, _same),
     _Library("lcms2", ("liblcms2",), None, _lcms),
@@ -86,8 +117,10 @@ LIBRARIES: tuple[_Library, ...] = (
     _Library("freetype", ("libfreetype",)),
     _Library("libxml2", ("libxml2",)),
     _Library("libxslt", ("libxslt", "libexslt")),
-    _Library("zlib", ("libz",)),
-    _Library("curl", ("libcurl",), re.compile(rb"libcurl[/ ](\d+\.\d+\.\d+)")),
+    _Library("zlib", ("libz", "zlib1"), None, _same),
+    # "libcurl/8.24.0" (the version text), or "libcurl 7.61.1" followed by a line break (older builds); not
+    # "requires libcurl 7.19.4" and the like.
+    _Library("curl", ("libcurl",), re.compile(rb"libcurl(?:/(\d+\.\d+\.\d+)(?![\w.])| (\d+\.\d+\.\d+)\r?\n)")),
     _Library("expat", ("libexpat",)),
     # Builds that number the shared library with the release (libsqlite3.so.3.53.4, pyproj's); libtool's default
     # numbering (libsqlite3.so.0.8.6) is not the release.
@@ -118,7 +151,7 @@ def library_of(filename: str) -> tuple[_Library, str | None] | None:
         m = pattern.match(base)
         if m:
             stem = m.group("stem")
-            lib = _BY_STEM.get(stem) or (_BY_STEM.get(f"lib{stem}") if not stem.startswith("lib") else None)
+            lib = _BY_STEM.get(stem)
             if lib is not None:
                 return lib, m.groupdict().get("ver")
     return None
@@ -149,11 +182,24 @@ def identify(filename: str, data: bytes | None = None) -> Found | None:
     if named is None:
         return None
     lib, numbers = named
-    if data is not None and lib.content is not None:
-        m = lib.content.search(data)
-        if m:
-            version = m.group(1).decode("ascii")
-            return Found(lib.name, version, "version string")
+    m = lib.content.search(data) if data is not None and lib.content is not None else None
+    return _identified(filename, lib, numbers, m)
+
+
+def identify_stream(filename: str, f: IO[bytes] | None, budget: list[int] | None = None) -> Found | None:
+    """identify() reading the file's contents from a stream in chunks (only if the library has a content pattern)."""
+    named = library_of(filename)
+    if named is None:
+        return None
+    lib, numbers = named
+    m = first_matches(f, [lib.content], budget)[0] if f is not None and lib.content is not None else None
+    return _identified(filename, lib, numbers, m)
+
+
+def _identified(filename: str, lib: _Library, numbers: str | None, m: re.Match[bytes] | None) -> Found:
+    if m:
+        version = next(g for g in m.groups() if g is not None).decode("ascii")
+        return Found(lib.name, version, "version string")
     if numbers is not None and _TABLE_STEMS.get(lib.name) == _stem(filename):
         releases = _tables().get(lib.name, {}).get(numbers)
         if releases is not None and len(releases) == 1:
@@ -167,7 +213,7 @@ def identify(filename: str, data: bytes | None = None) -> Found | None:
     if lib.name == "geos" and numbers is not None and lib.stems[0] in filename:
         # libgeos.so.3.14.1 is GEOS 3.14.1 (libgeos_c's own numbering is not: libgeos_c.so.1.20.5).
         base = filename.replace("\\", "/").rsplit("/", 1)[-1]
-        if base.startswith("libgeos-") or base.startswith("libgeos.so"):
+        if re.match(r"libgeos(?:-[0-9a-f]{8})*\.(?:so|\d)", base):
             return Found(lib.name, _same(numbers), f"shared library version {numbers}")
     return Found(lib.name, None, "file name")
 
@@ -176,7 +222,7 @@ def identify(filename: str, data: bytes | None = None) -> Found | None:
 # version strings specific enough not to occur otherwise: OpenSSL's OPENSSL_VERSION_TEXT with its release date, zlib's
 # copyright line. The module's name says nothing, so only such strings count.
 STATIC: tuple[tuple[str, re.Pattern[bytes]], ...] = (
-    ("openssl", re.compile(rb"OpenSSL (\d+\.\d+\.\d+[a-z]{0,2}) {1,2}\d{1,2} [A-Z][a-z]{2} \d{4}")),
+    ("openssl", re.compile(rb"OpenSSL (\d+\.\d+\.\d+[a-z]{0,2})(?:-fips)? {1,2}(?:FIPS )?\d{1,2} [A-Z][a-z]{2} \d{4}")),
     ("zlib", re.compile(rb"(?:inflate|deflate) (1\.\d+(?:\.\d+)*) Copyright 1995-\d{4} ")),
     # Pillow's Windows wheels link these into _imaging.pyd.
     ("libpng", re.compile(rb"libpng version (1\.\d+\.\d+) - [A-Z][a-z]+ \d{1,2}, \d{4}")),
@@ -185,7 +231,7 @@ STATIC: tuple[tuple[str, re.Pattern[bytes]], ...] = (
     ("curl", re.compile(rb"libcurl/(\d+\.\d+\.\d+)")),
 )
 
-_EXTENSION = re.compile(r"\.(?:so|pyd|dylib)(?:\.\d+)*$")
+_EXTENSION = re.compile(r"\.(?:so|pyd|dylib|dll)(?:\.\d+)*$", re.I)
 
 
 def is_extension_module(filename: str) -> bool:
@@ -195,9 +241,13 @@ def is_extension_module(filename: str) -> bool:
 
 def static_libraries(data: bytes) -> list[Found]:
     """Libraries statically linked into a module, by their version strings (one per library: the first)."""
-    out = []
-    for name, pattern in STATIC:
-        m = pattern.search(data)
-        if m:
-            out.append(Found(name, m.group(1).decode("ascii"), "version string (statically linked)"))
-    return out
+    return _static([pattern.search(data) for _, pattern in STATIC])
+
+
+def static_libraries_stream(f: IO[bytes], budget: list[int] | None = None) -> list[Found]:
+    """static_libraries() reading a stream in chunks."""
+    return _static(first_matches(f, [pattern for _, pattern in STATIC], budget))
+
+
+def _static(matches: list[re.Match[bytes] | None]) -> list[Found]:
+    return [Found(name, m.group(1).decode("ascii"), "version string (statically linked)") for (name, _), m in zip(STATIC, matches) if m]

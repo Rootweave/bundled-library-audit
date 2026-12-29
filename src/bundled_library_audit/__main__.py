@@ -1,41 +1,78 @@
-"""bundled-library-audit [--json] [WHEEL | SITE-PACKAGES ...]: the native libraries bundled in installed wheels (or in
-wheel files), their versions, and the known vulnerabilities in them. Exit status 1 if any library has a known
-vulnerability, 2 on errors."""
+"""bundled-library-audit [--json] [--python INTERPRETER] [WHEEL | SITE-PACKAGES ...]
+
+The native libraries bundled in installed wheels (default: the environment of the Python running this command, or of
+INTERPRETER) or in wheel files, their versions, and the known vulnerabilities in them.
+Exit status: 0 if no bundled library has a known vulnerability, 1 if one has, 2 on errors (nothing could be scanned)."""
 
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 from .scan import Bundled, scan_environment, scan_wheel
 from .vulns import affected, build_image, has_data
 
 
+def _interpreter_paths(python: str) -> list[str]:
+    out = subprocess.run([python, "-c", "import json, sys; print(json.dumps(sys.path))"], capture_output=True, text=True, timeout=60, check=True)
+    return [p for p in json.loads(out.stdout) if p]
+
+
 def main(argv: list[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
-    as_json = "--json" in args
-    args = [a for a in args if a != "--json"]
     if any(a in ("-h", "--help") for a in args):
         print(__doc__)
         return 0
+    as_json = "--json" in args
+    args = [a for a in args if a != "--json"]
+    python = None
+    if "--python" in args:
+        i = args.index("--python")
+        if i + 1 >= len(args):
+            print("bundled-library-audit: --python needs an interpreter", file=sys.stderr)
+            return 2
+        python = args[i + 1]
+        del args[i:i + 2]
+    unknown = [a for a in args if a.startswith("-")]
+    if unknown:
+        print(f"bundled-library-audit: unknown option {unknown[0]}\n{__doc__}", file=sys.stderr)
+        return 2
     bundled: list[Bundled] = []
+    warnings: list[str] = []
     wheels = [a for a in args if a.endswith(".whl")]
     sites = [a for a in args if not a.endswith(".whl")]
-    try:
-        for w in wheels:
+    scanned = 0  # wheels read, plus installed distributions found
+    for w in wheels:
+        try:
             bundled += scan_wheel(w)
-        if sites or not wheels:
-            for s in sites:
-                if not Path(s).is_dir():
-                    raise OSError(f"not a directory: {s}")
-            bundled += scan_environment(sites or None)
-    except (OSError, ValueError) as e:
-        print(f"bundled-library-audit: {e}", file=sys.stderr)
-        return 2
+            scanned += 1
+        except (OSError, zipfile.BadZipFile, RuntimeError, NotImplementedError, ValueError, EOFError) as e:
+            warnings.append(f"{w}: not a readable wheel ({e})")
+    for s in sites:
+        if not Path(s).is_dir():
+            warnings.append(f"{s}: not a directory")
+    if sites or not wheels:
+        try:
+            # Directories given: those (never the running environment instead); else INTERPRETER's or this one's.
+            paths = [s for s in sites if Path(s).is_dir()] if sites else (_interpreter_paths(python) if python else None)
+        except (OSError, subprocess.SubprocessError, ValueError) as e:
+            print(f"bundled-library-audit: cannot ask {python} for its sys.path ({e})", file=sys.stderr)
+            return 2
+        if paths != []:
+            result = scan_environment(paths)
+            bundled += result.bundled
+            warnings += result.warnings
+            scanned += result.distributions
+            if result.distributions == 0:
+                warnings.append("no installed distributions (*.dist-info) found in " + (", ".join(sites) if sites else "the environment") + ": nothing was scanned")
+    for w in warnings:
+        print(f"bundled-library-audit: warning: {w}", file=sys.stderr)
     rows = []
     for b in bundled:
-        image = build_image(b.found.library, b.found.version) if b.found.version else None
+        image = build_image(b.found.library, b.found.version, b.path) if b.found.version else None
         vulns = affected(b.found.library, b.found.version) if b.found.version and image is None else []
         rows.append({
             "distribution": b.distribution, "distribution_version": b.distribution_version, "path": b.path,
@@ -52,7 +89,9 @@ def main(argv: list[str] | None = None) -> int:
                 else "no vulnerability data for this library yet" if not r["vulnerability_data"] else "none known"
             print(f"{r['distribution']} {r['distribution_version']}: {r['library']} {r['version'] or '?'} ({Path(r['path']).name}) - {note}")
         print(f"{len(rows)} bundled library files in {len({r['distribution'] for r in rows})} distributions; {sum(1 for r in rows if r['vulnerabilities'])} with known vulnerabilities.")
-    return 1 if any(r["vulnerabilities"] for r in rows) else 0
+    if any(r["vulnerabilities"] for r in rows):
+        return 1
+    return 0 if scanned > 0 else 2
 
 
 if __name__ == "__main__":

@@ -94,3 +94,24 @@ def test_static_windows_pillow() -> None:
     assert {(f.library, f.version) for f in static_libraries(data)} == {("libtiff", "4.7.2"), ("libjpeg-turbo", "3.2.0"), ("libpng", "1.6.58")}
     # Without their build dates, the jpeg-turbo and libpng strings are not specific enough.
     assert static_libraries(b"\x00libjpeg-turbo version 3.2.0\x00libpng version 1.6.58\x00") == []
+
+
+def test_review_detections() -> None:
+    # BoringSSL / AWS-LC are not OpenSSL; FIPS builds are.
+    assert identify("x.libs/libcrypto-12345678.so", b"\x00OpenSSL 1.1.1 (compatible; BoringSSL)\x00").version is None
+    assert identify("x.libs/libcrypto-12345678.so.3", b"\x00OpenSSL 3.0.7-fips 1 Nov 2022\x00").version == "3.0.7"
+    # FFmpeg snapshots are not releases; "requires libcurl 7.19.4" is not the version.
+    assert identify("x.libs/libavcodec-12345678.so.58", b"\x00FFmpeg version 4.4.git\x00").version is None
+    assert identify("x.libs/libcurl-12345678.so.4", b"\x00requires libcurl 7.19.4\x00libcurl/8.5.0\x00").version == "8.5.0"
+    # Names: zlib's soname is its release; z.dll / ssl.dll are too generic; GEOS on macOS.
+    assert identify("x.libs/libz-12345678.so.1.3.1", b"").version == "1.3.1"
+    assert library_of("x/z.dll") is None and library_of("x/ssl.dll") is None
+    assert identify("x/.dylibs/libgeos.3.11.2.dylib", b"").version == "3.11.2"
+
+
+def test_chunked_search_finds_late_strings() -> None:
+    import io
+
+    from bundled_library_audit.detect import CHUNK, identify_stream
+    data = b"\x00" * (CHUNK * 3 - 10) + b"FFmpeg version 9.0.2\x00"
+    assert identify_stream("x.libs/libavcodec-12345678.so.63", io.BytesIO(data)).version == "9.0.2"

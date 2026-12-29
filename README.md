@@ -24,11 +24,11 @@ Two examples, checked on 2026-12-29:
   wheels (3.5.7 in the musllinux ones, 3.6.3 on Windows); 3.5.8 is in the
   affected ranges of 26 CVEs fixed in 3.5.9 and 3.5.10. OSV has no advisory
   for it either.
+- Pillow 10.0.0 bundles libwebp 1.3.1, affected by CVE-2023-4863 (Pillow
+  published its own advisory for that one).
 
 Which library version a user has depends on the wheel pip chose for the
 platform, so this tool reads the installed files.
-- Pillow 10.0.0 bundles libwebp 1.3.1, affected by CVE-2023-4863 (Pillow
-  published its own advisory for that one).
 
 Syft 1.58.0 (`syft dir:`) on these unpacked wheels reports FFmpeg's
 libavcodec but not the bundled OpenSSL, libwebp or libpq.
@@ -49,7 +49,8 @@ libavcodec but not the bundled OpenSSL, libwebp or libpq.
   specific enough to count (OpenSSL with its release date, as in
   cryptography's `_rust.abi3.so`; zlib's copyright line).
 - Known vulnerabilities: OpenSSL and curl from the CVE records these
-  projects publish as their own CNAs; 25 more libraries (libpng, libtiff,
+  projects publish as their own CNAs (and from NVD for CVEs without such a
+  record: curl became its own CNA in 2024); 25 more libraries (libpng, libtiff,
   libjpeg-turbo, libwebp, FreeType, libxml2, SQLite, expat, zlib, FFmpeg,
   Kerberos, OpenLDAP, ...) from NVD's CPE configurations
   (`scripts/library-cves.py`). NVD's analysis lags (its newest analysed
@@ -59,9 +60,13 @@ libavcodec but not the bundled OpenSSL, libwebp or libpq.
   packages (Kerberos 1.15.1 is CentOS 7's) is reported as probably that
   package, whose backported fixes its version number does not show, and is
   not checked.
-- A command: `python -m bundled_library_audit [--json] [WHEEL | SITE-PACKAGES
-  ...]` (default: the running interpreter's environment); exit status 1 if a
-  bundled library has known vulnerabilities.
+- A command: `python -m bundled_library_audit [--json] [--python INTERPRETER]
+  [WHEEL | SITE-PACKAGES ...]` (default: the running interpreter's
+  environment, or INTERPRETER's, for example a project's virtual environment
+  when the tool itself is installed with pipx); exit status 1 if a bundled
+  library has known vulnerabilities, 2 if nothing could be scanned (a broken
+  wheel, a directory without installed distributions), else 0. Broken wheels
+  and unreadable files are reported as warnings.
 
 ```
 $ python -m bundled_library_audit opencv_python_headless-5.1.0.95-...manylinux...whl

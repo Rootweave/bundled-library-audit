@@ -22,11 +22,23 @@ BUILD_IMAGE_VERSIONS: dict[tuple[str, str], str] = {
     ("openssl", "1.0.2k"): "CentOS 7 (manylinux2014)",
     ("openssl", "1.1.1k"): "AlmaLinux 8 (manylinux_2_28)",
     ("openssl", "3.0.7"): "AlmaLinux 9 (manylinux_2_34)",
+    ("curl", "7.29.0"): "CentOS 7 (manylinux2014)",
+    ("curl", "7.61.1"): "AlmaLinux 8 (manylinux_2_28)",
+    ("curl", "7.76.1"): "AlmaLinux 9 (manylinux_2_34)",
+    ("libxml2", "2.9.1"): "CentOS 7 (manylinux2014)",
+    ("libxml2", "2.9.7"): "AlmaLinux 8 (manylinux_2_28)",
+    ("libxml2", "2.9.13"): "AlmaLinux 9 (manylinux_2_34)",
+    ("zlib", "1.2.7"): "CentOS 7 (manylinux2014)",
+    ("zlib", "1.2.11"): "AlmaLinux 8 (manylinux_2_28)",
 }
 
 
-def build_image(library: str, version: str) -> str | None:
-    """The build image whose distribution packages this library version (backports possible), or None."""
+def build_image(library: str, version: str, path: str = "x.so") -> str | None:
+    """The manylinux build image whose distribution packages this library version (backports possible), or None.
+    Only for Linux shared libraries (``.so``): a macOS or Windows library of the same version is an upstream build."""
+    base = path.replace("\\", "/").rsplit("/", 1)[-1]
+    if ".so" not in base or base.endswith((".dylib", ".dll", ".pyd")):
+        return None
     return BUILD_IMAGE_VERSIONS.get((library, version))
 
 
