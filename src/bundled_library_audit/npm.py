@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 
+from .browsers import playwright_browsers, puppeteer_browsers
 from .detect import Found, identify_stream, is_extension_module, library_of, static_libraries_stream
 from .scan import BUDGET, STATIC_MAX, Bundled, Scan, _siblings
 
@@ -62,6 +63,15 @@ def scan_node_modules(root: str | os.PathLike[str]) -> Scan:
         name, version = str(meta.get("name", pkg.name)), str(meta.get("version", ""))
         result.distributions += 1
         found: list[Bundled] = []
+        # Browsers that Playwright and Puppeteer download.
+        browser_files = {"playwright-core": ["browsers.json"], "puppeteer-core": ["lib/puppeteer/revisions.js", "lib/cjs/puppeteer/revisions.js", "lib/esm/puppeteer/revisions.js"]}.get(name, [])
+        for rel in browser_files:
+            f = pkg / rel
+            if f.is_file():
+                text = f.read_text("utf-8", "replace")[:1_000_000]
+                parsed = playwright_browsers(text) if rel.endswith(".json") else puppeteer_browsers(text)
+                result.bundled.extend(Bundled(name, version, str(f), x) for x in parsed)
+                break
         manifest = pkg / "versions.json"
         if name.startswith("@img/sharp-libvips-") and manifest.is_file():
             try:

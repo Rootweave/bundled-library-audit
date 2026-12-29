@@ -23,7 +23,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import IO
 
+from .browsers import playwright_browsers
 from .detect import Found, identify_stream, is_extension_module, library_of, static_libraries_stream
+
+# PyPI playwright's driver names the browsers it installs.
+_PLAYWRIGHT = "driver/package/browsers.json"
 
 __all__ = ["BUDGET", "Bundled", "Scan", "scan_environment", "scan_wheel"]
 
@@ -112,6 +116,9 @@ def scan_wheel(wheel: str | os.PathLike[str] | IO[bytes], contents: Iterable[str
             n = info.filename
             if n.endswith("/"):
                 continue
+            if n.endswith(_PLAYWRIGHT) and info.file_size <= SMALL:
+                out.extend(Bundled(dist, version, n, x) for x in playwright_browsers(z.read(info).decode("utf-8", "replace")))
+                continue
             named = library_of(n)
             extension = static and named is None and is_extension_module(n)
             if named is None and not extension:
@@ -185,6 +192,13 @@ def scan_environment(paths: Iterable[str] | None = None) -> Scan:
         for name, version, files in _records(site, result.warnings):
             result.distributions += 1
             for rel in files:
+                if rel.endswith(_PLAYWRIGHT):
+                    try:
+                        with open(site / rel, "rb") as f:
+                            found.extend(Bundled(name, version, str(site / rel), x) for x in playwright_browsers(f.read(SMALL).decode("utf-8", "replace")))
+                    except OSError as e:
+                        result.warnings.append(f"{site / rel}: not read ({e})")
+                    continue
                 extension = is_extension_module(rel)
                 if not extension and library_of(rel) is None:
                     continue

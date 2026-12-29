@@ -16,7 +16,8 @@ import re
 import sys
 import zipfile
 
-SOURCES = {"openssl": ("openssl", "openssl"), "curl": ("curl", "curl")}  # library: (CNA short name, product)
+# library: (CNA short name, product). Chrome's CNA records are Chromium's (Playwright and Puppeteer download Chromium).
+SOURCES = {"openssl": ("openssl", "openssl"), "curl": ("curl", "curl"), "chromium": ("Chrome", "chrome"), "firefox": ("mozilla", "firefox")}
 
 V = r"\d+\.\d+\.\d+[a-z]*"
 
@@ -32,6 +33,42 @@ def text_ranges(ver):
         return [{"version": x} for x in m.group(1).split(",")]
     m = re.fullmatch(rf"(?:openssl-|Affects OpenSSL )({V})", ver)
     return [{"version": m.group(1)}] if m else []
+
+
+def vkey(v):
+    return [int(x) for x in v.split(".")]
+
+
+def complement(unaffected):
+    """Mozilla's records list only unaffected ranges ("140.10.1" up to "140.*", "150" up to "*"); every other version
+    is affected. The affected ranges are the gaps between them, as introduced/fixed pairs."""
+    spans = []
+    for lo, hi in unaffected:
+        if not re.fullmatch(r"\d+(\.\d+)*", lo):
+            return []
+        if hi == "*":
+            end = None
+        elif re.fullmatch(r"\d+\.\*", hi):
+            end = str(int(hi.split(".")[0]) + 1)
+        elif re.fullmatch(r"\d+(\.\d+)*", hi):
+            return []  # an inclusive end would need the next version: not used by Mozilla's records
+        else:
+            return []
+        spans.append((lo, end))
+    spans.sort(key=lambda x: vkey(x[0]))
+    out, cursor = [], "0"
+    for lo, end in spans:
+        if cursor is None:
+            break
+        if vkey(lo) > vkey(cursor):
+            out.append({"introduced": cursor, "fixed": lo})
+        if end is None:
+            cursor = None
+        elif vkey(end) > vkey(cursor):
+            cursor = end
+    if cursor is not None:
+        out.append({"introduced": cursor})
+    return out
 
 
 out = {name: [] for name in SOURCES}
@@ -57,6 +94,10 @@ with zipfile.ZipFile(sys.argv[1]) as outer:
                 for a in r["containers"]["cna"].get("affected", []) or []:
                     if str(a.get("product", "")).strip().lower() != product:
                         continue
+                    vs = [v for v in a.get("versions", []) or [] if isinstance(v, dict)]
+                    if vs and all(v.get("status") == "unaffected" for v in vs):
+                        ranges.extend(complement([(str(v.get("version", "")), str(v.get("lessThanOrEqual", v.get("lessThan", "")))) for v in vs]))
+                        continue
                     for v in a.get("versions", []) or []:
                         if not isinstance(v, dict) or v.get("status") != "affected" or v.get("versionType") == "git":
                             continue
@@ -69,7 +110,10 @@ with zipfile.ZipFile(sys.argv[1]) as outer:
                             ranges.extend(parsed)
                             continue
                         if "lessThan" in v:
-                            ranges.append({"introduced": ver, "fixed": str(v["lessThan"]).strip()})
+                            fixed = str(v["lessThan"]).strip()
+                            # Chrome's CNA writes {"version": X, "lessThan": X} for every version below X (only there:
+                            # elsewhere start = end is a typo, as in OpenSSL's CVE-2023-2650, and matches nothing).
+                            ranges.append({"introduced": "0" if ver == fixed and cna == "Chrome" else ver, "fixed": fixed})
                         elif "lessThanOrEqual" in v:
                             ranges.append({"introduced": ver, "last_affected": str(v["lessThanOrEqual"]).strip()})
                         elif ver:
