@@ -91,6 +91,8 @@ NVD_PRODUCTS = {
     "geos": ["osgeo:geos"], "kerberos": ["mit:kerberos_5"], "openldap": ["openldap:openldap"],
     "libsodium": ["libsodium_project:libsodium"], "zeromq": ["zeromq:libzmq", "zeromq:zeromq"], "libavif": ["aomedia:libavif"],
     "aom": ["aomedia:aomedia", "aomedia:libaom"], "cyrus-sasl": ["cmu:cyrus-sasl"],
+    "qt": ["qt:qt"], "hdf5": ["hdfgroup:hdf5"], "bzip2": ["bzip:bzip2", "bzip2_project:bzip2"], "libheif": ["struktur:libheif"],
+    "libvpx": ["webmproject:libvpx"], "dav1d": ["videolan:dav1d"], "nghttp2": ["nghttp2:nghttp2"], "openblas": ["openblas_project:openblas"],
 }
 # For the CNA libraries, NVD fills in the CVEs the CNA wrote no usable record for (curl became its own CNA in 2024).
 NVD_SUPPLEMENT = {"openssl": ["openssl:openssl"], "curl": ["haxx:curl", "haxx:libcurl"]}

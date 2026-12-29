@@ -125,7 +125,7 @@ LIBRARIES: tuple[_Library, ...] = (
     # Builds that number the shared library with the release (libsqlite3.so.3.53.4, pyproj's); libtool's default
     # numbering (libsqlite3.so.0.8.6) is not the release.
     _Library("sqlite", ("libsqlite3",), None, lambda v: v if re.fullmatch(r"3\.\d+\.\d+", v) else None),
-    _Library("openblas", ("libopenblas", "libscipy_openblas", "libscipy_openblas64_")),
+    _Library("openblas", ("libopenblas", "libscipy_openblas", "libscipy_openblas64_", "libopenblasp", "libopenblaso")),
     _Library("libpq", ("libpq",)),
     _Library("openldap", ("libldap", "liblber", "libldap_r")),
     _Library("cyrus-sasl", ("libsasl2",)),
@@ -133,6 +133,14 @@ LIBRARIES: tuple[_Library, ...] = (
     _Library("libsodium", ("libsodium",)),
     _Library("libavif", ("libavif",)),
     _Library("aom", ("libaom",)),
+    # Checked against opencv-python's, h5py's, netCDF4's and pillow-heif's copies (2026-12-29).
+    _Library("qt", ("libQt5Core", "libQt5Gui", "libQt5Widgets", "libQt5Test", "libQt5XcbQpa", "libQt5Network", "libQt6Core", "libQt6Gui"), re.compile(rb"Qt (\d+\.\d+\.\d+) \("), _same),
+    _Library("hdf5", ("libhdf5", "libhdf5_hl"), re.compile(rb"HDF5 library version: (\d+\.\d+\.\d+)")),
+    _Library("bzip2", ("libbz2",), re.compile(rb"(1\.0\.\d+), \d{1,2}-[A-Z][a-z]+-\d{4}"), _same),
+    _Library("libheif", ("libheif",), None, _same),
+    _Library("libvpx", ("libvpx",)),
+    _Library("dav1d", ("libdav1d",)),
+    _Library("nghttp2", ("libnghttp2",)),
 )
 
 _BY_STEM = {stem: lib for lib in LIBRARIES for stem in lib.stems}
@@ -144,9 +152,16 @@ _MACHO = re.compile(r"^(?P<stem>lib[A-Za-z0-9_+]+?)(?:\.(?P<ver>\d+(?:\.\d+)*))?
 _PE = re.compile(r"^(?P<stem>(?:lib)?[A-Za-z0-9_+]+?)(?:-\d+)?(?:-x64|-arm64)?(?:-[0-9a-f]{8,32})?\.dll$", re.I)
 
 
+# OpenBLAS names its library with the release: libopenblasp-r0.3.3.so, which auditwheel makes libopenblasp-r0-<hash>.3.3.so.
+_OPENBLAS = re.compile(r"^libopenblas[po]?-r(\d+)(?:-[0-9a-f]{8})?\.(\d+\.\d+)\.so$")
+
+
 def library_of(filename: str) -> tuple[_Library, str | None] | None:
     """The library a bundled file's name names, and the version numbers in the name (soname suffix), or None."""
     base = filename.replace("\\", "/").rsplit("/", 1)[-1]
+    m = _OPENBLAS.match(base)
+    if m:
+        return _BY_STEM["libopenblasp"], f"{m.group(1)}.{m.group(2)}"
     for pattern in (_ELF, _MACHO, _PE):
         m = pattern.match(base)
         if m:
@@ -159,7 +174,8 @@ def library_of(filename: str) -> tuple[_Library, str | None] | None:
 
 # Libraries whose main file's shared library version maps to releases by a table (data/sonames.json, from the
 # libtool version-info at each upstream release tag: scripts/soname-tables.py): library -> its main file's stem.
-_TABLE_STEMS = {"libwebp": "libwebp", "freetype": "libfreetype", "zeromq": "libzmq", "libsodium": "libsodium", "libavif": "libavif"}
+_TABLE_STEMS = {"libwebp": "libwebp", "freetype": "libfreetype", "zeromq": "libzmq", "libsodium": "libsodium", "libavif": "libavif",
+                "libvpx": "libvpx", "dav1d": "libdav1d", "nghttp2": "libnghttp2"}
 
 
 @cache
@@ -206,6 +222,8 @@ def _identified(filename: str, lib: _Library, numbers: str | None, m: re.Match[b
             return Found(lib.name, releases[0], f"shared library version {numbers} (release table)")
         if releases:
             return Found(lib.name, None, f"shared library version {numbers}: one of {', '.join(releases)}")
+    if lib.name == "openblas" and numbers is not None and re.fullmatch(r"\d+\.\d+\.\d+", numbers):
+        return Found(lib.name, numbers, "file name (release)")
     if numbers is not None and lib.soname is not None:
         version = lib.soname(numbers)
         if version is not None:

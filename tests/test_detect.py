@@ -126,3 +126,24 @@ def test_match_at_chunk_end_waits_for_the_next_window() -> None:
     assert identify_stream("x.libs/libpng16-12345678.so.16.40.0", io.BytesIO(data)).version == "1.6.40"
     data = b"\x00" * (CHUNK - len(b"FFmpeg version 6.1")) + b"FFmpeg version 6.1" + b"-snapshot-git\x00"
     assert identify_stream("x.libs/libavcodec-12345678.so.60", io.BytesIO(data)).version is None
+
+
+@pytest.mark.parametrize(("name", "data", "library", "version"), [
+    # opencv-python 5.1.0.95, h5py, netCDF4, pillow-heif, pycurl (2026-12-29).
+    ("opencv_python.libs/libQt5Core-8a6fe3b6.so.5.15.19", b"\x00Qt 5.15.19 (x86_64-little_endian-lp64 shared\x00", "qt", "5.15.19"),
+    ("h5py.libs/libhdf5-9e18f0c6.so.320.0.0", b"\x00HDF5 library version: 2.0.0\x00", "hdf5", "2.0.0"),
+    ("netCDF4.libs/libbz2-a1e77c99.so.1.0.6", b"\x001.0.6, 6-Sept-2010\x00", "bzip2", "1.0.6"),
+    ("pillow_heif.libs/libheif-65decb9a.so.1.23.7", b"", "libheif", "1.23.7"),
+    ("opencv_python.libs/libvpx-e2bf207e.so.11.0.1", b"", "libvpx", "1.15.2"),
+    ("pycurl.libs/libnghttp2-b37cd5ab.so.14.30.0", b"", "nghttp2", "1.71.0"),
+    ("opencv_python.libs/libopenblasp-r0-37b5f859.3.3.so", b"", "openblas", "0.3.3"),
+])
+def test_more_libraries(name: str, data: bytes, library: str, version: str) -> None:
+    found = identify(name, data)
+    assert found is not None and (found.library, found.version) == (library, version)
+
+
+def test_ambiguous_release_table() -> None:
+    # dav1d's soname 7.0.0 is that of several releases: no version, the candidates in the evidence.
+    found = identify("opencv_python.libs/libdav1d-e132294f.so.7.0.0", b"")
+    assert found is not None and found.version is None and "one of" in found.evidence

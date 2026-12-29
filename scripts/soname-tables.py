@@ -24,6 +24,22 @@ def cmake_avif(text):
     return ".".join(p.group(1) for p in parts) if all(parts) else None
 
 
+def three(a, b, c):
+    """MAJOR.MINOR.PATCH from three assignments (libvpx's libs.mk, dav1d's version.h)."""
+    def f(text):
+        ms = [re.search(p, text) for p in (a, b, c)]
+        return ".".join(m.group(1) for m in ms) if all(ms) else None
+    return f
+
+
+def nghttp2(text):
+    ms = [re.search(rf"AC_SUBST\({k}, (\d+)\)", text) for k in ("LT_CURRENT", "LT_REVISION", "LT_AGE")]
+    if not all(ms):
+        return None
+    current, revision, age = (int(m.group(1)) for m in ms)
+    return f"{current - age}.{age}.{revision}"
+
+
 # library: (GitHub repository, tag pattern -> release, file at the tag, shared library version from the file)
 TABLES = {
     "libwebp": ("webmproject/libwebp", r"^v(\d+\.\d+\.\d+)$", "src/Makefile.am", libtool(r"libwebp_la_LDFLAGS[^\n]*-version-info (\d+):(\d+):(\d+)")),
@@ -31,6 +47,9 @@ TABLES = {
     "zeromq": ("zeromq/libzmq", r"^v(\d+\.\d+\.\d+)$", "configure.ac", libtool(r'LTVER="(\d+):(\d+):(\d+)"')),
     "libsodium": ("jedisct1/libsodium", r"^(\d+\.\d+\.\d+)-RELEASE$", "configure.ac", libtool(r"SODIUM_LIBRARY_VERSION=(\d+):(\d+):(\d+)")),
     "libavif": ("AOMediaCodec/libavif", r"^v(\d+\.\d+\.\d+)$", "CMakeLists.txt", cmake_avif),
+    "libvpx": ("webmproject/libvpx", r"^v(\d+\.\d+\.\d+)$", "libs.mk", three(r"SO_VERSION_MAJOR := (\d+)", r"SO_VERSION_MINOR := (\d+)", r"SO_VERSION_PATCH := (\d+)")),
+    "dav1d": ("videolan/dav1d", r"^(\d+\.\d+\.\d+)$", "include/dav1d/version.h", three(r"#define DAV1D_API_VERSION_MAJOR (\d+)", r"#define DAV1D_API_VERSION_MINOR (\d+)", r"#define DAV1D_API_VERSION_PATCH (\d+)")),
+    "nghttp2": ("nghttp2/nghttp2", r"^v(\d+\.\d+\.\d+)$", "configure.ac", nghttp2),
 }
 
 
