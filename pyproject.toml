@@ -5,13 +5,13 @@ build-backend = "hatchling.build"
 [project]
 name = "bundled-library-audit"
 dynamic = ["version"]
-description = "Finds the native libraries bundled in installed Python wheels, their versions, and the known vulnerabilities in them (not released yet)"
+description = "Finds the native libraries bundled in Python wheels, npm packages and JARs, and the browsers Playwright and Puppeteer install, with their known vulnerabilities"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
 authors = [{ name = "Rootweave" }]
-keywords = ["vulnerability", "wheel", "auditwheel", "native", "shared-library", "osv", "sbom", "openssl"]
+keywords = ["vulnerability", "wheel", "auditwheel", "native", "shared-library", "sbom", "cyclonedx", "openssl", "npm", "jar", "playwright"]
 classifiers = [
     "Development Status :: 2 - Pre-Alpha",
     "Intended Audience :: Developers",

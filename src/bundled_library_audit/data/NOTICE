@@ -11,9 +11,11 @@ that you reproduce MITRE's copyright designation and this license in any such co
 
 (CVE Program Terms of Use: https://www.cve.org/Legal/TermsOfUse)
 
-The version ranges of libraries other than OpenSSL and curl are derived from the National Vulnerability Database
+The version ranges of libraries other than OpenSSL, curl, Chromium and Firefox are derived from the National
+Vulnerability Database
 (https://nvd.nist.gov), a work of the U.S. Government (public domain). This product uses data from the NVD but is not
 endorsed or certified by the NVD.
 
-data/sonames.json is derived from the build files of libwebp, FreeType, ZeroMQ, libsodium and libavif at their
-release tags (facts: library version numbers per release).
+data/sonames.json is derived from the build files of libwebp, FreeType, ZeroMQ, libsodium, libavif, libvpx, dav1d and
+nghttp2 at their release tags, and from sqlite.org's release chronology (facts: library version numbers and check-in
+ids per release).
