@@ -1,0 +1,2000 @@
+{"project": "boto3", "version": "1.45.9", "wheel": null}
+{"project": "packaging", "version": "26.4", "wheel": null}
+{"project": "typing-extensions", "version": "4.16.0", "wheel": null}
+{"project": "certifi", "version": "2026.11.20", "wheel": null}
+{"project": "idna", "version": "3.22", "wheel": null}
+{"project": "urllib3", "version": "2.8.1", "wheel": null}
+{"project": "charset-normalizer", "version": "3.5.3", "wheel": "charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 2}
+{"project": "requests", "version": "2.34.2", "wheel": null}
+{"project": "cryptography", "version": "51.0.1", "wheel": "cryptography-51.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pyyaml", "version": "6.0.5", "wheel": "pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pluggy", "version": "1.7.0", "wheel": null}
+{"project": "cffi", "version": "2.1.1", "wheel": "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "python-dateutil", "version": "4.0.0", "wheel": null}
+{"project": "pycparser", "version": "3.12", "wheel": null}
+{"project": "pygments", "version": "2.21.1", "wheel": null}
+{"project": "pydantic", "version": "2.14.4", "wheel": null}
+{"project": "pydantic-core", "version": "2.50.5", "wheel": "pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "numpy", "version": "2.6.0", "wheel": "numpy-2.6.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": ["libscipy_openblas64_-e63a137d.so"], "so_files": 21}
+{"project": "click", "version": "8.5.1", "wheel": null}
+{"project": "setuptools", "version": "84.2.1", "wheel": null}
+{"project": "anyio", "version": "4.16.0", "wheel": null}
+{"project": "typing-inspection", "version": "0.4.5", "wheel": null}
+{"project": "annotated-types", "version": "0.9.0", "wheel": null}
+{"project": "pytest", "version": "9.2.0", "wheel": null}
+{"project": "h11", "version": "0.16.0", "wheel": null}
+{"project": "iniconfig", "version": "2.3.1", "wheel": null}
+{"project": "botocore", "version": "1.45.9", "wheel": null}
+{"project": "six", "version": "1.17.0", "wheel": null}
+{"project": "attrs", "version": "26.1.0", "wheel": null}
+{"project": "markupsafe", "version": "3.0.4", "wheel": "markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "httpx", "version": "0.29.0", "wheel": null}
+{"project": "httpcore", "version": "1.0.9", "wheel": null}
+{"project": "protobuf", "version": "7.37.1", "wheel": "protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "python-dotenv", "version": "1.2.5", "wheel": null}
+{"project": "pyjwt", "version": "2.15.1", "wheel": null}
+{"project": "s3transfer", "version": "0.19.5", "wheel": null}
+{"project": "opentelemetry-api", "version": "1.46.2", "wheel": null}
+{"project": "tzdata", "version": "2026.6", "wheel": null}
+{"project": "starlette", "version": "1.11.2", "wheel": null}
+{"project": "pandas", "version": "3.1.2", "wheel": "pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 45}
+{"project": "pillow", "version": "13.0.0", "wheel": "pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": ["libXau-154567c4.so.6.0.0", "libavif-c6062d5f.so.16.4.2", "libbrotlicommon-53534446.so.1.2.0", "libbrotlidec-7e5462ba.so.1.2.0", "libfreetype-57f805ba.so.6.20.6", "libharfbuzz-fb49c9fc.so.0.61450.0", "libjpeg-6dc8d115.so.62.4.0", "liblcms2-88eaba2f.so.2.0.19", "liblzma-de26b416.so.5.8.4", "libopenjp2-e530e1bf.so.2.5.4", "libpng16-1d1ba958.so.16.58.0", "libsharpyuv-0066295b.so.0.1.2", "libtiff-20b7e810.so.6.3.0", "libwebp-51b0b3f7.so.7.2.0", "libwebpdemux-9fe2abcc.so.2.0.17", "libwebpmux-8fb1c9f6.so.3.1.2", "libxcb-9065bb12.so.1.1.0", "libzstd-40ad5e7e.so.1.5.7"], "so_files": 26}
+{"project": "jinja2", "version": "3.1.6", "wheel": null}
+{"project": "uvicorn", "version": "0.58.0", "wheel": null}
+{"project": "rpds-py", "version": "2026.12.2", "wheel": "rpds_py-2026.12.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "jsonschema", "version": "4.26.0", "wheel": null}
+{"project": "platformdirs", "version": "4.16.0", "wheel": null}
+{"project": "referencing", "version": "0.37.0", "wheel": null}
+{"project": "jsonschema-specifications", "version": "2025.9.1", "wheel": null}
+{"project": "pathspec", "version": "1.1.1", "wheel": null}
+{"project": "filelock", "version": "4.7.0", "wheel": null}
+{"project": "jmespath", "version": "1.1.0", "wheel": null}
+{"project": "markdown-it-py", "version": "4.4.0", "wheel": null}
+{"project": "pip", "version": "26.3.1", "wheel": null}
+{"project": "tomlkit", "version": "0.15.3", "wheel": null}
+{"project": "rich", "version": "15.0.0", "wheel": null}
+{"project": "fsspec", "version": "2026.9.0", "wheel": null}
+{"project": "mdurl", "version": "0.1.2", "wheel": null}
+{"project": "annotated-doc", "version": "0.0.7", "wheel": null}
+{"project": "multidict", "version": "7.3.0", "wheel": "multidict-7.3.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 2}
+{"project": "aiobotocore", "version": "3.11.0", "wheel": null}
+{"project": "yarl", "version": "1.25.1", "wheel": "yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "aiohttp", "version": "3.14.5", "wheel": "aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 4}
+{"project": "fastapi", "version": "0.170.2", "wheel": null}
+{"project": "websockets", "version": "17.4", "wheel": "websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "propcache", "version": "0.5.4", "wheel": "propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "python-multipart", "version": "0.0.37", "wheel": null}
+{"project": "frozenlist", "version": "1.8.0", "wheel": "frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "sniffio", "version": "1.3.1", "wheel": null}
+{"project": "pydantic-settings", "version": "2.16.4", "wheel": null}
+{"project": "aiosignal", "version": "1.4.0", "wheel": null}
+{"project": "aiohappyeyeballs", "version": "2.7.1", "wheel": null}
+{"project": "googleapis-common-protos", "version": "1.76.0", "wheel": null}
+{"project": "tqdm", "version": "4.70.2", "wheel": null}
+{"project": "pyasn1", "version": "0.6.5", "wheel": null}
+{"project": "pytz", "version": "2026.6", "wheel": null}
+{"project": "httpx2", "version": "2.18.4", "wheel": null}
+{"project": "truststore", "version": "0.10.5", "wheel": null}
+{"project": "httpcore2", "version": "2.18.4", "wheel": null}
+{"project": "wrapt", "version": "2.5.2", "wheel": "wrapt-2.5.2-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "ruff", "version": "0.17.8", "wheel": "ruff-0.17.8-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 0}
+{"project": "google-auth", "version": "2.63.7", "wheel": null}
+{"project": "lxml", "version": "6.2.1", "wheel": "lxml-6.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 7}
+{"project": "trove-classifiers", "version": "2026.9.21.13", "wheel": null}
+{"project": "jiter", "version": "0.21.0", "wheel": "jiter-0.21.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "sqlalchemy", "version": "2.1.10", "wheel": "sqlalchemy-2.1.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 8}
+{"project": "scipy", "version": "1.18.1", "wheel": "scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": ["libgfortran-040039e1-0352e75f.so.5.0.0", "libgfortran-83c28eba.so.5.0.0", "libquadmath-2284e583.so.0.0.0", "libquadmath-96973f99-934c22de.so.0.0.0", "libscipy_openblas-5f890258.so"], "so_files": 111}
+{"project": "tenacity", "version": "9.2.1", "wheel": null}
+{"project": "hatchling", "version": "1.33.0", "wheel": null}
+{"project": "pyarrow", "version": "27.0.0", "wheel": "pyarrow-27.0.0-cp312-cp312-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 40}
+{"project": "greenlet", "version": "3.5.6", "wheel": "greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 3}
+{"project": "regex", "version": "2026.12.31", "wheel": "regex-2026.12.31-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pyparsing", "version": "3.3.4", "wheel": null}
+{"project": "psutil", "version": "7.2.2", "wheel": "psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pyasn1-modules", "version": "0.4.2", "wheel": null}
+{"project": "zipp", "version": "4.1.2", "wheel": null}
+{"project": "openai", "version": "3.76.1", "wheel": null}
+{"project": "watchfiles", "version": "1.3.0", "wheel": "watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "grpcio-status", "version": "1.86.1", "wheel": null}
+{"project": "importlib-metadata", "version": "10.2.0", "wheel": null}
+{"project": "grpcio", "version": "1.86.1", "wheel": "grpcio-1.86.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "openpyxl", "version": "3.1.5", "wheel": null}
+{"project": "et-xmlfile", "version": "2.0.0", "wheel": null}
+{"project": "wheel", "version": "0.48.0", "wheel": null}
+{"project": "soupsieve", "version": "4.1.6", "wheel": null}
+{"project": "sse-starlette", "version": "5.0.0", "wheel": null}
+{"project": "opentelemetry-semantic-conventions", "version": "0.67b2", "wheel": null}
+{"project": "coverage", "version": "7.18.1", "wheel": "coverage-7.18.1-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "opentelemetry-sdk", "version": "1.46.2", "wheel": null}
+{"project": "google-api-core", "version": "2.46.2", "wheel": null}
+{"project": "mcp", "version": "2.4.1", "wheel": null}
+{"project": "distro", "version": "1.9.0", "wheel": null}
+{"project": "beautifulsoup4", "version": "4.15.0", "wheel": null}
+{"project": "shellingham", "version": "1.5.4", "wheel": null}
+{"project": "mypy-extensions", "version": "1.2.0", "wheel": null}
+{"project": "typer", "version": "0.30.3", "wheel": null}
+{"project": "docstring-parser", "version": "0.18.0", "wheel": null}
+{"project": "dnspython", "version": "2.9.2", "wheel": null}
+{"project": "huggingface-hub", "version": "2.8.0", "wheel": null}
+{"project": "wcwidth", "version": "0.9.6", "wheel": "wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "defusedxml", "version": "0.7.1", "wheel": null}
+{"project": "editables", "version": "0.6", "wheel": null}
+{"project": "networkx", "version": "3.7", "wheel": null}
+{"project": "colorama", "version": "0.4.6", "wheel": null}
+{"project": "uvloop", "version": "0.24.0", "wheel": "uvloop-0.24.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "cachetools", "version": "8.0.5", "wheel": null}
+{"project": "opentelemetry-proto", "version": "1.46.2", "wheel": null}
+{"project": "pytest-asyncio", "version": "1.5.0", "wheel": null}
+{"project": "proto-plus", "version": "1.29.0", "wheel": null}
+{"project": "httptools", "version": "0.9.0", "wheel": "httptools-0.9.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 2}
+{"project": "fonttools", "version": "4.69.1", "wheel": "fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 7}
+{"project": "requests-oauthlib", "version": "2.0.0", "wheel": null}
+{"project": "oauthlib", "version": "4.0.1", "wheel": null}
+{"project": "opentelemetry-exporter-otlp-proto-common", "version": "1.46.2", "wheel": null}
+{"project": "more-itertools", "version": "11.2.1", "wheel": null}
+{"project": "pytest-cov", "version": "7.1.0", "wheel": null}
+{"project": "tomli", "version": "2.5.0", "wheel": "tomli-2.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 5}
+{"project": "werkzeug", "version": "3.1.9", "wheel": null}
+{"project": "redis", "version": "8.2.1", "wheel": null}
+{"project": "hf-xet", "version": "1.8.2", "wheel": "hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "virtualenv", "version": "21.19.0", "wheel": null}
+{"project": "sortedcontainers", "version": "2.4.0", "wheel": null}
+{"project": "s3fs", "version": "2026.9.0", "wheel": null}
+{"project": "exceptiongroup", "version": "1.3.2", "wheel": null}
+{"project": "mako", "version": "1.4.3", "wheel": null}
+{"project": "alembic", "version": "1.20.1", "wheel": null}
+{"project": "msgpack", "version": "1.2.4", "wheel": "msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "opentelemetry-exporter-otlp-proto-http", "version": "1.46.2", "wheel": null}
+{"project": "psycopg2-binary", "version": "2.9.13", "wheel": "psycopg2_binary-2.9.13-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": ["libcom_err-2abe824b.so.2.1", "libcrypt-bc2db45e.so.1", "libcrypto-fb8d5b21.so.3", "libgssapi_krb5-497db0c6.so.2.2", "libk5crypto-b1f99d5c.so.3.1", "libkeyutils-dfe70bd6.so.1.5", "libkrb5-fcafa220.so.3.3", "libkrb5support-d0bcff84.so.0.1", "liblber-2f335fb0.so.2.0.200", "libldap-d3931cbf.so.2.0.200", "libpcre-9513aab5.so.1.2.0", "libpq-a17e3caa.so.5.17", "libsasl2-84219a89.so.3.0.0", "libselinux-0922c95c.so.1", "libssl-8bd944e8.so.3"], "so_files": 16}
+{"project": "cloudpickle", "version": "3.1.3", "wheel": null}
+{"project": "distlib", "version": "0.4.5", "wheel": null}
+{"project": "psycopg", "version": "3.3.11", "wheel": null}
+{"project": "tiktoken", "version": "0.14.0", "wheel": "tiktoken-0.14.0-cp312-cp312-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "threadpoolctl", "version": "3.8.0", "wheel": null}
+{"project": "tabulate", "version": "0.10.0", "wheel": null}
+{"project": "orjson", "version": "3.13.0", "wheel": "orjson-3.13.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "tokenizers", "version": "1.0.1", "wheel": "tokenizers-1.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "psycopg-binary", "version": "3.3.11", "wheel": "psycopg_binary-3.3.11-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": ["libcom_err-2abe824b.so.2.1", "libcom_err-55c5739a.so.3.0", "libcrypt-bc2db45e.so.1", "libcrypto-68d0580c.so.3", "libgssapi_krb5-923083ce.so.2.2", "libk5crypto-459efceb.so.3.1", "libkeyutils-dfe70bd6.so.1.5", "libkrb5-f18b4d11.so.3.3", "libkrb5support-93fbab13.so.0.1", "liblber-7b3e3cc5.so.2.0.200", "libldap-fb847fea.so.2.0.200", "libpq-2d6290c1.so.5.18", "libsasl2-84219a89.so.3.0.0", "libssl-aac218c3.so.3"], "so_files": 16}
+{"project": "scikit-learn", "version": "1.10.0", "wheel": "scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": ["libgomp-6a29c32d.so.1.0.0"], "so_files": 69}
+{"project": "execnet", "version": "2.1.2", "wheel": null}
+{"project": "pytest-xdist", "version": "3.9.0", "wheel": null}
+{"project": "prompt-toolkit", "version": "3.0.53", "wheel": null}
+{"project": "pypdf", "version": "7.4.2", "wheel": null}
+{"project": "itsdangerous", "version": "2.2.0", "wheel": null}
+{"project": "email-validator", "version": "2.4.0", "wheel": null}
+{"project": "requests-toolbelt", "version": "1.0.0", "wheel": null}
+{"project": "anthropic", "version": "2.25.0", "wheel": null}
+{"project": "joblib", "version": "1.6.0", "wheel": null}
+{"project": "httpx-sse", "version": "0.4.3", "wheel": null}
+{"project": "uv", "version": "0.14.0", "wheel": "uv-0.14.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 0}
+{"project": "matplotlib", "version": "3.11.2", "wheel": "matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 8}
+{"project": "mypy", "version": "2.5.0", "wheel": "mypy-2.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 234}
+{"project": "hpack", "version": "4.2.0", "wheel": null}
+{"project": "h2", "version": "4.4.1", "wheel": null}
+{"project": "isodate", "version": "0.7.2", "wheel": null}
+{"project": "hyperframe", "version": "6.2.1", "wheel": null}
+{"project": "python-discovery", "version": "1.9.16", "wheel": null}
+{"project": "zstandard", "version": "0.26.0", "wheel": "zstandard-0.26.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 2}
+{"project": "kiwisolver", "version": "1.5.1", "wheel": "kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "nodeenv", "version": "1.12.0", "wheel": null}
+{"project": "tzlocal", "version": "5.4.5", "wheel": null}
+{"project": "pymupdf", "version": "2.3", "wheel": "pymupdf-2.3-cp311-abi3-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 6}
+{"project": "xlsxwriter", "version": "3.3.7", "wheel": null}
+{"project": "rsa", "version": "4.9.1", "wheel": null}
+{"project": "contourpy", "version": "1.4.0", "wheel": "contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "azure-core", "version": "1.41.0", "wheel": null}
+{"project": "flask", "version": "3.1.3", "wheel": null}
+{"project": "opentelemetry-instrumentation", "version": "0.67b2", "wheel": null}
+{"project": "google-cloud-core", "version": "2.9.2", "wheel": null}
+{"project": "cycler", "version": "0.12.1", "wheel": null}
+{"project": "ruamel-yaml", "version": "0.19.1", "wheel": null}
+{"project": "pyopenssl", "version": "26.5.1", "wheel": null}
+{"project": "blinker", "version": "1.9.0", "wheel": null}
+{"project": "sympy", "version": "1.14.0", "wheel": null}
+{"project": "websocket-client", "version": "1.9.2", "wheel": null}
+{"project": "msal", "version": "1.40.0", "wheel": null}
+{"project": "mpmath", "version": "1.4.1", "wheel": null}
+{"project": "prometheus-client", "version": "0.27.0", "wheel": null}
+{"project": "librt", "version": "0.17.0", "wheel": "librt-0.17.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 7}
+{"project": "bcrypt", "version": "5.1.0", "wheel": "bcrypt-5.1.0-cp315-abi3.abi3t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "google-crc32c", "version": "1.9.1", "wheel": "google_crc32c-1.9.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": ["libcrc32c-7ebc40c5.so.1.1.0"], "so_files": 2}
+{"project": "pynacl", "version": "1.6.2", "wheel": "pynacl-1.6.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "jsonpointer", "version": "3.13", "wheel": null}
+{"project": "google-genai", "version": "3.12.0", "wheel": null}
+{"project": "google-cloud-storage", "version": "3.18.2", "wheel": null}
+{"project": "narwhals", "version": "2.31.0", "wheel": null}
+{"project": "chardet", "version": "7.8.0", "wheel": "chardet-7.8.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 17}
+{"project": "google-cloud-bigquery", "version": "3.47.2", "wheel": null}
+{"project": "jaraco-functools", "version": "4.6.0", "wheel": null}
+{"project": "google-resumable-media", "version": "2.11.1", "wheel": null}
+{"project": "keyring", "version": "25.7.0", "wheel": null}
+{"project": "onnxruntime", "version": "1.32.0", "wheel": "onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 3}
+{"project": "xxhash", "version": "4.1.0", "wheel": "xxhash-4.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "flatbuffers", "version": "26.12.11", "wheel": null}
+{"project": "langchain-core", "version": "1.9.8", "wheel": null}
+{"project": "jaraco-classes", "version": "3.4.0", "wheel": null}
+{"project": "langchain", "version": "1.7.1", "wheel": null}
+{"project": "docker", "version": "7.2.0", "wheel": null}
+{"project": "authlib", "version": "1.10.0", "wheel": null}
+{"project": "jeepney", "version": "0.9.0", "wheel": null}
+{"project": "asgiref", "version": "3.14.0", "wheel": null}
+{"project": "dill", "version": "0.4.1", "wheel": null}
+{"project": "identify", "version": "2.6.20", "wheel": null}
+{"project": "decorator", "version": "5.3.2", "wheel": null}
+{"project": "secretstorage", "version": "3.5.0", "wheel": null}
+{"project": "jaraco-context", "version": "6.1.2", "wheel": null}
+{"project": "pre-commit", "version": "4.7.0", "wheel": null}
+{"project": "sentry-sdk", "version": "3.1.0", "wheel": null}
+{"project": "asyncpg", "version": "0.32.0", "wheel": "asyncpg-0.32.0-cp312-cp312-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 3}
+{"project": "grpcio-tools", "version": "1.86.1", "wheel": "grpcio_tools-1.86.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "cfgv", "version": "3.5.0", "wheel": null}
+{"project": "mcp-types", "version": "2.4.1", "wheel": null}
+{"project": "webencodings", "version": "0.6.1", "wheel": null}
+{"project": "deprecated", "version": "3.0.1", "wheel": null}
+{"project": "joserfc", "version": "1.8.0", "wheel": null}
+{"project": "python-docx", "version": "1.2.0", "wheel": null}
+{"project": "traitlets", "version": "5.16.1", "wheel": null}
+{"project": "toml", "version": "0.10.2", "wheel": null}
+{"project": "backoff", "version": "2.2.1", "wheel": null}
+{"project": "opentelemetry-util-http", "version": "0.67b2", "wheel": null}
+{"project": "gitpython", "version": "3.2.1", "wheel": null}
+{"project": "azure-identity", "version": "1.27.1", "wheel": null}
+{"project": "rapidfuzz", "version": "4.0.1", "wheel": "rapidfuzz-4.0.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 8}
+{"project": "ptyprocess", "version": "0.7.0", "wheel": null}
+{"project": "playwright", "version": "1.66.1", "wheel": "playwright-1.66.1-py3-none-manylinux1_x86_64.whl", "bundled": [], "so_files": 0}
+{"project": "docutils", "version": "0.23.2", "wheel": null}
+{"project": "uritemplate", "version": "4.2.0", "wheel": null}
+{"project": "asn1crypto", "version": "1.5.1", "wheel": null}
+{"project": "jsonpatch", "version": "1.49", "wheel": null}
+{"project": "smmap", "version": "5.0.3", "wheel": null}
+{"project": "msal-extensions", "version": "1.3.1", "wheel": null}
+{"project": "aiofiles", "version": "25.1.0", "wheel": null}
+{"project": "gitdb", "version": "4.0.12", "wheel": null}
+{"project": "pexpect", "version": "4.9.0", "wheel": null}
+{"project": "pypdfium2", "version": "5.16.1", "wheel": "pypdfium2-5.16.1-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pytest-timeout", "version": "2.4.0", "wheel": null}
+{"project": "opentelemetry-exporter-otlp-common", "version": "0.67b2", "wheel": null}
+{"project": "python-pptx", "version": "1.0.2", "wheel": null}
+{"project": "google-api-python-client", "version": "2.204.1", "wheel": null}
+{"project": "structlog", "version": "26.1.0", "wheel": null}
+{"project": "executing", "version": "2.3.0", "wheel": null}
+{"project": "sqlparse", "version": "0.6.1", "wheel": null}
+{"project": "httplib2", "version": "0.32.1", "wheel": null}
+{"project": "fastjsonschema", "version": "2.22.3", "wheel": null}
+{"project": "gunicorn", "version": "27.0.1", "wheel": null}
+{"project": "google-auth-httplib2", "version": "0.4.4", "wheel": null}
+{"project": "babel", "version": "2.19.0", "wheel": null}
+{"project": "tornado", "version": "6.6.2", "wheel": "tornado-6.6.2-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "markdown", "version": "3.11.5", "wheel": null}
+{"project": "griffelib", "version": "2.5.0", "wheel": null}
+{"project": "opentelemetry-exporter-otlp-proto-grpc", "version": "1.46.2", "wheel": null}
+{"project": "brotli", "version": "1.2.1", "wheel": "brotli-1.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pytest-json-ctrf", "version": "0.6.5", "wheel": null}
+{"project": "tinycss2", "version": "1.5.1", "wheel": null}
+{"project": "pyzmq", "version": "27.3.0", "wheel": "pyzmq-27.3.0-cp312-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", "bundled": ["libsodium-6c8f8377.so.26.4.0", "libzmq-2f02442c.so.5.2.5"], "so_files": 3}
+{"project": "grpc-google-iam-v1", "version": "0.14.6", "wheel": null}
+{"project": "transformers", "version": "5.27.1", "wheel": null}
+{"project": "google-auth-oauthlib", "version": "1.6.0", "wheel": null}
+{"project": "ipython", "version": "9.19.1", "wheel": null}
+{"project": "jedi", "version": "0.20.2", "wheel": null}
+{"project": "parso", "version": "0.8.8", "wheel": null}
+{"project": "opentelemetry-exporter-http-transport", "version": "0.67b2", "wheel": null}
+{"project": "xmltodict", "version": "1.1.1", "wheel": null}
+{"project": "asttokens", "version": "3.0.2", "wheel": null}
+{"project": "async-timeout", "version": "5.0.1", "wheel": null}
+{"project": "ast-serialize", "version": "0.13.1", "wheel": "ast_serialize-0.13.1-cp315-abi3.abi3t-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "matplotlib-inline", "version": "0.2.2", "wheel": null}
+{"project": "paramiko", "version": "5.1.0", "wheel": null}
+{"project": "black", "version": "26.12.0", "wheel": "black-26.12.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 29}
+{"project": "watchdog", "version": "7.1.1", "wheel": "watchdog-7.1.1-py3-none-manylinux2014_x86_64.whl", "bundled": [], "so_files": 0}
+{"project": "azure-storage-blob", "version": "12.31.1", "wheel": null}
+{"project": "pure-eval", "version": "0.2.4", "wheel": null}
+{"project": "reportlab", "version": "5.2.0", "wheel": null}
+{"project": "snowflake-connector-python", "version": "5.4.0", "wheel": "snowflake_connector_python-5.4.0-cp312-cp312-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 3}
+{"project": "litellm", "version": "1.115.1", "wheel": "litellm-1.115.1-cp310-abi3-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "cachecontrol", "version": "0.15.0", "wheel": null}
+{"project": "stack-data", "version": "0.6.3", "wheel": null}
+{"project": "beartype", "version": "0.23.1", "wheel": null}
+{"project": "aioitertools", "version": "0.13.0", "wheel": null}
+{"project": "pyee", "version": "16.1.2", "wheel": null}
+{"project": "python-json-logger", "version": "4.2.0", "wheel": null}
+{"project": "pyproject-hooks", "version": "1.3.3", "wheel": null}
+{"project": "cyclopts", "version": "5.10.0", "wheel": null}
+{"project": "build", "version": "1.6.1", "wheel": null}
+{"project": "jupyter-core", "version": "5.9.1", "wheel": null}
+{"project": "pathable", "version": "0.6.0", "wheel": null}
+{"project": "jsonschema-path", "version": "0.5.0", "wheel": null}
+{"project": "nbformat", "version": "5.11.1", "wheel": null}
+{"project": "debugpy", "version": "1.8.23", "wheel": "debugpy-1.8.23-cp312-cp312-manylinux_2_34_x86_64.whl", "bundled": [], "so_files": 3}
+{"project": "cython", "version": "3.3.2", "wheel": "cython-3.3.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 19}
+{"project": "sqlglot", "version": "30.41.0", "wheel": null}
+{"project": "jsonref", "version": "1.1.0", "wheel": null}
+{"project": "croniter", "version": "8.0.1", "wheel": null}
+{"project": "types-pyyaml", "version": "6.0.12.20261229", "wheel": null}
+{"project": "lark", "version": "1.3.1", "wheel": null}
+{"project": "langsmith", "version": "0.18.3", "wheel": null}
+{"project": "pyperclip", "version": "1.11.0", "wheel": null}
+{"project": "duckdb", "version": "2.0.1", "wheel": "duckdb-2.0.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "safetensors", "version": "0.8.0", "wheel": "safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "isort", "version": "9.0.2", "wheel": "isort-9.0.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 44}
+{"project": "rich-rst", "version": "2.2.0", "wheel": null}
+{"project": "fastuuid", "version": "0.14.0", "wheel": "fastuuid-0.14.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "slack-sdk", "version": "3.53.0", "wheel": null}
+{"project": "jupyter-client", "version": "8.10.0", "wheel": null}
+{"project": "uuid-utils", "version": "1.3.0", "wheel": "uuid_utils-1.3.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "loguru", "version": "0.8.0", "wheel": null}
+{"project": "marshmallow", "version": "4.4.0", "wheel": null}
+{"project": "py-key-value-aio", "version": "0.5.0", "wheel": null}
+{"project": "pytest-mock", "version": "3.17.0", "wheel": null}
+{"project": "opentelemetry-instrumentation-asgi", "version": "0.67b2", "wheel": null}
+{"project": "databricks-sdk", "version": "0.180.0", "wheel": null}
+{"project": "xlrd", "version": "2.0.2", "wheel": null}
+{"project": "nest-asyncio", "version": "1.6.0", "wheel": null}
+{"project": "uncalled-for", "version": "0.8.0", "wheel": null}
+{"project": "google-cloud-aiplatform", "version": "2.13.0", "wheel": null}
+{"project": "pycryptodome", "version": "4.8.1", "wheel": "pycryptodome-4.8.1-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 56}
+{"project": "argon2-cffi-bindings", "version": "26.2.0", "wheel": "argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "awscli", "version": "1.46.3", "wheel": null}
+{"project": "opentelemetry-instrumentation-fastapi", "version": "0.67b2", "wheel": null}
+{"project": "fastmcp", "version": "4.2.12", "wheel": null}
+{"project": "lz4", "version": "4.4.5", "wheel": "lz4-4.4.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 3}
+{"project": "awswrangler", "version": "3.19.0", "wheel": null}
+{"project": "tomli-w", "version": "1.2.0", "wheel": null}
+{"project": "pdfminer-six", "version": "20260107", "wheel": null}
+{"project": "multiprocess", "version": "0.70.19", "wheel": "multiprocess-0.70.19-pp310-pypy310_pp73-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 0}
+{"project": "pymysql", "version": "1.2.4", "wheel": null}
+{"project": "argon2-cffi", "version": "25.1.0", "wheel": null}
+{"project": "setuptools-scm", "version": "10.3.4", "wheel": null}
+{"project": "caio", "version": "1.0.1", "wheel": "caio-1.0.1-cp312-cp312-manylinux_2_34_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "poetry-core", "version": "2.5.0", "wheel": null}
+{"project": "rfc3339-validator", "version": "0.1.4", "wheel": null}
+{"project": "fastmcp-slim", "version": "4.2.12", "wheel": null}
+{"project": "kubernetes", "version": "37.0.3", "wheel": null}
+{"project": "text-unidecode", "version": "1.3", "wheel": null}
+{"project": "openapi-pydantic", "version": "0.6.0", "wheel": null}
+{"project": "graphql-core", "version": "3.3.3", "wheel": null}
+{"project": "python-slugify", "version": "10.0.1", "wheel": null}
+{"project": "aiofile", "version": "3.14.0", "wheel": null}
+{"project": "pytokens", "version": "0.4.1", "wheel": "pytokens-0.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 3}
+{"project": "types-requests", "version": "2.33.0.20261030", "wheel": null}
+{"project": "typedload", "version": "2.41", "wheel": null}
+{"project": "aiosqlite", "version": "0.22.1", "wheel": null}
+{"project": "semver", "version": "3.2.2", "wheel": null}
+{"project": "pymupdf4llm", "version": "2.3", "wheel": null}
+{"project": "deprecation", "version": "2.1.0", "wheel": null}
+{"project": "ipython-pygments-lexers", "version": "1.2.0", "wheel": null}
+{"project": "shapely", "version": "2.2.0", "wheel": "shapely-2.2.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", "bundled": ["libgeos-d1e818bb.so.3.14.1", "libgeos_c-ac38a227.so.1.20.5"], "so_files": 5}
+{"project": "termcolor", "version": "3.4.0", "wheel": null}
+{"project": "opentelemetry-instrumentation-requests", "version": "0.67b2", "wheel": null}
+{"project": "cbor2", "version": "6.3.0", "wheel": "cbor2-6.3.0-cp312-cp312-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "vcs-versioning", "version": "2.6.0", "wheel": null}
+{"project": "faker", "version": "40.83.0", "wheel": null}
+{"project": "hypothesis", "version": "6.179.0", "wheel": "hypothesis-6.179.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pymupdf-layout", "version": "2.3", "wheel": null}
+{"project": "mdit-py-plugins", "version": "0.8.0", "wheel": null}
+{"project": "pymongo", "version": "4.20.3", "wheel": "pymongo-4.20.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 2}
+{"project": "pdfplumber", "version": "0.11.11", "wheel": null}
+{"project": "bleach", "version": "6.4.0", "wheel": null}
+{"project": "invoke", "version": "3.0.3", "wheel": null}
+{"project": "typing-inspect", "version": "0.9.0", "wheel": null}
+{"project": "numba", "version": "0.68.1", "wheel": "numba-0.68.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 14}
+{"project": "llvmlite", "version": "0.50.0", "wheel": "llvmlite-0.50.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "mistune", "version": "3.4.0", "wheel": null}
+{"project": "polars", "version": "2.2.0", "wheel": null}
+{"project": "opencv-python-headless", "version": "5.1.0.95", "wheel": "opencv_python_headless-5.1.0.95-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": ["libaom-b1036c20.so.3.15.3", "libavcodec-f4f7a259.so.63.1.102", "libavformat-de5a9bf4.so.63.1.102", "libavif-7f8173f5.so.16.4.2", "libavutil-b4abd9a2.so.61.1.102", "libcrypto-5d91a9a8.so.1.1", "libdav1d-e132294f.so.7.0.0", "libdrm-827b956f.so.2.4.0", "libgfortran-91cc3cb1.so.3.0.0", "libopenblasp-r0-37b5f859.3.3.so", "libpng16-9ec86663.so.16.59.0", "libquadmath-96973f99.so.0.0.0", "libssl-28bef1ac.so.1.1", "libswresample-f16429a9.so.7.1.102", "libswscale-26969e42.so.10.1.102", "libvpx-e2bf207e.so.11.0.1"], "so_files": 17}
+{"project": "wsproto", "version": "1.3.2", "wheel": null}
+{"project": "types-protobuf", "version": "7.37.0.20261227", "wheel": null}
+{"project": "requests-file", "version": "3.0.1", "wheel": null}
+{"project": "responses", "version": "0.26.3", "wheel": null}
+{"project": "comm", "version": "0.2.3", "wheel": null}
+{"project": "arrow", "version": "1.4.0", "wheel": null}
+{"project": "mccabe", "version": "0.7.0", "wheel": null}
+{"project": "langchain-protocol", "version": "0.0.22", "wheel": null}
+{"project": "opentelemetry-instrumentation-httpx", "version": "0.67b2", "wheel": null}
+{"project": "antlr4-python3-runtime", "version": "4.13.2", "wheel": null}
+{"project": "ruamel-yaml-clib", "version": "0.2.15", "wheel": "ruamel_yaml_clib-0.2.15-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "toolz", "version": "1.2.0", "wheel": null}
+{"project": "mmh3", "version": "5.3.2", "wheel": "mmh3-5.3.2-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "ipykernel", "version": "7.4.0", "wheel": null}
+{"project": "typeguard", "version": "4.7.0", "wheel": null}
+{"project": "linkify-it-py", "version": "2.2.3", "wheel": null}
+{"project": "polars-runtime-32", "version": "2.2.0", "wheel": "polars_runtime_32-2.2.0-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "psycopg-pool", "version": "3.3.4", "wheel": null}
+{"project": "durationpy", "version": "0.12", "wheel": null}
+{"project": "scramp", "version": "1.5.0", "wheel": null}
+{"project": "argcomplete", "version": "3.9.3", "wheel": null}
+{"project": "importlib-resources", "version": "7.1.0", "wheel": null}
+{"project": "opentelemetry-exporter-otlp", "version": "1.46.2", "wheel": null}
+{"project": "datasets", "version": "5.2.0", "wheel": null}
+{"project": "markdownify", "version": "1.2.4", "wheel": null}
+{"project": "botocore-stubs", "version": "1.43.126", "wheel": null}
+{"project": "py4j", "version": "0.10.9.9", "wheel": null}
+{"project": "nbclient", "version": "0.11.0", "wheel": null}
+{"project": "bracex", "version": "3.4", "wheel": null}
+{"project": "cssselect2", "version": "0.10.1", "wheel": null}
+{"project": "pydantic-extra-types", "version": "2.11.1", "wheel": null}
+{"project": "plotly", "version": "7.3.0", "wheel": null}
+{"project": "nbconvert", "version": "7.18.0", "wheel": null}
+{"project": "psycopg2", "version": "2.9.13", "wheel": null}
+{"project": "langgraph", "version": "1.3.6", "wheel": null}
+{"project": "deepdiff", "version": "9.3.0", "wheel": null}
+{"project": "smart-open", "version": "10.1.0", "wheel": null}
+{"project": "wcmatch", "version": "13.0.2", "wheel": null}
+{"project": "jsonpath-ng", "version": "1.18.0", "wheel": null}
+{"project": "types-s3transfer", "version": "0.19.3", "wheel": null}
+{"project": "pandocfilters", "version": "1.5.1", "wheel": null}
+{"project": "pycodestyle", "version": "2.15.0", "wheel": null}
+{"project": "jupyterlab-pygments", "version": "0.3.0", "wheel": null}
+{"project": "google-cloud-secret-manager", "version": "2.34.0", "wheel": null}
+{"project": "ormsgpack", "version": "1.13.1", "wheel": "ormsgpack-1.13.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "langgraph-sdk", "version": "0.4.17", "wheel": null}
+{"project": "pyright", "version": "1.1.414", "wheel": null}
+{"project": "torch", "version": "2.16.0", "wheel": "torch-2.16.0-cp312-cp312-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 15}
+{"project": "pendulum", "version": "3.3.0", "wheel": "pendulum-3.3.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "backports-zstd", "version": "1.9.0", "wheel": "backports_zstd-1.9.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "textual", "version": "8.2.8", "wheel": null}
+{"project": "langgraph-checkpoint", "version": "4.4.2", "wheel": null}
+{"project": "av", "version": "19.1.0", "wheel": "av-19.1.0-cp312-abi3-manylinux_2_28_x86_64.whl", "bundled": ["libSvtAv1Enc-b0deee5a.so.4.3.0", "libXau-154567c4.so.6.0.0", "libasound-fb561f36.so.2.0.0", "libavcodec-a0a69d2e.so.63.24.100", "libavdevice-8f0ca63f.so.63.5.100", "libavfilter-39e7f163.so.12.8.100", "libavformat-dd41c818.so.63.16.100", "libavutil-f373a09a.so.61.19.100", "libdav1d-7a1d7e67.so.7.0.0", "libdrm-b0291a67.so.2.4.0", "libfreetype-2b4d9d8b.so.6.20.7", "libfribidi-fcf9b7b7.so.0.4.0", "libgmp-8c6c054f.so.10.5.0", "libgnutls-516e24db.so.30.43.0", "libharfbuzz-620bc32c.so.0.61520.0", "libhogweed-e2118ea2.so.7.0", "libnettle-6eb03162.so.9.0", "libopus-114e2b1a.so.0.11.1", "libsharpyuv-48a062bd.so.0.1.2", "libswresample-a97c6256.so.7.6.100", "libswscale-a0da2bde.so.10.5.100", "libtasn1-3c196f01.so.6.6.5", "libunibreak-62b6b57a.so.8.0.1", "libunistring-b7e520e1.so.5.2.2", "libvmaf-3a2fd62d.so.3.2.0", "libvpl-89202086.so.2.17", "libvpx-e67815b1.so.12.1.0", "libwebp-0c5118d0.so.7.2.0", "libwebpmux-e1880640.so.3.1.2", "libx264-3d1f6fe9.so.165", "libx265-8033038c.so.217", "libxcb-5ddf6756.so.1.1.0", "libxcb-shape-7716c890.so.0.0.0", "libxcb-shm-0be6dfbf.so.0.0.0", "libxcb-xfixes-6de855b8.so.0.0.0"], "so_files": 36}
+{"project": "click-plugins", "version": "1.1.1.2", "wheel": null}
+{"project": "redshift-connector", "version": "2.2.1", "wheel": null}
+{"project": "langgraph-prebuilt", "version": "1.2.0", "wheel": null}
+{"project": "aiohttp-retry", "version": "2.9.1", "wheel": null}
+{"project": "kombu", "version": "5.7.0", "wheel": null}
+{"project": "installer", "version": "1.1.0", "wheel": null}
+{"project": "pg8000", "version": "1.31.8", "wheel": null}
+{"project": "pycryptodomex", "version": "3.24.2", "wheel": "pycryptodomex-3.24.2-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 42}
+{"project": "amqp", "version": "5.4.2", "wheel": null}
+{"project": "billiard", "version": "4.3.2", "wheel": null}
+{"project": "datadog", "version": "0.56.0", "wheel": null}
+{"project": "requests-aws4auth", "version": "1.4.0", "wheel": null}
+{"project": "msrest", "version": "0.7.1", "wheel": null}
+{"project": "boolean-py", "version": "5.0", "wheel": null}
+{"project": "dulwich", "version": "1.2.22", "wheel": "dulwich-1.2.22-cp312-cp312-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 3}
+{"project": "license-expression", "version": "30.4.4", "wheel": null}
+{"project": "celery", "version": "5.7.0", "wheel": null}
+{"project": "click-repl", "version": "0.4.1", "wheel": null}
+{"project": "moto", "version": "5.2.7", "wheel": null}
+{"project": "ty", "version": "1.5.0", "wheel": "ty-1.5.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 0}
+{"project": "vine", "version": "5.1.0", "wheel": null}
+{"project": "click-didyoumean", "version": "0.3.1", "wheel": null}
+{"project": "flask-cors", "version": "6.1.0", "wheel": null}
+{"project": "semantic-version", "version": "2.10.0", "wheel": null}
+{"project": "django", "version": "6.1.4", "wheel": null}
+{"project": "humanize", "version": "4.17.0", "wheel": null}
+{"project": "absl-py", "version": "2.5.1", "wheel": null}
+{"project": "stripe", "version": "17.2.0", "wheel": null}
+{"project": "zope-interface", "version": "8.7", "wheel": "zope_interface-8.7-cp312-cp312-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pyflakes", "version": "4.1.0", "wheel": null}
+{"project": "types-toml", "version": "0.10.8.20261226", "wheel": null}
+{"project": "simplejson", "version": "4.3.0", "wheel": "simplejson-4.3.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "phonenumbers", "version": "9.0.46", "wheel": null}
+{"project": "py-serializable", "version": "2.2.0", "wheel": null}
+{"project": "dataclasses-json", "version": "0.6.7", "wheel": null}
+{"project": "packageurl-python", "version": "0.17.6", "wheel": null}
+{"project": "cyclonedx-python-lib", "version": "11.14.0", "wheel": null}
+{"project": "prettytable", "version": "3.19.0", "wheel": null}
+{"project": "pkginfo", "version": "2.0", "wheel": null}
+{"project": "imageio", "version": "2.39.0", "wheel": null}
+{"project": "webcolors", "version": "26.12.1", "wheel": null}
+{"project": "grpclib", "version": "0.4.9", "wheel": null}
+{"project": "humanfriendly", "version": "10.1", "wheel": null}
+{"project": "boto3-stubs", "version": "1.45.8", "wheel": null}
+{"project": "posthog", "version": "8.21.0", "wheel": null}
+{"project": "json-repair", "version": "0.64.11", "wheel": null}
+{"project": "ijson", "version": "3.6.0", "wheel": "ijson-3.6.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": ["libyajl-9393e5bd.so.2.1.1"], "so_files": 2}
+{"project": "json5", "version": "0.18.0", "wheel": null}
+{"project": "tree-sitter", "version": "0.27.0", "wheel": "tree_sitter-0.27.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "nltk", "version": "3.10.4", "wheel": null}
+{"project": "pyspark", "version": "4.3.0", "wheel": null}
+{"project": "future", "version": "1.0.0", "wheel": null}
+{"project": "filetype", "version": "1.2.0", "wheel": null}
+{"project": "colorlog", "version": "6.12.0", "wheel": null}
+{"project": "google-cloud-resource-manager", "version": "1.19.0", "wheel": null}
+{"project": "types-certifi", "version": "2021.10.8.3", "wheel": null}
+{"project": "pytest-rerunfailures", "version": "16.7", "wheel": null}
+{"project": "modal", "version": "1.7.1", "wheel": null}
+{"project": "olefile", "version": "0.47", "wheel": null}
+{"project": "portalocker", "version": "4.5.0", "wheel": null}
+{"project": "langchain-openai", "version": "1.8.11", "wheel": null}
+{"project": "orderly-set", "version": "5.5.0", "wheel": null}
+{"project": "fastapi-cli", "version": "0.0.35", "wheel": null}
+{"project": "ddtrace", "version": "4.18.0", "wheel": "ddtrace-4.18.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 18}
+{"project": "py", "version": "1.11.0", "wheel": null}
+{"project": "temporalio", "version": "1.38.0", "wheel": "temporalio-1.38.0-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "synchronicity", "version": "0.12.7", "wheel": null}
+{"project": "confluent-kafka", "version": "2.16.2", "wheel": "confluent_kafka-2.16.2-cp312-cp312-manylinux_2_28_x86_64.whl", "bundled": ["librdkafka-0cb94173.so.1"], "so_files": 2}
+{"project": "opentelemetry-instrumentation-threading", "version": "0.67b2", "wheel": null}
+{"project": "isoduration", "version": "20.11.0", "wheel": null}
+{"project": "triton", "version": "3.9.0", "wheel": "triton-3.9.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 21}
+{"project": "rich-toolkit", "version": "0.20.6", "wheel": null}
+{"project": "fqdn", "version": "1.6.0", "wheel": null}
+{"project": "fakeredis", "version": "2.42.1", "wheel": null}
+{"project": "pyphen", "version": "0.19.0", "wheel": null}
+{"project": "pip-requirements-parser", "version": "32.0.1", "wheel": null}
+{"project": "uri-template", "version": "1.3.0", "wheel": null}
+{"project": "nh3", "version": "0.3.8", "wheel": "nh3-0.3.8-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "thrift", "version": "0.25.0", "wheel": "thrift-0.25.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pysocks", "version": "1.7.1", "wheel": null}
+{"project": "nexus-rpc", "version": "1.6.0", "wheel": null}
+{"project": "dateparser", "version": "1.5.1", "wheel": null}
+{"project": "zopfli", "version": "0.4.3", "wheel": "zopfli-0.4.3-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "weasyprint", "version": "70.0", "wheel": null}
+{"project": "pyotp", "version": "2.12.5", "wheel": null}
+{"project": "bytecode", "version": "0.19.3", "wheel": null}
+{"project": "azure-keyvault-secrets", "version": "4.12.0", "wheel": null}
+{"project": "pygithub", "version": "2.11.0", "wheel": null}
+{"project": "google-cloud-pubsub", "version": "2.44.1", "wheel": null}
+{"project": "poetry", "version": "2.5.4", "wheel": null}
+{"project": "statsmodels", "version": "0.15.0", "wheel": "statsmodels-0.15.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 26}
+{"project": "pgvector", "version": "0.5.1", "wheel": null}
+{"project": "crashtest", "version": "0.4.1", "wheel": null}
+{"project": "pydyf", "version": "0.13.0", "wheel": null}
+{"project": "apscheduler", "version": "3.11.4", "wheel": null}
+{"project": "limits", "version": "5.8.0", "wheel": null}
+{"project": "nvidia-nccl-cu13", "version": "2.32.7", "wheel": "nvidia_nccl_cu13-2.32.7-py3-none-manylinux_2_27_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "qrcode", "version": "8.3.1", "wheel": null}
+{"project": "grimp", "version": "3.21", "wheel": "grimp-3.21-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "cleo", "version": "2.1.0", "wheel": null}
+{"project": "lazy-loader", "version": "0.6", "wheel": null}
+{"project": "async-lru", "version": "2.5.0", "wheel": null}
+{"project": "omegaconf", "version": "2.4.0", "wheel": null}
+{"project": "nest-asyncio2", "version": "1.7.4", "wheel": null}
+{"project": "pip-api", "version": "0.0.35", "wheel": null}
+{"project": "pip-audit", "version": "2.10.1", "wheel": null}
+{"project": "inflection", "version": "0.6.1", "wheel": null}
+{"project": "rfc3986-validator", "version": "0.1.1", "wheel": null}
+{"project": "testcontainers", "version": "4.16.0", "wheel": null}
+{"project": "altair", "version": "6.4.0", "wheel": null}
+{"project": "ecdsa", "version": "0.19.2", "wheel": null}
+{"project": "envier", "version": "0.6.1", "wheel": null}
+{"project": "langchain-text-splitters", "version": "1.2.0", "wheel": null}
+{"project": "tldextract", "version": "5.4.0", "wheel": null}
+{"project": "flake8", "version": "7.5.0", "wheel": null}
+{"project": "msgspec", "version": "0.23.0", "wheel": "msgspec-0.23.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "types-python-dateutil", "version": "2.9.0.20261223", "wheel": null}
+{"project": "patsy", "version": "1.0.3", "wheel": null}
+{"project": "peewee", "version": "4.5.5", "wheel": null}
+{"project": "claude-agent-sdk", "version": "0.2.205", "wheel": "claude_agent_sdk-0.2.205-py3-none-manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 0}
+{"project": "astroid", "version": "4.4.2", "wheel": null}
+{"project": "freezegun", "version": "1.5.5", "wheel": null}
+{"project": "coloredlogs", "version": "15.0.2", "wheel": null}
+{"project": "import-linter", "version": "2.18", "wheel": null}
+{"project": "opentelemetry-instrumentation-logging", "version": "0.67b2", "wheel": null}
+{"project": "tinyhtml5", "version": "2.1.0", "wheel": null}
+{"project": "trio", "version": "0.35.0", "wheel": null}
+{"project": "pytest-split", "version": "0.11.0", "wheel": null}
+{"project": "opentelemetry-instrumentation-sqlalchemy", "version": "0.67b2", "wheel": null}
+{"project": "pylint", "version": "4.2.1", "wheel": null}
+{"project": "graphviz", "version": "0.21", "wheel": null}
+{"project": "mypy-boto3-s3", "version": "1.45.0", "wheel": null}
+{"project": "hiredis", "version": "3.5.0", "wheel": "hiredis-3.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "strands-agents", "version": "1.71.0", "wheel": null}
+{"project": "stevedore", "version": "5.10.0", "wheel": null}
+{"project": "genai-prices", "version": "0.4.2", "wheel": null}
+{"project": "pymssql", "version": "2.6.0", "wheel": "pymssql-2.6.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": ["libcom_err-730ca923.so.2.1", "libcrypto-10df3c67.so.1.1.1k", "libgssapi_krb5-7d099ae0.so.2.2", "libk5crypto-fb42c64d.so.3.1", "libkeyutils-2777d33d.so.1.6", "libkrb5-6b6765e7.so.3.3", "libkrb5support-12428e00.so.0.1", "libpcre2-8-774ca48a.so.0.7.1", "libselinux-81bdf592.so.1", "libssl-b92a8281.so.1.1.1k"], "so_files": 12}
+{"project": "logfire-api", "version": "6.3.0", "wheel": null}
+{"project": "ml-dtypes", "version": "0.7.0", "wheel": "ml_dtypes-0.7.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pycountry", "version": "26.2.16", "wheel": null}
+{"project": "widgetsnbextension", "version": "4.0.16", "wheel": null}
+{"project": "databricks-sql-connector", "version": "4.11.0", "wheel": null}
+{"project": "pydantic-ai-slim", "version": "2.85.0", "wheel": null}
+{"project": "entrypoints", "version": "0.4.2", "wheel": null}
+{"project": "lazy-object-proxy", "version": "1.13.1", "wheel": "lazy_object_proxy-1.13.1-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "fastapi-cloud-cli", "version": "0.29.3", "wheel": null}
+{"project": "opentelemetry-instrumentation-dbapi", "version": "0.67b2", "wheel": null}
+{"project": "pydantic-graph", "version": "2.85.0", "wheel": null}
+{"project": "setproctitle", "version": "1.3.8", "wheel": "setproctitle-1.3.8-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "jupyterlab-widgets", "version": "3.0.17", "wheel": null}
+{"project": "azure-common", "version": "1.1.28", "wheel": null}
+{"project": "send2trash", "version": "2.2.0", "wheel": null}
+{"project": "ipywidgets", "version": "8.1.9", "wheel": null}
+{"project": "cattrs", "version": "26.2.1", "wheel": null}
+{"project": "rignore", "version": "0.8.1", "wheel": "rignore-0.8.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "jupyter-server", "version": "2.21.3", "wheel": null}
+{"project": "google-cloud-firestore", "version": "2.34.3", "wheel": null}
+{"project": "pytest-runner", "version": "6.0.1", "wheel": null}
+{"project": "h5py", "version": "3.16.0", "wheel": "h5py-3.16.0-cp312-cp312-manylinux_2_28_x86_64.whl", "bundled": ["libaec-a27cf049.so.0.1.4", "libhdf5-9e18f0c6.so.320.0.0", "libhdf5_hl-69da89c9.so.320.0.0", "libsz-c6be10dd.so.2.0.1"], "so_files": 29}
+{"project": "elasticsearch", "version": "9.6.2", "wheel": null}
+{"project": "libcst", "version": "1.10.0", "wheel": "libcst-1.10.0-cp312-cp312-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "amazon-ion", "version": "0.16.1", "wheel": "amazon_ion-0.16.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "opensearch-py", "version": "3.2.0", "wheel": null}
+{"project": "pbs-installer", "version": "2026.12.15", "wheel": null}
+{"project": "cuda-bindings", "version": "13.5.1", "wheel": "cuda_bindings-13.5.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 31}
+{"project": "soundfile", "version": "0.14.0", "wheel": "soundfile-0.14.0-py2.py3-none-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "rfc3987-syntax", "version": "1.1.0", "wheel": null}
+{"project": "postgrest", "version": "2.34.3", "wheel": null}
+{"project": "realtime", "version": "2.34.3", "wheel": null}
+{"project": "storage3", "version": "2.34.3", "wheel": null}
+{"project": "google-cloud-appengine-logging", "version": "1.11.0", "wheel": null}
+{"project": "supabase", "version": "2.34.3", "wheel": null}
+{"project": "findpython", "version": "0.9.0", "wheel": null}
+{"project": "pillow-heif", "version": "1.9.0", "wheel": "pillow_heif-1.9.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": ["libde265-91206b2b.so.0.2.3", "libheif-65decb9a.so.1.23.7", "libx265-4883ecb5.so.217"], "so_files": 4}
+{"project": "fastar", "version": "0.12.0", "wheel": "fastar-0.12.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "backports-tarfile", "version": "1.2.0", "wheel": null}
+{"project": "curl-cffi", "version": "0.18.0", "wheel": "curl_cffi-0.18.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "types-awscrt", "version": "0.37.0", "wheel": null}
+{"project": "scikit-image", "version": "0.26.0", "wheel": "scikit_image-0.26.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 54}
+{"project": "dask", "version": "2026.11.0", "wheel": null}
+{"project": "snowballstemmer", "version": "3.2.1", "wheel": null}
+{"project": "cuda-pathfinder", "version": "1.10.2", "wheel": null}
+{"project": "agent-client-protocol", "version": "1.2.0", "wheel": null}
+{"project": "opencv-python", "version": "5.1.0.95", "wheel": "opencv_python-5.1.0.95-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": ["libQt5Core-8a6fe3b6.so.5.15.19", "libQt5Gui-8b8eb9fe.so.5.15.19", "libQt5Test-abb3e93f.so.5.15.19", "libQt5Widgets-fc050eb4.so.5.15.19", "libQt5XcbQpa-6e34e268.so.5.15.19", "libX11-xcb-0e257303.so.1.0.0", "libXau-00ec42fe.so.6.0.0", "libaom-b1036c20.so.3.15.3", "libavcodec-f4f7a259.so.63.1.102", "libavdevice-05cb5c86.so.63.1.102", "libavfilter-04ab162f.so.12.1.102", "libavformat-de5a9bf4.so.63.1.102", "libavif-7f8173f5.so.16.4.2", "libavutil-b4abd9a2.so.61.1.102", "libcrypto-5d91a9a8.so.1.1", "libdav1d-e132294f.so.7.0.0", "libdrm-827b956f.so.2.4.0", "libgfortran-91cc3cb1.so.3.0.0", "libopenblasp-r0-37b5f859.3.3.so", "libpng16-9ec86663.so.16.59.0", "libquadmath-96973f99.so.0.0.0", "libssl-28bef1ac.so.1.1", "libswresample-f16429a9.so.7.1.102", "libswscale-26969e42.so.10.1.102", "libvpx-e2bf207e.so.11.0.1", "libxcb-icccm-413c9f41.so.4.0.0", "libxcb-image-e82a276d.so.0.0.0", "libxcb-keysyms-21015570.so.1.0.0", "libxcb-randr-a96a5a87.so.0.1.0", "libxcb-render-637b984a.so.0.0.0", "libxcb-render-util-43ce00f5.so.0.0.0", "libxcb-shape-25c2b258.so.0.0.0", "libxcb-shm-7a199f70.so.0.0.0", "libxcb-sync-89374f40.so.1.0.0", "libxcb-util-4d666913.so.1.0.0", "libxcb-xfixes-9be3ba6f.so.0.0.0", "libxcb-xinerama-ae147f87.so.0.0.0", "libxcb-xkb-9ba31ab3.so.1.0.0", "libxkbcommon-71ae2972.so.0.0.0", "libxkbcommon-x11-c65ed502.so.0.0.0"], "so_files": 42}
+{"project": "terminado", "version": "0.19.0", "wheel": null}
+{"project": "passlib", "version": "1.9.6", "wheel": null}
+{"project": "tifffile", "version": "2026.12.12", "wheel": null}
+{"project": "graphene", "version": "3.4.3", "wheel": null}
+{"project": "graphql-relay", "version": "3.2.0", "wheel": null}
+{"project": "google-cloud-audit-log", "version": "0.6.3", "wheel": null}
+{"project": "langchain-google-vertexai", "version": "3.3.0", "wheel": null}
+{"project": "google-cloud-logging", "version": "3.17.3", "wheel": null}
+{"project": "click-option-group", "version": "0.5.10", "wheel": null}
+{"project": "clickhouse-connect", "version": "1.14.0", "wheel": "clickhouse_connect-1.14.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 4}
+{"project": "py-partiql-parser", "version": "0.6.3", "wheel": null}
+{"project": "respx", "version": "0.23.1", "wheel": null}
+{"project": "fpdf2", "version": "2.9.0", "wheel": null}
+{"project": "cedarpy", "version": "4.12.3", "wheel": "cedarpy-4.12.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "jupyter-events", "version": "0.12.1", "wheel": null}
+{"project": "opentelemetry-instrumentation-wsgi", "version": "0.67b2", "wheel": null}
+{"project": "jupyterlab", "version": "4.7.0", "wheel": null}
+{"project": "jupyter-server-terminals", "version": "0.5.4", "wheel": null}
+{"project": "outcome", "version": "1.3.0.post0", "wheel": null}
+{"project": "aioboto3", "version": "15.5.0", "wheel": null}
+{"project": "gspread", "version": "6.2.1", "wheel": null}
+{"project": "zeep", "version": "5.0.1", "wheel": null}
+{"project": "supabase-auth", "version": "2.34.3", "wheel": null}
+{"project": "partd", "version": "1.4.2", "wheel": null}
+{"project": "fastavro", "version": "1.15.0", "wheel": "fastavro-1.15.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 6}
+{"project": "locket", "version": "1.0.0", "wheel": null}
+{"project": "supabase-functions", "version": "2.34.3", "wheel": null}
+{"project": "xgboost", "version": "3.5.0", "wheel": "xgboost-3.5.0-py3-none-manylinux_2_28_x86_64.whl", "bundled": ["libgomp-cb35b7ff.so.1.0.0"], "so_files": 2}
+{"project": "nodejs-wheel-binaries", "version": "24.19.0", "wheel": "nodejs_wheel_binaries-24.19.0-py2.py3-none-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 0}
+{"project": "holidays", "version": "0.111", "wheel": null}
+{"project": "pyroaring", "version": "1.2.0", "wheel": "pyroaring-1.2.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "langfuse", "version": "5.4.0", "wheel": null}
+{"project": "seaborn", "version": "0.13.2", "wheel": null}
+{"project": "inflect", "version": "7.6.0", "wheel": null}
+{"project": "jupyterlab-server", "version": "2.29.0", "wheel": null}
+{"project": "strenum", "version": "0.5.0", "wheel": null}
+{"project": "bandit", "version": "1.9.4", "wheel": null}
+{"project": "questionary", "version": "2.1.1", "wheel": null}
+{"project": "pyodbc", "version": "5.5.0", "wheel": "pyodbc-5.5.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "lupa", "version": "2.9", "wheel": "lupa-2.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 7}
+{"project": "notebook-shim", "version": "0.2.4", "wheel": null}
+{"project": "python-jose", "version": "3.5.0", "wheel": null}
+{"project": "nvidia-cudnn-cu13", "version": "9.29.0.40", "wheel": "nvidia_cudnn_cu13-9.29.0.40-py3-none-manylinux_2_27_x86_64.whl", "bundled": [], "so_files": 10}
+{"project": "notebook", "version": "7.7.0", "wheel": null}
+{"project": "unidiff", "version": "1.0.1", "wheel": null}
+{"project": "imageio-ffmpeg", "version": "0.8.2", "wheel": "imageio_ffmpeg-0.8.2-py3-none-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 0}
+{"project": "opentelemetry-instrumentation-urllib3", "version": "0.67b2", "wheel": null}
+{"project": "nvidia-cublas", "version": "13.11.0.59", "wheel": "nvidia_cublas-13.11.0.59-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 3}
+{"project": "sentencepiece", "version": "0.2.3", "wheel": "sentencepiece-0.2.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": ["libgomp-6a29c32d.so.1.0.0"], "so_files": 2}
+{"project": "overrides", "version": "7.7.0", "wheel": null}
+{"project": "strictyaml", "version": "1.7.3", "wheel": null}
+{"project": "bidict", "version": "0.24.1", "wheel": null}
+{"project": "pytesseract", "version": "0.3.13", "wheel": null}
+{"project": "cramjam", "version": "2.15.1", "wheel": "cramjam-2.15.1-cp312-cp312-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "mlflow-skinny", "version": "3.19.0", "wheel": null}
+{"project": "boltons", "version": "26.2.0", "wheel": null}
+{"project": "djangorestframework", "version": "3.18.3", "wheel": null}
+{"project": "pybreaker", "version": "1.4.1", "wheel": null}
+{"project": "jupyter-lsp", "version": "2.3.1", "wheel": null}
+{"project": "gcsfs", "version": "2026.12.0", "wheel": null}
+{"project": "lazy-importer", "version": "0.1.0", "wheel": null}
+{"project": "langchain-community", "version": "0.4.2", "wheel": null}
+{"project": "mashumaro", "version": "3.23", "wheel": null}
+{"project": "opentelemetry-instrumentation-django", "version": "0.67b2", "wheel": null}
+{"project": "html5lib", "version": "1.1", "wheel": null}
+{"project": "ujson", "version": "6.1.0", "wheel": "ujson-6.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "awscrt", "version": "0.38.3", "wheel": "awscrt-0.38.3-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "ply", "version": "3.11", "wheel": null}
+{"project": "sqlmodel", "version": "0.0.56", "wheel": null}
+{"project": "simple-websocket", "version": "1.3.1", "wheel": null}
+{"project": "nvidia-cufft", "version": "12.5.0.65", "wheel": "nvidia_cufft-12.5.0.65-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 2}
+{"project": "unidecode", "version": "1.4.0", "wheel": null}
+{"project": "nvidia-cusolver", "version": "12.4.2.4", "wheel": "nvidia_cusolver-12.4.2.4-py3-none-manylinux_2_27_x86_64.whl", "bundled": [], "so_files": 2}
+{"project": "ninja", "version": "1.13.2", "wheel": "ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 0}
+{"project": "dacite", "version": "1.9.3", "wheel": null}
+{"project": "nvidia-nvjitlink", "version": "13.5.79", "wheel": "nvidia_nvjitlink-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "opentelemetry-instrumentation-psycopg2", "version": "0.67b2", "wheel": null}
+{"project": "nvidia-cusparse", "version": "12.9.8.2", "wheel": "nvidia_cusparse-12.9.8.2-py3-none-manylinux_2_24_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "nvidia-cuda-nvrtc", "version": "13.5.79", "wheel": "nvidia_cuda_nvrtc-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", "bundled": [], "so_files": 2}
+{"project": "selenium", "version": "4.55.0", "wheel": null}
+{"project": "nvidia-nvshmem-cu13", "version": "3.9.1", "wheel": "nvidia_nvshmem_cu13-3.9.1-py3-none-manylinux_2_27_x86_64.whl", "bundled": [], "so_files": 39}
+{"project": "python-socketio", "version": "5.20.0", "wheel": null}
+{"project": "python-engineio", "version": "4.16.1", "wheel": null}
+{"project": "diff-cover", "version": "12.1.0", "wheel": null}
+{"project": "glom", "version": "25.12.0", "wheel": null}
+{"project": "cloudpathlib", "version": "0.26.0", "wheel": null}
+{"project": "retry", "version": "0.9.2", "wheel": null}
+{"project": "face", "version": "26.0.1", "wheel": null}
+{"project": "db-dtypes", "version": "1.9.0", "wheel": null}
+{"project": "diskcache", "version": "5.6.4", "wheel": null}
+{"project": "gevent", "version": "26.9.0", "wheel": "gevent-26.9.0-cp312-cp312-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 17}
+{"project": "ctranslate2", "version": "4.9.5", "wheel": "ctranslate2-4.9.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": ["libctranslate2-8e20a9c9.so.4.9.5", "libgomp-e985bcbb.so.1.0.0"], "so_files": 3}
+{"project": "pytest-django", "version": "4.14.0", "wheel": null}
+{"project": "yamllint", "version": "1.38.0", "wheel": null}
+{"project": "einops", "version": "0.8.2", "wheel": null}
+{"project": "oauth2client", "version": "4.1.3", "wheel": null}
+{"project": "nvidia-cuda-runtime", "version": "13.5.76", "wheel": "nvidia_cuda_runtime-13.5.76-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "openapi-schema-validator", "version": "0.9.0", "wheel": null}
+{"project": "opentelemetry-instrumentation-redis", "version": "0.67b2", "wheel": null}
+{"project": "cuda-toolkit", "version": "13.5.1", "wheel": null}
+{"project": "appdirs", "version": "1.4.4", "wheel": null}
+{"project": "nvidia-cuda-cupti", "version": "13.5.76", "wheel": "nvidia_cuda_cupti-13.5.76-py3-none-manylinux_2_26_x86_64.whl", "bundled": [], "so_files": 5}
+{"project": "aenum", "version": "3.1.18", "wheel": null}
+{"project": "pytimeparse", "version": "1.1.10", "wheel": null}
+{"project": "catalogue", "version": "2.0.10", "wheel": null}
+{"project": "ddtrace-internal", "version": "0.6.0", "wheel": null}
+{"project": "openapi-spec-validator", "version": "0.9.0", "wheel": null}
+{"project": "shortuuid", "version": "1.0.13", "wheel": null}
+{"project": "opentelemetry-instrumentation-aiohttp-client", "version": "0.67b2", "wheel": null}
+{"project": "uc-micro-py", "version": "2.0.0", "wheel": null}
+{"project": "tblib", "version": "3.2.2", "wheel": null}
+{"project": "zope-event", "version": "6.2", "wheel": null}
+{"project": "socksio", "version": "1.0.0", "wheel": null}
+{"project": "dbt-adapters", "version": "1.25.0", "wheel": null}
+{"project": "events", "version": "0.5", "wheel": null}
+{"project": "google-re2", "version": "1.1.20261208", "wheel": "google_re2-1.1.20261208-1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "langchain-anthropic", "version": "1.9.3", "wheel": null}
+{"project": "opentelemetry-instrumentation-flask", "version": "0.67b2", "wheel": null}
+{"project": "pyproj", "version": "3.8.0", "wheel": "pyproj-3.8.0-cp312-cp312-manylinux_2_28_x86_64.whl", "bundled": ["libcurl-27c1359b.so.4.8.0", "libnghttp2-d2324274.so.14.29.5", "libproj-bde9a34c.so.25.9.8.1", "libsqlite3-59ea7a87.so.3.53.4", "libtiff-7452557f.so.6.3.0"], "so_files": 15}
+{"project": "requirements-parser", "version": "0.13.1", "wheel": null}
+{"project": "opentelemetry-instrumentation-urllib", "version": "0.67b2", "wheel": null}
+{"project": "griffe", "version": "2.5.0", "wheel": null}
+{"project": "dbt-common", "version": "1.39.0", "wheel": null}
+{"project": "pymdown-extensions", "version": "14.1", "wheel": null}
+{"project": "nvidia-cusparselt-cu13", "version": "0.10.0", "wheel": "nvidia_cusparselt_cu13-0.10.0-py3-none-manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "types-pytz", "version": "2026.6.0.20261223", "wheel": null}
+{"project": "ordered-set", "version": "4.1.0", "wheel": null}
+{"project": "mergedeep", "version": "1.3.4", "wheel": null}
+{"project": "trio-websocket", "version": "0.12.2", "wheel": null}
+{"project": "jsonconversion", "version": "2.0.1", "wheel": null}
+{"project": "retrying", "version": "1.4.2", "wheel": null}
+{"project": "accelerate", "version": "1.16.0", "wheel": null}
+{"project": "validators", "version": "0.36.0", "wheel": null}
+{"project": "nvidia-cufile", "version": "1.20.1.14", "wheel": "nvidia_cufile-1.20.1.14-py3-none-manylinux_2_27_x86_64.whl", "bundled": [], "so_files": 2}
+{"project": "spacy", "version": "3.8.21", "wheel": "spacy-3.8.21-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 46}
+{"project": "python-magic", "version": "0.4.27", "wheel": null}
+{"project": "parsedatetime", "version": "2.8", "wheel": null}
+{"project": "srsly", "version": "3.0.1", "wheel": null}
+{"project": "nvidia-nccl-cu12", "version": "2.32.7", "wheel": "nvidia_nccl_cu12-2.32.7-py3-none-manylinux_2_27_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "mysql-connector-python", "version": "26.10.0", "wheel": "mysql_connector_python-26.10.0-cp312-cp312-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 29}
+{"project": "slowapi", "version": "0.1.10", "wheel": null}
+{"project": "murmurhash", "version": "1.0.16", "wheel": "murmurhash-1.0.16-cp312-cp312-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "nvidia-nvtx", "version": "13.5.76", "wheel": "nvidia_nvtx-13.5.76-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "azure-mgmt-core", "version": "1.6.0", "wheel": null}
+{"project": "thinc", "version": "10.0.0", "wheel": "thinc-10.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 6}
+{"project": "docopt", "version": "0.6.2", "wheel": null}
+{"project": "blis", "version": "1.3.4", "wheel": "blis-1.3.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 2}
+{"project": "magika", "version": "1.0.3", "wheel": "magika-1.0.3-py3-none-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 0}
+{"project": "factory-boy", "version": "3.3.3", "wheel": null}
+{"project": "twilio", "version": "9.14.1", "wheel": null}
+{"project": "cymem", "version": "2.0.16", "wheel": "cymem-2.0.16-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "preshed", "version": "3.0.16", "wheel": "preshed-3.0.16-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 3}
+{"project": "delta-spark", "version": "4.5.0", "wheel": null}
+{"project": "dbt-core", "version": "1.12.8", "wheel": null}
+{"project": "azure-monitor-opentelemetry-exporter", "version": "1.0.0b61", "wheel": null}
+{"project": "lightgbm", "version": "4.7.0", "wheel": "lightgbm-4.7.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pyiceberg", "version": "0.12.0", "wheel": "pyiceberg-0.12.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "wasabi", "version": "1.1.3", "wheel": null}
+{"project": "mlflow", "version": "3.19.0", "wheel": null}
+{"project": "semgrep", "version": "1.190.0", "wheel": "semgrep-1.190.0-cp310.cp311.cp312.cp313.cp314.cp315.py310.py311.py312.py313.py314.py315-none-manylinux_2_34_x86_64.whl", "bundled": [], "so_files": 26}
+{"project": "sendgrid", "version": "6.12.5", "wheel": null}
+{"project": "papermill", "version": "2.7.0", "wheel": null}
+{"project": "pytest-metadata", "version": "3.1.1", "wheel": null}
+{"project": "confection", "version": "1.3.4", "wheel": null}
+{"project": "python-http-client", "version": "3.3.7", "wheel": null}
+{"project": "agate", "version": "1.14.2", "wheel": null}
+{"project": "weasel", "version": "1.1.0", "wheel": null}
+{"project": "datadog-api-client", "version": "2.64.0", "wheel": null}
+{"project": "spacy-legacy", "version": "3.0.12", "wheel": null}
+{"project": "spacy-loggers", "version": "1.0.5", "wheel": null}
+{"project": "cssselect", "version": "1.6.0", "wheel": null}
+{"project": "grpcio-health-checking", "version": "1.86.1", "wheel": null}
+{"project": "markitdown", "version": "0.1.10", "wheel": null}
+{"project": "yt-dlp", "version": "2026.12.12", "wheel": null}
+{"project": "leather", "version": "0.4.1", "wheel": null}
+{"project": "snowflake-sqlalchemy", "version": "2.1.0", "wheel": null}
+{"project": "swifter", "version": "1.4.0", "wheel": null}
+{"project": "django-cors-headers", "version": "4.9.0", "wheel": null}
+{"project": "lxml-html-clean", "version": "0.4.9", "wheel": null}
+{"project": "dbt-extractor", "version": "0.6.0", "wheel": "dbt_extractor-0.6.0-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "elastic-transport", "version": "9.6.2", "wheel": null}
+{"project": "hvac", "version": "2.4.0", "wheel": null}
+{"project": "faster-whisper", "version": "1.2.1", "wheel": null}
+{"project": "types-setuptools", "version": "84.2.0.20261229", "wheel": null}
+{"project": "dask-expr", "version": "2.0.0", "wheel": null}
+{"project": "adal", "version": "1.2.7", "wheel": null}
+{"project": "streamlit", "version": "1.69.0", "wheel": null}
+{"project": "pandas-stubs", "version": "3.1.2.261202", "wheel": null}
+{"project": "sentence-transformers", "version": "6.3.0", "wheel": null}
+{"project": "gql", "version": "4.4.0", "wheel": null}
+{"project": "pytest-env", "version": "1.11.2", "wheel": null}
+{"project": "ansicolors", "version": "1.1.8", "wheel": null}
+{"project": "cached-property", "version": "2.0.1", "wheel": null}
+{"project": "fire", "version": "0.7.1", "wheel": null}
+{"project": "maxminddb", "version": "3.3.0", "wheel": "maxminddb-3.3.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "schema", "version": "0.7.8", "wheel": null}
+{"project": "google-cloud-monitoring", "version": "2.32.0", "wheel": null}
+{"project": "time-machine", "version": "3.6.0", "wheel": "time_machine-3.6.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "ua-parser", "version": "1.0.2", "wheel": null}
+{"project": "jupyter-builder", "version": "1.4.0", "wheel": null}
+{"project": "configargparse", "version": "1.10.2", "wheel": null}
+{"project": "rfc3986", "version": "2.0.0", "wheel": null}
+{"project": "emoji", "version": "2.16.0", "wheel": null}
+{"project": "google-cloud-bigquery-storage", "version": "2.44.0", "wheel": null}
+{"project": "universal-pathlib", "version": "0.3.11", "wheel": null}
+{"project": "pybase64", "version": "1.6.0", "wheel": "pybase64-1.6.0-cp312-cp312-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "py-spy", "version": "0.4.4", "wheel": "py_spy-0.4.4-py2.py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 0}
+{"project": "cchardet", "version": "2.5.0", "wheel": "cchardet-2.5.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "azure-storage-queue", "version": "12.18.2", "wheel": null}
+{"project": "eval-type-backport", "version": "0.4.0", "wheel": null}
+{"project": "types-jsonschema", "version": "4.26.0.20261224", "wheel": null}
+{"project": "maturin", "version": "1.17.3", "wheel": "maturin-1.17.3-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.musllinux_1_1_x86_64.whl", "bundled": [], "so_files": 0}
+{"project": "basedpyright", "version": "1.40.3", "wheel": null}
+{"project": "imagesize", "version": "2.0.2", "wheel": null}
+{"project": "levenshtein", "version": "0.28.0", "wheel": "levenshtein-0.28.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "blake3", "version": "1.0.12", "wheel": "blake3-1.0.12-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "daff", "version": "1.4.2", "wheel": null}
+{"project": "pydeck", "version": "0.9.4", "wheel": null}
+{"project": "dbt-protos", "version": "1.0.658", "wheel": null}
+{"project": "pdf2image", "version": "1.17.1", "wheel": null}
+{"project": "oracledb", "version": "26.2.0", "wheel": "oracledb-26.2.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 4}
+{"project": "oss2", "version": "2.19.1", "wheel": null}
+{"project": "pyrsistent", "version": "0.20.0", "wheel": "pyrsistent-0.20.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "azure-keyvault-keys", "version": "4.12.0", "wheel": null}
+{"project": "mock", "version": "5.2.0", "wheel": null}
+{"project": "pyarrow-hotfix", "version": "0.7", "wheel": null}
+{"project": "fastcore", "version": "2.3.47", "wheel": null}
+{"project": "snowplow-tracker", "version": "1.1.1", "wheel": null}
+{"project": "simple-salesforce", "version": "1.12.11", "wheel": null}
+{"project": "sphinx", "version": "9.2.0", "wheel": null}
+{"project": "uv-build", "version": "0.14.0", "wheel": "uv_build-0.14.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 0}
+{"project": "msoffcrypto-tool", "version": "6.1.2", "wheel": null}
+{"project": "pooch", "version": "1.9.0", "wheel": null}
+{"project": "resolvelib", "version": "1.2.1", "wheel": null}
+{"project": "openai-agents", "version": "0.30.0", "wheel": null}
+{"project": "langchain-google-genai", "version": "4.6.1", "wheel": null}
+{"project": "pywin32", "version": "312", "wheel": null}
+{"project": "opentelemetry-exporter-prometheus", "version": "0.67b2", "wheel": null}
+{"project": "ua-parser-builtins", "version": "202610", "wheel": null}
+{"project": "wandb", "version": "0.32.0", "wheel": "wandb-0.32.0-py3-none-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "cfn-lint", "version": "1.64.0", "wheel": null}
+{"project": "opentelemetry-distro", "version": "0.67b2", "wheel": null}
+{"project": "pydot", "version": "4.0.1", "wheel": null}
+{"project": "tld", "version": "0.13.2", "wheel": null}
+{"project": "opt-einsum", "version": "3.4.0", "wheel": null}
+{"project": "texttable", "version": "1.7.7", "wheel": null}
+{"project": "whitenoise", "version": "6.12.0", "wheel": null}
+{"project": "azure-storage-file-datalake", "version": "12.26.1", "wheel": null}
+{"project": "pybind11", "version": "3.1.0", "wheel": null}
+{"project": "mlflow-tracing", "version": "3.19.0", "wheel": null}
+{"project": "requests-mock", "version": "1.12.1", "wheel": null}
+{"project": "mammoth", "version": "1.13.1", "wheel": null}
+{"project": "great-expectations", "version": "1.25.0", "wheel": null}
+{"project": "vulture", "version": "2.16", "wheel": null}
+{"project": "slack-bolt", "version": "1.31.2", "wheel": null}
+{"project": "hatch-vcs", "version": "0.5.0", "wheel": null}
+{"project": "id", "version": "1.6.1", "wheel": null}
+{"project": "genson", "version": "1.4.0", "wheel": null}
+{"project": "torchvision", "version": "0.29.2", "wheel": "torchvision-0.29.2-py3-none-manylinux_2_28_x86_64.whl", "bundled": ["libcudart.3eda8113.so.13", "libjpeg.d33e0c76.so.8", "libnvjpeg.4a0b5c81.so.13", "libpng16.86585de4.so.16", "libsharpyuv.cfcb7faf.so.0", "libwebp.d0e018c7.so.7", "libz.def23b81.so.1"], "so_files": 9}
+{"project": "aws-requests-auth", "version": "0.4.3", "wheel": null}
+{"project": "ghapi", "version": "2.1.16", "wheel": null}
+{"project": "ansible-core", "version": "2.22.1", "wheel": null}
+{"project": "rdflib", "version": "7.6.0", "wheel": null}
+{"project": "alabaster", "version": "1.0.0", "wheel": null}
+{"project": "firebase-admin", "version": "7.8.0", "wheel": null}
+{"project": "ftfy", "version": "6.3.1", "wheel": null}
+{"project": "pycares", "version": "5.2.1", "wheel": "pycares-5.2.1-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "google-pasta", "version": "0.2.0", "wheel": null}
+{"project": "cobble", "version": "0.1.4", "wheel": null}
+{"project": "service-identity", "version": "26.1.0", "wheel": null}
+{"project": "jwcrypto", "version": "1.6.4", "wheel": null}
+{"project": "flask-login", "version": "0.6.3", "wheel": null}
+{"project": "cairosvg", "version": "2.9.1", "wheel": null}
+{"project": "kafka-python", "version": "3.0.13", "wheel": null}
+{"project": "cairocffi", "version": "1.7.1", "wheel": null}
+{"project": "pathvalidate", "version": "3.3.1", "wheel": null}
+{"project": "sphinxcontrib-jsmath", "version": "2.0.0", "wheel": null}
+{"project": "oscrypto", "version": "1.3.0", "wheel": null}
+{"project": "py-cpuinfo", "version": "9.0.0", "wheel": null}
+{"project": "datamodel-code-generator", "version": "0.118.0", "wheel": null}
+{"project": "langcodes", "version": "3.5.2", "wheel": null}
+{"project": "sphinxcontrib-serializinghtml", "version": "2.0.0", "wheel": null}
+{"project": "immutabledict", "version": "4.3.1", "wheel": null}
+{"project": "mkdocs", "version": "1.6.1", "wheel": null}
+{"project": "opentelemetry-instrumentation-botocore", "version": "0.67b2", "wheel": null}
+{"project": "logfire", "version": "6.3.0", "wheel": null}
+{"project": "courlan", "version": "1.5.0", "wheel": null}
+{"project": "cmake", "version": "4.5.2", "wheel": "cmake-4.5.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 0}
+{"project": "sphinxcontrib-qthelp", "version": "2.0.0", "wheel": null}
+{"project": "sphinxcontrib-devhelp", "version": "2.0.0", "wheel": null}
+{"project": "tensorboard", "version": "2.22.0", "wheel": null}
+{"project": "ghp-import", "version": "2.1.0", "wheel": null}
+{"project": "aiodns", "version": "4.0.4", "wheel": null}
+{"project": "pbr", "version": "7.1.3", "wheel": null}
+{"project": "sphinxcontrib-htmlhelp", "version": "2.1.0", "wheel": null}
+{"project": "sphinxcontrib-applehelp", "version": "2.0.0", "wheel": null}
+{"project": "nvidia-cudnn-cu12", "version": "9.29.0.40", "wheel": "nvidia_cudnn_cu12-9.29.0.40-py3-none-manylinux_2_27_x86_64.whl", "bundled": [], "so_files": 10}
+{"project": "pyyaml-env-tag", "version": "1.1", "wheel": null}
+{"project": "hydra-core", "version": "1.3.8", "wheel": null}
+{"project": "azure-servicebus", "version": "7.15.0", "wheel": null}
+{"project": "onnx", "version": "1.24.0", "wheel": "onnx-1.24.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "htmldate", "version": "1.11.0", "wheel": null}
+{"project": "tox", "version": "4.71.1", "wheel": null}
+{"project": "cron-descriptor", "version": "2.3.27", "wheel": null}
+{"project": "skops", "version": "0.16.0", "wheel": null}
+{"project": "tree-sitter-javascript", "version": "0.25.0", "wheel": "tree_sitter_javascript-0.25.0-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "flit-core", "version": "4.2.0", "wheel": null}
+{"project": "natsort", "version": "8.4.0", "wheel": null}
+{"project": "huey", "version": "3.6.0", "wheel": null}
+{"project": "opentelemetry-propagator-aws-xray", "version": "1.0.2", "wheel": null}
+{"project": "parse", "version": "1.22.4", "wheel": null}
+{"project": "nvidia-cublas-cu12", "version": "12.9.3.13", "wheel": "nvidia_cublas_cu12-12.9.3.13-py3-none-manylinux_2_27_x86_64.whl", "bundled": [], "so_files": 3}
+{"project": "trafilatura", "version": "2.4.0", "wheel": null}
+{"project": "mkdocs-get-deps", "version": "0.2.2", "wheel": null}
+{"project": "pyserial", "version": "3.5", "wheel": null}
+{"project": "bs4", "version": "0.0.2", "wheel": null}
+{"project": "aws-xray-sdk", "version": "2.16.0", "wheel": null}
+{"project": "django-filter", "version": "26.2", "wheel": null}
+{"project": "formulaic", "version": "1.2.2", "wheel": null}
+{"project": "progressbar2", "version": "4.7.1", "wheel": null}
+{"project": "langchain-classic", "version": "1.1.0", "wheel": null}
+{"project": "python-utils", "version": "5.0.0", "wheel": null}
+{"project": "pathlib-abc", "version": "0.5.2", "wheel": null}
+{"project": "opentelemetry-instrumentation-grpc", "version": "0.67b2", "wheel": null}
+{"project": "jira", "version": "3.10.5", "wheel": null}
+{"project": "asyncssh", "version": "2.25.0", "wheel": null}
+{"project": "interface-meta", "version": "2.0.1", "wheel": null}
+{"project": "deptry", "version": "0.25.1", "wheel": "deptry-0.25.1-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "qdrant-client", "version": "1.21.0", "wheel": null}
+{"project": "typer-slim", "version": "0.24.0", "wheel": null}
+{"project": "pyclipper", "version": "1.4.0", "wheel": "pyclipper-1.4.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "jsonpickle", "version": "5.0.0", "wheel": null}
+{"project": "hyperlink", "version": "21.0.0", "wheel": null}
+{"project": "python-hcl2", "version": "8.3.0", "wheel": null}
+{"project": "youtube-transcript-api", "version": "1.2.6", "wheel": null}
+{"project": "ray", "version": "2.61.0", "wheel": "ray-2.61.0-cp312-cp312-manylinux2014_x86_64.whl", "bundled": [], "so_files": 11}
+{"project": "django-stubs-ext", "version": "6.1.4", "wheel": null}
+{"project": "rfc8785", "version": "0.1.4", "wheel": null}
+{"project": "drf-spectacular", "version": "0.30.0", "wheel": null}
+{"project": "sagemaker", "version": "3.34.0", "wheel": null}
+{"project": "pytest-html", "version": "4.2.0", "wheel": null}
+{"project": "bitarray", "version": "3.13.0", "wheel": "bitarray-3.13.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 2}
+{"project": "mkdocs-material", "version": "9.8.3", "wheel": null}
+{"project": "yfinance", "version": "1.9.0", "wheel": null}
+{"project": "cronsim", "version": "2.9", "wheel": null}
+{"project": "feedparser", "version": "6.0.14", "wheel": null}
+{"project": "detect-installer", "version": "0.2.1", "wheel": null}
+{"project": "trino", "version": "0.341.0", "wheel": null}
+{"project": "nvidia-ml-py", "version": "13.620.70", "wheel": null}
+{"project": "pydub", "version": "0.25.1", "wheel": null}
+{"project": "sqlalchemy-utils", "version": "0.43.0", "wheel": null}
+{"project": "pyspnego", "version": "0.13.0", "wheel": null}
+{"project": "prometheus-fastapi-instrumentator", "version": "8.1.1", "wheel": null}
+{"project": "pypdf2", "version": "3.0.1", "wheel": null}
+{"project": "databricks-labs-blueprint", "version": "0.13.0", "wheel": null}
+{"project": "ldap3", "version": "2.9.1", "wheel": null}
+{"project": "pyathena", "version": "5.0.0", "wheel": null}
+{"project": "nvidia-cuda-nvrtc-cu12", "version": "12.9.86", "wheel": "nvidia_cuda_nvrtc_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", "bundled": [], "so_files": 4}
+{"project": "groq", "version": "1.7.0", "wheel": null}
+{"project": "justext", "version": "5.1.1", "wheel": null}
+{"project": "pandas-gbq", "version": "0.35.8", "wheel": null}
+{"project": "python-levenshtein", "version": "0.28.0", "wheel": null}
+{"project": "mkdocs-material-extensions", "version": "1.3.1", "wheel": null}
+{"project": "dockerfile-parse", "version": "2.0.1", "wheel": null}
+{"project": "frozendict", "version": "2.5.1", "wheel": "frozendict-2.5.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "opentelemetry-resourcedetector-gcp", "version": "1.14.0", "wheel": null}
+{"project": "tree-sitter-typescript", "version": "0.23.2", "wheel": "tree_sitter_typescript-0.23.2-cp39-abi3-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "backrefs", "version": "8.3.3", "wheel": null}
+{"project": "readchar", "version": "4.2.2", "wheel": null}
+{"project": "paginate", "version": "0.5.7", "wheel": null}
+{"project": "nvidia-cufft-cu12", "version": "11.4.1.4", "wheel": "nvidia_cufft_cu12-11.4.1.4-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 2}
+{"project": "opentelemetry-resource-detector-azure", "version": "0.4.0", "wheel": null}
+{"project": "pyrfc3339", "version": "2.1.2", "wheel": null}
+{"project": "tyro", "version": "1.0.17", "wheel": null}
+{"project": "aiokafka", "version": "0.15.0", "wheel": "aiokafka-0.15.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 4}
+{"project": "google-cloud-kms", "version": "3.19.0", "wheel": null}
+{"project": "nvidia-cusparse-cu12", "version": "12.5.10.65", "wheel": "nvidia_cusparse_cu12-12.5.10.65-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "trimesh", "version": "5.2.6", "wheel": null}
+{"project": "nvidia-cusolver-cu12", "version": "11.7.5.82", "wheel": "nvidia_cusolver_cu12-11.7.5.82-py3-none-manylinux_2_27_x86_64.whl", "bundled": [], "so_files": 2}
+{"project": "sounddevice", "version": "0.5.6", "wheel": null}
+{"project": "cachebox", "version": "6.2.12", "wheel": "cachebox-6.2.12-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "ratelimit", "version": "2.2.1", "wheel": null}
+{"project": "tree-sitter-python", "version": "0.25.0", "wheel": "tree_sitter_python-0.25.0-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "types-cffi", "version": "2.1.0.20261220", "wheel": null}
+{"project": "neo4j", "version": "6.4.1", "wheel": null}
+{"project": "py-vapid", "version": "1.9.6", "wheel": null}
+{"project": "python-gitlab", "version": "9.1.0", "wheel": null}
+{"project": "azure-core-tracing-opentelemetry", "version": "1.0.0b13", "wheel": null}
+{"project": "nvidia-nvjitlink-cu12", "version": "12.9.86", "wheel": "nvidia_nvjitlink_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "readme-renderer", "version": "46.0", "wheel": null}
+{"project": "types-pyopenssl", "version": "24.1.0.20240722", "wheel": null}
+{"project": "django-extensions", "version": "4.1", "wheel": null}
+{"project": "swebench", "version": "5.0.2", "wheel": null}
+{"project": "types-urllib3", "version": "1.26.25.14", "wheel": null}
+{"project": "types-cachetools", "version": "7.0.0.20260713", "wheel": null}
+{"project": "opencensus-context", "version": "0.1.3", "wheel": null}
+{"project": "nvidia-cuda-cccl", "version": "13.3.5.0.6", "wheel": "nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 0}
+{"project": "twine", "version": "7.0.0", "wheel": null}
+{"project": "resend", "version": "2.61.2", "wheel": null}
+{"project": "icalendar", "version": "7.3.3", "wheel": null}
+{"project": "nvidia-curand-cu12", "version": "10.3.10.19", "wheel": "nvidia_curand_cu12-10.3.10.19-py3-none-manylinux_2_27_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pydata-google-auth", "version": "1.10.0", "wheel": null}
+{"project": "pyqwest", "version": "0.16.0", "wheel": "pyqwest-0.16.0-cp311-abi3-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pikepdf", "version": "10.20.0", "wheel": "pikepdf-10.20.0-cp312-cp312-manylinux_2_28_x86_64.whl", "bundled": ["libjpeg-e87d2658.so.62.2.0", "libqpdf-f6ac2007.so.30.4.4"], "so_files": 3}
+{"project": "django-stubs", "version": "6.1.4", "wheel": null}
+{"project": "django-storages", "version": "1.14.6", "wheel": null}
+{"project": "opencensus", "version": "0.11.4", "wheel": null}
+{"project": "aws-lambda-powertools", "version": "3.42.2", "wheel": null}
+{"project": "mypy-boto3-sqs", "version": "1.45.0", "wheel": null}
+{"project": "nvidia-cuda-runtime-cu12", "version": "12.9.79", "wheel": "nvidia_cuda_runtime_cu12-12.9.79-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "aiolimiter", "version": "1.3.0", "wheel": null}
+{"project": "rich-argparse", "version": "1.8.0", "wheel": null}
+{"project": "griffecli", "version": "2.5.0", "wheel": null}
+{"project": "pika", "version": "1.5.2", "wheel": null}
+{"project": "nvidia-cuda-cupti-cu12", "version": "12.9.79", "wheel": "nvidia_cuda_cupti_cu12-12.9.79-py3-none-manylinux_2_25_x86_64.whl", "bundled": [], "so_files": 5}
+{"project": "pyelftools", "version": "0.33", "wheel": null}
+{"project": "pydocket", "version": "0.36.4", "wheel": null}
+{"project": "a2a-sdk", "version": "1.4.1", "wheel": null}
+{"project": "opentelemetry-instrumentation-asyncpg", "version": "0.67b2", "wheel": null}
+{"project": "optuna", "version": "5.1.0", "wheel": null}
+{"project": "types-redis", "version": "4.6.0.20241004", "wheel": null}
+{"project": "pywebpush", "version": "2.5.0", "wheel": null}
+{"project": "soxr", "version": "1.2.0", "wheel": "soxr-1.2.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "jsonlines", "version": "4.0.0", "wheel": null}
+{"project": "rich-click", "version": "1.9.9", "wheel": null}
+{"project": "google-cloud-spanner", "version": "3.72.3", "wheel": null}
+{"project": "crcmod", "version": "1.7", "wheel": null}
+{"project": "opentelemetry-semantic-conventions-ai", "version": "0.5.1", "wheel": null}
+{"project": "mini-swe-agent", "version": "3.1.0", "wheel": null}
+{"project": "fasteners", "version": "0.20", "wheel": null}
+{"project": "tensorboard-data-server", "version": "0.7.2", "wheel": "tensorboard_data_server-0.7.2-py3-none-manylinux_2_31_x86_64.whl", "bundled": [], "so_files": 0}
+{"project": "pip-tools", "version": "7.7.0", "wheel": null}
+{"project": "azure-monitor-opentelemetry", "version": "1.8.13", "wheel": null}
+{"project": "numexpr", "version": "2.14.2", "wheel": "numexpr-2.14.2-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "cdp-use", "version": "1.4.5", "wheel": null}
+{"project": "h3", "version": "4.5.1", "wheel": "h3-4.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 8}
+{"project": "incremental", "version": "24.11.0", "wheel": null}
+{"project": "grpc-interceptor", "version": "0.15.4", "wheel": null}
+{"project": "nvidia-curand", "version": "10.4.5.76", "wheel": "nvidia_curand-10.4.5.76-py3-none-manylinux_2_27_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "chevron", "version": "0.14.0", "wheel": null}
+{"project": "langgraph-checkpoint-postgres", "version": "3.3.1", "wheel": null}
+{"project": "poetry-plugin-export", "version": "1.10.2", "wheel": null}
+{"project": "google-cloud-storage-control", "version": "1.17.0", "wheel": null}
+{"project": "geopandas", "version": "1.2.1", "wheel": null}
+{"project": "avro", "version": "1.12.2", "wheel": null}
+{"project": "pylatexenc", "version": "2.12", "wheel": null}
+{"project": "twisted", "version": "26.10.0", "wheel": null}
+{"project": "mistralai", "version": "3.14.0", "wheel": null}
+{"project": "paho-mqtt", "version": "2.2.0", "wheel": null}
+{"project": "watchtower", "version": "3.4.0", "wheel": null}
+{"project": "makefun", "version": "1.16.0", "wheel": null}
+{"project": "syrupy", "version": "8.0.2", "wheel": null}
+{"project": "opentelemetry-instrumentation-celery", "version": "0.67b2", "wheel": null}
+{"project": "mysqlclient", "version": "2.3.2", "wheel": null}
+{"project": "keyrings-google-artifactregistry-auth", "version": "1.1.2", "wheel": null}
+{"project": "pyogrio", "version": "0.13.0", "wheel": "pyogrio-0.13.0-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": ["libgdal-ec6989ac.so.38.3.12.4"], "so_files": 6}
+{"project": "sshtunnel", "version": "0.5.1", "wheel": null}
+{"project": "jaxlib", "version": "0.12.2", "wheel": "jaxlib-0.12.2-cp312-cp312-manylinux_2_27_x86_64.whl", "bundled": [], "so_files": 33}
+{"project": "parameterized", "version": "0.9.0", "wheel": null}
+{"project": "jpype1", "version": "1.8.1", "wheel": "jpype1-1.8.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pfzy", "version": "0.3.4", "wheel": null}
+{"project": "segno", "version": "1.6.6", "wheel": null}
+{"project": "jupyter-console", "version": "6.6.3", "wheel": null}
+{"project": "nvidia-nvtx-cu12", "version": "12.9.79", "wheel": "nvidia_nvtx_cu12-12.9.79-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "jax", "version": "0.12.2", "wheel": null}
+{"project": "pytest-playwright", "version": "0.10.0", "wheel": null}
+{"project": "inquirerpy", "version": "0.3.4", "wheel": null}
+{"project": "constantly", "version": "23.10.4", "wheel": null}
+{"project": "pytest-randomly", "version": "5.1.0", "wheel": null}
+{"project": "uritools", "version": "7.0.3", "wheel": null}
+{"project": "msrestazure", "version": "0.6.4.post1", "wheel": null}
+{"project": "django-redis", "version": "7.0.0", "wheel": null}
+{"project": "jupyter", "version": "1.1.1", "wheel": null}
+{"project": "pytest-repeat", "version": "0.9.4", "wheel": null}
+{"project": "toposort", "version": "1.10", "wheel": null}
+{"project": "automat", "version": "25.4.16", "wheel": null}
+{"project": "sseclient-py", "version": "2.1.2", "wheel": null}
+{"project": "pydeequ", "version": "1.7.0", "wheel": null}
+{"project": "ipdb", "version": "0.13.13", "wheel": null}
+{"project": "torchmetrics", "version": "1.9.0", "wheel": null}
+{"project": "granian", "version": "3.0.0", "wheel": "granian-3.0.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "vcrpy", "version": "10.0.0", "wheel": null}
+{"project": "html2text", "version": "2025.4.15", "wheel": null}
+{"project": "python-ulid", "version": "4.2.0", "wheel": null}
+{"project": "ezdxf", "version": "1.4.5", "wheel": "ezdxf-1.4.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 9}
+{"project": "webauthn", "version": "3.1.0", "wheel": null}
+{"project": "polyfactory", "version": "3.5.1", "wheel": null}
+{"project": "google-cloud-tasks", "version": "2.26.0", "wheel": null}
+{"project": "asgi-lifespan", "version": "2.1.0", "wheel": null}
+{"project": "pywavelets", "version": "1.10.0", "wheel": "pywavelets-1.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 4}
+{"project": "mypy-boto3-dynamodb", "version": "1.45.0", "wheel": null}
+{"project": "launchdarkly-eventsource", "version": "1.8.0", "wheel": null}
+{"project": "faiss-cpu", "version": "1.16.1", "wheel": "faiss_cpu-1.16.1-cp310-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": ["libgfortran-83c28eba.so.5.0.0", "libgomp-e985bcbb.so.1.0.0", "libopenblaso-r0-d77a1985.3.15.so", "libquadmath-2284e583.so.0.0.0"], "so_files": 6}
+{"project": "lockfile", "version": "0.12.2", "wheel": null}
+{"project": "meson", "version": "1.13.1", "wheel": null}
+{"project": "python-gnupg", "version": "0.5.7", "wheel": null}
+{"project": "flask-sqlalchemy", "version": "3.1.1", "wheel": null}
+{"project": "obstore", "version": "0.12.1", "wheel": "obstore-0.12.1-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "binaryornot", "version": "0.6.0", "wheel": null}
+{"project": "dbt-semantic-interfaces", "version": "0.10.5", "wheel": null}
+{"project": "geventhttpclient", "version": "2.7.1", "wheel": "geventhttpclient-2.7.1-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "lightning-utilities", "version": "0.15.3", "wheel": null}
+{"project": "langchain-google-community", "version": "5.2.0", "wheel": null}
+{"project": "colorclass", "version": "2.2.2", "wheel": null}
+{"project": "types-paramiko", "version": "5.1.0.20261226", "wheel": null}
+{"project": "azure-cosmos", "version": "4.17.2", "wheel": null}
+{"project": "xarray", "version": "2026.12.0", "wheel": null}
+{"project": "opensearch-protobufs", "version": "1.7.0", "wheel": null}
+{"project": "prek", "version": "0.6.2", "wheel": "prek-0.6.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 0}
+{"project": "resvg-py", "version": "0.6.0", "wheel": "resvg_py-0.6.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "nvidia-cusparselt-cu12", "version": "0.8.1", "wheel": "nvidia_cusparselt_cu12-0.8.1-py3-none-manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "kubernetes-asyncio", "version": "37.3.0", "wheel": null}
+{"project": "ollama", "version": "0.6.5", "wheel": null}
+{"project": "jsonpath-python", "version": "1.1.6", "wheel": null}
+{"project": "audioop-lts", "version": "0.3.1", "wheel": "audioop_lts-0.3.1-cp313-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pathos", "version": "0.3.5", "wheel": null}
+{"project": "aiohttp-cors", "version": "0.8.1", "wheel": null}
+{"project": "aiosmtplib", "version": "5.1.5", "wheel": null}
+{"project": "langdetect", "version": "1.0.9", "wheel": null}
+{"project": "pox", "version": "0.3.7", "wheel": null}
+{"project": "tree-sitter-bash", "version": "0.25.1", "wheel": "tree_sitter_bash-0.25.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "ppft", "version": "1.7.8", "wheel": null}
+{"project": "geoip2", "version": "5.4.0", "wheel": null}
+{"project": "openinference-semantic-conventions", "version": "0.1.48", "wheel": null}
+{"project": "mutagen", "version": "1.48.1", "wheel": null}
+{"project": "mypy-boto3-lambda", "version": "1.45.2", "wheel": null}
+{"project": "types-aiobotocore-s3", "version": "3.10.0", "wheel": null}
+{"project": "mypy-boto3-secretsmanager", "version": "1.45.0", "wheel": null}
+{"project": "rtree", "version": "1.4.1", "wheel": "rtree-1.4.1-py3-none-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", "bundled": ["libspatialindex-e5350069.so"], "so_files": 1}
+{"project": "easygui", "version": "0.98.3", "wheel": null}
+{"project": "clickhouse-driver", "version": "0.2.11", "wheel": "clickhouse_driver-0.2.11-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 4}
+{"project": "smdebug-rulesconfig", "version": "1.0.1", "wheel": null}
+{"project": "oletools", "version": "0.60.2", "wheel": null}
+{"project": "google-cloud-bigtable", "version": "2.52.0", "wheel": null}
+{"project": "pyrate-limiter", "version": "4.6.0", "wheel": null}
+{"project": "google-ads", "version": "35.2.0", "wheel": null}
+{"project": "types-aiobotocore", "version": "3.10.0", "wheel": null}
+{"project": "rq", "version": "3.1.0", "wheel": null}
+{"project": "pcodedmp", "version": "1.2.6", "wheel": null}
+{"project": "burner-redis", "version": "0.1.7", "wheel": "burner_redis-0.1.7-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "monotonic", "version": "1.6", "wheel": null}
+{"project": "pglast", "version": "8.9", "wheel": "pglast-8.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "inflate64", "version": "1.1.1", "wheel": "inflate64-1.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "cloudevents", "version": "2.2.0", "wheel": null}
+{"project": "pytest-httpx", "version": "1.0.0", "wheel": null}
+{"project": "python-calamine", "version": "0.12.0", "wheel": "python_calamine-0.12.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pyroscope-io", "version": "2.0.1", "wheel": "pyroscope_io-2.0.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pyrefly", "version": "1.5.3", "wheel": "pyrefly-1.5.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 0}
+{"project": "pytest-benchmark", "version": "5.3.1", "wheel": null}
+{"project": "opentelemetry-instrumentation-system-metrics", "version": "0.67b2", "wheel": null}
+{"project": "google-cloud-speech", "version": "2.41.0", "wheel": null}
+{"project": "azure-mgmt-resource", "version": "26.0.0", "wheel": null}
+{"project": "simpleeval", "version": "1.0.8", "wheel": null}
+{"project": "gast", "version": "0.7.0", "wheel": null}
+{"project": "http-ece", "version": "1.2.3", "wheel": null}
+{"project": "scantree", "version": "0.0.4", "wheel": null}
+{"project": "snowflake-snowpark-python", "version": "1.60.0", "wheel": null}
+{"project": "launchdarkly-server-sdk", "version": "9.23.0", "wheel": null}
+{"project": "dirhash", "version": "0.5.0", "wheel": null}
+{"project": "librosa", "version": "1.1.0", "wheel": null}
+{"project": "junitparser", "version": "5.0.3", "wheel": null}
+{"project": "geographiclib", "version": "2.1", "wheel": null}
+{"project": "altgraph", "version": "0.17.5", "wheel": null}
+{"project": "types-boto3", "version": "1.45.8", "wheel": null}
+{"project": "uuid7", "version": "0.1.0", "wheel": null}
+{"project": "azure-batch", "version": "16.0.0", "wheel": null}
+{"project": "openinference-instrumentation", "version": "0.1.86", "wheel": null}
+{"project": "pytorch-lightning", "version": "2.6.6", "wheel": null}
+{"project": "py7zr", "version": "1.1.5", "wheel": null}
+{"project": "dunamai", "version": "1.26.5", "wheel": null}
+{"project": "kfp", "version": "2.18.3", "wheel": null}
+{"project": "ffmpeg-python", "version": "0.2.0", "wheel": null}
+{"project": "asyncer", "version": "0.0.20", "wheel": null}
+{"project": "pyppmd", "version": "1.3.3", "wheel": "pyppmd-1.3.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "compressed-rtf", "version": "1.0.7", "wheel": null}
+{"project": "num2words", "version": "0.5.14", "wheel": null}
+{"project": "uvicorn-worker", "version": "0.4.0", "wheel": null}
+{"project": "timm", "version": "1.0.32", "wheel": null}
+{"project": "pybcj", "version": "1.0.8", "wheel": "pybcj-1.0.8-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "acryl-datahub", "version": "1.9.0.8", "wheel": null}
+{"project": "pyinstaller-hooks-contrib", "version": "2026.11", "wheel": null}
+{"project": "line-bot-sdk", "version": "3.28.0", "wheel": null}
+{"project": "pyproject-api", "version": "1.14.2", "wheel": null}
+{"project": "pytest-socket", "version": "0.8.1", "wheel": null}
+{"project": "locust", "version": "2.49.0", "wheel": null}
+{"project": "sqlfluff", "version": "4.6.1", "wheel": null}
+{"project": "agent-detector", "version": "2.0.0", "wheel": null}
+{"project": "multivolumefile", "version": "0.2.3", "wheel": null}
+{"project": "zizmor", "version": "1.33.1", "wheel": "zizmor-1.33.1-py3-none-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 0}
+{"project": "keras", "version": "3.16.0", "wheel": null}
+{"project": "pyinstaller", "version": "6.22.3", "wheel": "pyinstaller-6.22.3-py3-none-manylinux2014_x86_64.whl", "bundled": [], "so_files": 0}
+{"project": "geopy", "version": "2.5.0", "wheel": null}
+{"project": "blessed", "version": "1.53.0", "wheel": null}
+{"project": "iso8601", "version": "2.1.0", "wheel": null}
+{"project": "google-adk", "version": "2.17.1", "wheel": null}
+{"project": "minio", "version": "7.2.20", "wheel": null}
+{"project": "mypy-boto3-sts", "version": "1.45.0", "wheel": null}
+{"project": "colorful", "version": "0.5.8", "wheel": null}
+{"project": "harbor-rewardkit", "version": "0.2.4", "wheel": null}
+{"project": "cel-python", "version": "0.5.0", "wheel": null}
+{"project": "pandera", "version": "0.37.1", "wheel": null}
+{"project": "elevenlabs", "version": "2.86.0", "wheel": null}
+{"project": "argparse", "version": "1.4.0", "wheel": null}
+{"project": "aliyun-python-sdk-core", "version": "2.16.1", "wheel": null}
+{"project": "detect-secrets", "version": "1.5.0", "wheel": null}
+{"project": "expiringdict", "version": "1.2.2", "wheel": null}
+{"project": "contextlib2", "version": "21.6.0", "wheel": null}
+{"project": "gepa", "version": "0.1.4", "wheel": null}
+{"project": "dependency-injector", "version": "4.49.1", "wheel": "dependency_injector-4.49.1-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 3}
+{"project": "google-cloud-run", "version": "0.16.3", "wheel": null}
+{"project": "google-cloud-dataproc", "version": "5.35.0", "wheel": null}
+{"project": "pydantic-evals", "version": "2.85.0", "wheel": null}
+{"project": "aws-cdk-asset-awscli-v1", "version": "2.2.299", "wheel": null}
+{"project": "pysftp", "version": "0.2.9", "wheel": null}
+{"project": "extract-msg", "version": "0.60.1", "wheel": null}
+{"project": "edge-tts", "version": "7.4.3", "wheel": null}
+{"project": "dagster-pipes", "version": "1.13.35", "wheel": null}
+{"project": "primp", "version": "2.1.0", "wheel": "primp-2.1.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "ebcdic", "version": "2.0.1", "wheel": null}
+{"project": "cohere", "version": "7.4.0", "wheel": null}
+{"project": "wtforms", "version": "3.3.2", "wheel": null}
+{"project": "gremlinpython", "version": "3.8.3", "wheel": null}
+{"project": "cloud-sql-python-connector", "version": "1.24.4", "wheel": null}
+{"project": "httpx-ws", "version": "0.10.0", "wheel": null}
+{"project": "langchain-aws", "version": "1.10.4", "wheel": null}
+{"project": "python-frontmatter", "version": "1.3.0", "wheel": null}
+{"project": "jellyfish", "version": "1.3.0", "wheel": "jellyfish-1.3.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "uuid6", "version": "2025.0.1", "wheel": null}
+{"project": "tensorflow", "version": "2.22.1", "wheel": "tensorflow-2.22.1-cp312-cp312-manylinux_2_27_x86_64.whl", "bundled": [], "so_files": 77}
+{"project": "junit-xml", "version": "1.9", "wheel": null}
+{"project": "python-snappy", "version": "0.7.3", "wheel": null}
+{"project": "adlfs", "version": "2026.8.0", "wheel": null}
+{"project": "fuzzywuzzy", "version": "0.18.0", "wheel": null}
+{"project": "opentelemetry-instrumentation-psycopg", "version": "0.67b2", "wheel": null}
+{"project": "deltalake", "version": "1.7.0", "wheel": "deltalake-1.7.0-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "user-agents", "version": "2.2.0", "wheel": null}
+{"project": "types-openpyxl", "version": "3.1.5.20261229", "wheel": null}
+{"project": "mypy-boto3-ec2", "version": "1.45.8", "wheel": null}
+{"project": "dagster", "version": "1.13.35", "wheel": null}
+{"project": "firecrawl-anydoc", "version": "0.2.5", "wheel": "firecrawl_anydoc-0.2.5-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "feedparser-sgmllib", "version": "2.2.0", "wheel": null}
+{"project": "rtfde", "version": "0.1.2.2", "wheel": null}
+{"project": "metricflow", "version": "0.214.0", "wheel": null}
+{"project": "coolname", "version": "5.0.0", "wheel": null}
+{"project": "instructor", "version": "1.18.0", "wheel": null}
+{"project": "mypy-boto3-cloudformation", "version": "1.45.4", "wheel": null}
+{"project": "datetime", "version": "6.0", "wheel": null}
+{"project": "netaddr", "version": "1.3.0", "wheel": null}
+{"project": "pyxlsb", "version": "1.0.11", "wheel": null}
+{"project": "office365-rest-python-client", "version": "3.3.1", "wheel": null}
+{"project": "roman-numerals", "version": "4.1.0", "wheel": null}
+{"project": "aiomysql", "version": "0.3.2", "wheel": null}
+{"project": "puremagic", "version": "2.3.1", "wheel": null}
+{"project": "dagster-shared", "version": "1.13.35", "wheel": null}
+{"project": "gcloud-aio-auth", "version": "5.6.1", "wheel": null}
+{"project": "azure-data-tables", "version": "12.7.0", "wheel": null}
+{"project": "amplitude-analytics", "version": "1.3.0", "wheel": null}
+{"project": "dpath", "version": "2.2.0", "wheel": null}
+{"project": "patchelf", "version": "0.19.3.0", "wheel": "patchelf-0.19.3.0-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.musllinux_1_1_x86_64.whl", "bundled": [], "so_files": 0}
+{"project": "workos", "version": "11.1.1", "wheel": null}
+{"project": "microsoft-kiota-http", "version": "1.19.1", "wheel": null}
+{"project": "ifaddr", "version": "0.2.0", "wheel": null}
+{"project": "microsoft-kiota-authentication-azure", "version": "1.19.1", "wheel": null}
+{"project": "microsoft-kiota-abstractions", "version": "1.19.1", "wheel": null}
+{"project": "e2b", "version": "2.68.1", "wheel": null}
+{"project": "svix", "version": "2.11.2", "wheel": null}
+{"project": "sentinels", "version": "1.1.1", "wheel": null}
+{"project": "python-bidi", "version": "0.7.0", "wheel": "python_bidi-0.7.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "apprise", "version": "2.4.0", "wheel": null}
+{"project": "giturlparse", "version": "0.17.0", "wheel": null}
+{"project": "meson-python", "version": "0.22.1", "wheel": null}
+{"project": "aliyun-python-sdk-kms", "version": "2.16.5", "wheel": null}
+{"project": "deepagents", "version": "0.7.58", "wheel": null}
+{"project": "opencv-contrib-python", "version": "5.1.0.95", "wheel": "opencv_contrib_python-5.1.0.95-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": ["libQt5Core-8a6fe3b6.so.5.15.19", "libQt5Gui-8b8eb9fe.so.5.15.19", "libQt5Test-abb3e93f.so.5.15.19", "libQt5Widgets-fc050eb4.so.5.15.19", "libQt5XcbQpa-6e34e268.so.5.15.19", "libX11-xcb-0e257303.so.1.0.0", "libXau-00ec42fe.so.6.0.0", "libaom-b1036c20.so.3.15.3", "libavcodec-f4f7a259.so.63.1.102", "libavdevice-05cb5c86.so.63.1.102", "libavfilter-04ab162f.so.12.1.102", "libavformat-de5a9bf4.so.63.1.102", "libavif-7f8173f5.so.16.4.2", "libavutil-b4abd9a2.so.61.1.102", "libcrypto-5d91a9a8.so.1.1", "libdav1d-e132294f.so.7.0.0", "libdrm-827b956f.so.2.4.0", "libgfortran-91cc3cb1.so.3.0.0", "libopenblasp-r0-37b5f859.3.3.so", "libpng16-9ec86663.so.16.59.0", "libquadmath-96973f99.so.0.0.0", "libssl-28bef1ac.so.1.1", "libswresample-f16429a9.so.7.1.102", "libswscale-26969e42.so.10.1.102", "libvpx-e2bf207e.so.11.0.1", "libxcb-icccm-413c9f41.so.4.0.0", "libxcb-image-e82a276d.so.0.0.0", "libxcb-keysyms-21015570.so.1.0.0", "libxcb-randr-a96a5a87.so.0.1.0", "libxcb-render-637b984a.so.0.0.0", "libxcb-render-util-43ce00f5.so.0.0.0", "libxcb-shape-25c2b258.so.0.0.0", "libxcb-shm-7a199f70.so.0.0.0", "libxcb-sync-89374f40.so.1.0.0", "libxcb-util-4d666913.so.1.0.0", "libxcb-xfixes-9be3ba6f.so.0.0.0", "libxcb-xinerama-ae147f87.so.0.0.0", "libxcb-xkb-9ba31ab3.so.1.0.0", "libxkbcommon-71ae2972.so.0.0.0", "libxkbcommon-x11-c65ed502.so.0.0.0"], "so_files": 42}
+{"project": "gcloud-aio-storage", "version": "9.6.6", "wheel": null}
+{"project": "std-uritemplate", "version": "2.1.0", "wheel": null}
+{"project": "google-cloud-vision", "version": "3.16.0", "wheel": null}
+{"project": "jsonschema-rs", "version": "0.68.0", "wheel": "jsonschema_rs-0.68.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pydash", "version": "8.1.0", "wheel": null}
+{"project": "etils", "version": "1.15.0", "wheel": null}
+{"project": "dj-database-url", "version": "3.2.0", "wheel": null}
+{"project": "django-timezone-field", "version": "7.2.2", "wheel": null}
+{"project": "python-crontab", "version": "3.4.0", "wheel": null}
+{"project": "timeout-decorator", "version": "0.5.0", "wheel": null}
+{"project": "peft", "version": "0.22.0", "wheel": null}
+{"project": "rank-bm25", "version": "0.2.2", "wheel": null}
+{"project": "mongomock", "version": "4.3.0", "wheel": null}
+{"project": "types-deprecated", "version": "1.3.1.20260928", "wheel": null}
+{"project": "azure-storage-file-share", "version": "12.27.1", "wheel": null}
+{"project": "tree-sitter-c", "version": "0.24.2", "wheel": "tree_sitter_c-0.24.2-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "protobuf-py-ext", "version": "0.7.0", "wheel": "protobuf_py_ext-0.7.0-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pycrypto", "version": "2.6.1", "wheel": null}
+{"project": "mypy-boto3-rds", "version": "1.45.1", "wheel": null}
+{"project": "bottle", "version": "0.13.5", "wheel": null}
+{"project": "harbor", "version": "0.32.0", "wheel": null}
+{"project": "fastparquet", "version": "2026.11.0", "wheel": "fastparquet-2026.11.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 2}
+{"project": "microsoft-kiota-serialization-json", "version": "1.19.1", "wheel": null}
+{"project": "xmlsec", "version": "1.3.18", "wheel": "xmlsec-1.3.18-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "cytoolz", "version": "1.2.0", "wheel": "cytoolz-1.2.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 5}
+{"project": "shap", "version": "0.54.1", "wheel": "shap-0.54.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 2}
+{"project": "c7n-org", "version": "0.6.52", "wheel": null}
+{"project": "azure-ai-documentintelligence", "version": "1.0.2", "wheel": null}
+{"project": "django-debug-toolbar", "version": "9.0.0", "wheel": null}
+{"project": "microsoft-kiota-serialization-text", "version": "1.19.1", "wheel": null}
+{"project": "typesafe-sdk", "version": "0.7.6", "wheel": null}
+{"project": "thefuzz", "version": "0.22.1", "wheel": null}
+{"project": "livekit-protocol", "version": "2.1.0", "wheel": null}
+{"project": "tritonclient", "version": "2.76.0", "wheel": null}
+{"project": "azure-mgmt-compute", "version": "39.1.0", "wheel": null}
+{"project": "xlwt", "version": "1.3.0", "wheel": null}
+{"project": "motor", "version": "3.7.1", "wheel": null}
+{"project": "scikit-build-core", "version": "1.2.1", "wheel": null}
+{"project": "memray", "version": "1.21.0", "wheel": "memray-1.21.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": ["libcrypto-cefaa539.so.3", "libcurl-5253c0b5.so.4.8.0", "libdebuginfod-0-0802152c.191.so", "libelf-0-61754c0b.191.so", "liblz4-af1653fb.so.1.8.3", "liblzma-004595ca.so.5.2.2", "libssl-14e817a5.so.3", "libunwind-d5b5a318.so.8.0.1", "libzstd-92522885.so.1.5.6"], "so_files": 12}
+{"project": "livekit-api", "version": "2.1.0", "wheel": null}
+{"project": "protobuf-py", "version": "0.7.0", "wheel": null}
+{"project": "pypika", "version": "0.51.1", "wheel": null}
+{"project": "pyproject-metadata", "version": "0.12.1", "wheel": null}
+{"project": "red-black-tree-mod", "version": "1.22", "wheel": null}
+{"project": "google-cloud-compute", "version": "1.59.0", "wheel": null}
+{"project": "apache-airflow-providers-common-sql", "version": "3.2.1", "wheel": null}
+{"project": "mutmut", "version": "3.10.0", "wheel": null}
+{"project": "ortools", "version": "9.15.6755", "wheel": "ortools-9.15.6755-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": ["libCbc.so.2", "libCbcSolver.so.2", "libCgl.so.0", "libClp.so.1", "libClpSolver.so.1", "libCoinUtils.so.2", "libOsi.so.0", "libOsiCbc.so.2", "libOsiClp.so.1", "libabsl_base-d77f85c8.so.2508.0.0", "libabsl_base.so.2508.0.0", "libabsl_city.so.2508.0.0", "libabsl_civil_time.so.2508.0.0", "libabsl_cord.so.2508.0.0", "libabsl_cord_internal.so.2508.0.0", "libabsl_cordz_functions.so.2508.0.0", "libabsl_cordz_handle.so.2508.0.0", "libabsl_cordz_info.so.2508.0.0", "libabsl_crc32c.so.2508.0.0", "libabsl_crc_cord_state.so.2508.0.0", "libabsl_crc_cpu_detect.so.2508.0.0", "libabsl_crc_internal.so.2508.0.0", "libabsl_debugging_internal.so.2508.0.0", "libabsl_decode_rust_punycode.so.2508.0.0", "libabsl_demangle_internal.so.2508.0.0", "libabsl_demangle_rust.so.2508.0.0", "libabsl_die_if_null.so.2508.0.0", "libabsl_examine_stack.so.2508.0.0", "libabsl_exponential_biased.so.2508.0.0", "libabsl_flags_commandlineflag.so.2508.0.0", "libabsl_flags_commandlineflag_internal.so.2508.0.0", "libabsl_flags_config.so.2508.0.0", "libabsl_flags_internal.so.2508.0.0", "libabsl_flags_marshalling.so.2508.0.0", "libabsl_flags_parse.so.2508.0.0", "libabsl_flags_private_handle_accessor.so.2508.0.0", "libabsl_flags_program_name.so.2508.0.0", "libabsl_flags_reflection.so.2508.0.0", "libabsl_flags_usage.so.2508.0.0", "libabsl_flags_usage_internal.so.2508.0.0", "libabsl_graphcycles_internal.so.2508.0.0", "libabsl_hash.so.2508.0.0", "libabsl_hashtablez_sampler.so.2508.0.0", "libabsl_int128-26416f56.so.2508.0.0", "libabsl_int128.so.2508.0.0", "libabsl_kernel_timeout_internal.so.2508.0.0", "libabsl_leak_check.so.2508.0.0", "libabsl_log_entry.so.2508.0.0", "libabsl_log_flags.so.2508.0.0", "libabsl_log_globals.so.2508.0.0", "libabsl_log_initialize.so.2508.0.0", "libabsl_log_internal_check_op.so.2508.0.0", "libabsl_log_internal_conditions.so.2508.0.0", "libabsl_log_internal_fnmatch.so.2508.0.0", "libabsl_log_internal_format.so.2508.0.0", "libabsl_log_internal_globals.so.2508.0.0", "libabsl_log_internal_log_sink_set.so.2508.0.0", "libabsl_log_internal_message.so.2508.0.0", "libabsl_log_internal_nullguard.so.2508.0.0", "libabsl_log_internal_proto.so.2508.0.0", "libabsl_log_internal_structured_proto.so.2508.0.0", "libabsl_log_severity-7f1a233c.so.2508.0.0", "libabsl_log_severity.so.2508.0.0", "libabsl_log_sink.so.2508.0.0", "libabsl_malloc_internal.so.2508.0.0", "libabsl_random_distributions.so.2508.0.0", "libabsl_random_internal_entropy_pool.so.2508.0.0", "libabsl_random_internal_platform.so.2508.0.0", "libabsl_random_internal_randen.so.2508.0.0", "libabsl_random_internal_randen_hwaes.so.2508.0.0", "libabsl_random_internal_randen_hwaes_impl.so.2508.0.0", "libabsl_random_internal_randen_slow.so.2508.0.0", "libabsl_random_internal_seed_material.so.2508.0.0", "libabsl_random_seed_gen_exception.so.2508.0.0", "libabsl_random_seed_sequences.so.2508.0.0", "libabsl_raw_hash_set.so.2508.0.0", "libabsl_raw_logging_internal-7d65179c.so.2508.0.0", "libabsl_raw_logging_internal.so.2508.0.0", "libabsl_spinlock_wait-56d4a2c9.so.2508.0.0", "libabsl_spinlock_wait.so.2508.0.0", "libabsl_stacktrace.so.2508.0.0", "libabsl_status.so.2508.0.0", "libabsl_statusor.so.2508.0.0", "libabsl_str_format_internal.so.2508.0.0", "libabsl_strerror.so.2508.0.0", "libabsl_string_view-6e5bb04d.so.2508.0.0", "libabsl_string_view.so.2508.0.0", "libabsl_strings-8527cde2.so.2508.0.0", "libabsl_strings.so.2508.0.0", "libabsl_strings_internal-37f21a89.so.2508.0.0", "libabsl_strings_internal.so.2508.0.0", "libabsl_symbolize.so.2508.0.0", "libabsl_synchronization.so.2508.0.0", "libabsl_throw_delegate-7938bcdc.so.2508.0.0", "libabsl_throw_delegate.so.2508.0.0", "libabsl_time.so.2508.0.0", "libabsl_time_zone.so.2508.0.0", "libabsl_tracing_internal.so.2508.0.0", "libabsl_utf8_for_code_point.so.2508.0.0", "libabsl_vlog_config_internal.so.2508.0.0", "libbz2.so.1", "libhighs.so.1", "libortools.so.9", "libprotobuf.so.33.1.0", "libre2.so.11", "libscip.so.10.0", "libutf8_validity.so.33.1.0", "libz.so.1"], "so_files": 126}
+{"project": "protobuf3-to-dict", "version": "0.1.5", "wheel": null}
+{"project": "google-cloud-trace", "version": "1.21.0", "wheel": null}
+{"project": "azure-keyvault-certificates", "version": "4.12.0", "wheel": null}
+{"project": "korean-lunar-calendar", "version": "0.4.0", "wheel": null}
+{"project": "slicer", "version": "0.0.8", "wheel": null}
+{"project": "whenever", "version": "0.11.1", "wheel": "whenever-0.11.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "restrictedpython", "version": "9.0", "wheel": null}
+{"project": "prefect", "version": "3.9.9", "wheel": null}
+{"project": "python-daemon", "version": "3.1.2", "wheel": null}
+{"project": "ag-ui-protocol", "version": "1.0.1", "wheel": null}
+{"project": "json-rpc", "version": "1.15.3", "wheel": null}
+{"project": "flask-wtf", "version": "1.3.0", "wheel": null}
+{"project": "azure-mgmt-storage", "version": "25.3.0", "wheel": null}
+{"project": "python-socks", "version": "3.2.2", "wheel": null}
+{"project": "google-ai-generativelanguage", "version": "0.12.1", "wheel": null}
+{"project": "statsd", "version": "4.0.1", "wheel": null}
+{"project": "partial-json-parser", "version": "0.2.1.1.post7", "wheel": null}
+{"project": "browser-harness", "version": "0.1.16", "wheel": null}
+{"project": "fetch-use", "version": "0.4.0", "wheel": null}
+{"project": "atpublic", "version": "9.0.0", "wheel": null}
+{"project": "pyinstrument", "version": "5.1.4", "wheel": "pyinstrument-5.1.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "bottleneck", "version": "1.6.1", "wheel": "bottleneck-1.6.1-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 4}
+{"project": "kaleido", "version": "1.5.2", "wheel": null}
+{"project": "google-cloud-iam", "version": "2.27.0", "wheel": null}
+{"project": "pint", "version": "0.26.2", "wheel": null}
+{"project": "pytest-base-url", "version": "2.1.0", "wheel": null}
+{"project": "pickleshare", "version": "0.7.5", "wheel": null}
+{"project": "opentelemetry-exporter-gcp-trace", "version": "1.15.0", "wheel": null}
+{"project": "msgraph-core", "version": "1.5.2", "wheel": null}
+{"project": "connectrpc", "version": "0.14.0", "wheel": null}
+{"project": "django-environ", "version": "0.14.0", "wheel": null}
+{"project": "flower", "version": "2.2.0", "wheel": null}
+{"project": "pytest-sugar", "version": "1.1.1", "wheel": null}
+{"project": "ansible", "version": "15.1.0", "wheel": null}
+{"project": "jaydebeapi", "version": "1.2.3", "wheel": null}
+{"project": "types-croniter", "version": "8.0.1.20261229", "wheel": null}
+{"project": "microsoft-kiota-serialization-multipart", "version": "1.19.1", "wheel": null}
+{"project": "microsoft-kiota-serialization-form", "version": "1.19.1", "wheel": null}
+{"project": "types-html5lib", "version": "1.1.11.20261226", "wheel": null}
+{"project": "z3-solver", "version": "5.5.0.0", "wheel": "z3_solver-5.5.0.0-py3-none-manylinux_2_27_x86_64.whl", "bundled": [], "so_files": 2}
+{"project": "arro3-core", "version": "0.9.1", "wheel": "arro3_core-0.9.1-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "google-cloud-dlp", "version": "3.40.0", "wheel": null}
+{"project": "azure-eventhub", "version": "5.15.1", "wheel": null}
+{"project": "plumbum", "version": "2.0.2", "wheel": null}
+{"project": "flexparser", "version": "0.4", "wheel": null}
+{"project": "pytest-json-report", "version": "1.5.0", "wheel": null}
+{"project": "flexcache", "version": "0.3", "wheel": null}
+{"project": "pefile", "version": "2024.8.26", "wheel": null}
+{"project": "pamqp", "version": "6.0.0", "wheel": null}
+{"project": "azure-monitor-query", "version": "2.0.0", "wheel": null}
+{"project": "dbt-core-experimental-parser", "version": "2.0.15", "wheel": null}
+{"project": "tree-sitter-rust", "version": "0.24.2", "wheel": "tree_sitter_rust-0.24.2-cp39-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "fastembed", "version": "0.10.0", "wheel": null}
+{"project": "dotenv", "version": "0.9.9", "wheel": null}
+{"project": "pytzdata", "version": "2020.1", "wheel": null}
+{"project": "pgpy", "version": "0.6.0", "wheel": null}
+{"project": "aliyun-trace", "version": "1.0.3", "wheel": null}
+{"project": "aliyun-semantic-conventions", "version": "1.2.0", "wheel": null}
+{"project": "types-psycopg2", "version": "2.9.21.20261226", "wheel": null}
+{"project": "nemo-relay", "version": "1.0.1", "wheel": "nemo_relay-1.0.1-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "priority", "version": "2.0.0", "wheel": null}
+{"project": "py-rust-stemmers", "version": "0.1.8", "wheel": "py_rust_stemmers-0.1.8-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "azure-datalake-store", "version": "1.0.1", "wheel": null}
+{"project": "types-boto3-s3", "version": "1.44.6", "wheel": null}
+{"project": "types-psutil", "version": "7.2.2.20261223", "wheel": null}
+{"project": "striprtf", "version": "0.0.35", "wheel": null}
+{"project": "jsii", "version": "1.145.0", "wheel": null}
+{"project": "backcall", "version": "0.2.0", "wheel": null}
+{"project": "pyzipper", "version": "0.4.0", "wheel": null}
+{"project": "constructs", "version": "10.8.1", "wheel": null}
+{"project": "libclang", "version": "18.1.1", "wheel": "libclang-18.1.1-py2.py3-none-manylinux2010_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "auth0-python", "version": "6.12.1", "wheel": null}
+{"project": "standardwebhooks", "version": "1.4.2", "wheel": null}
+{"project": "markdown2", "version": "2.5.6", "wheel": null}
+{"project": "tree-sitter-java", "version": "0.23.5", "wheel": "tree_sitter_java-0.23.5-cp39-abi3-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "astor", "version": "0.8.1", "wheel": null}
+{"project": "aws-msk-iam-sasl-signer-python", "version": "1.0.2", "wheel": null}
+{"project": "dagster-graphql", "version": "1.13.35", "wheel": null}
+{"project": "mando", "version": "0.8.2", "wheel": null}
+{"project": "elementpath", "version": "5.1.4", "wheel": null}
+{"project": "radon", "version": "6.0.1", "wheel": null}
+{"project": "pypng", "version": "0.20220715.0", "wheel": null}
+{"project": "dash", "version": "4.5.2", "wheel": null}
+{"project": "word2number", "version": "1.1", "wheel": null}
+{"project": "openai-harmony", "version": "0.0.8", "wheel": "openai_harmony-0.0.8-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "nvidia-cufile-cu12", "version": "1.14.1.1", "wheel": "nvidia_cufile_cu12-1.14.1.1-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 2}
+{"project": "djangorestframework-simplejwt", "version": "5.5.1", "wheel": null}
+{"project": "publication", "version": "0.0.3", "wheel": null}
+{"project": "astunparse", "version": "1.6.3", "wheel": null}
+{"project": "braintrust", "version": "0.59.0", "wheel": null}
+{"project": "aws-sam-translator", "version": "1.118.0", "wheel": null}
+{"project": "cssutils", "version": "2.15.0", "wheel": null}
+{"project": "smbprotocol", "version": "1.18.0", "wheel": null}
+{"project": "marshmallow-enum", "version": "1.5.1", "wheel": null}
+{"project": "tree-sitter-go", "version": "0.25.0", "wheel": "tree_sitter_go-0.25.0-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "eth-hash", "version": "0.8.0", "wheel": null}
+{"project": "supervisor", "version": "4.3.0", "wheel": null}
+{"project": "cookiecutter", "version": "2.7.1", "wheel": null}
+{"project": "livekit", "version": "1.4.0", "wheel": "livekit-1.4.0-py3-none-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "autopep8", "version": "2.4.0", "wheel": null}
+{"project": "parsimonious", "version": "0.11.0", "wheel": null}
+{"project": "atlassian-python-api", "version": "5.0.10", "wheel": null}
+{"project": "eth-utils", "version": "6.0.0", "wheel": null}
+{"project": "numcodecs", "version": "0.18.0", "wheel": "numcodecs-0.18.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 8}
+{"project": "djangorestframework-stubs", "version": "3.18.2", "wheel": null}
+{"project": "hypercorn", "version": "0.18.0", "wheel": null}
+{"project": "click-default-group", "version": "1.2.4", "wheel": null}
+{"project": "google-cloud-translate", "version": "3.29.0", "wheel": null}
+{"project": "browser-use", "version": "1.0.12", "wheel": null}
+{"project": "chromadb", "version": "1.5.9", "wheel": "chromadb-1.5.9-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pywin32-ctypes", "version": "0.2.3", "wheel": null}
+{"project": "w3lib", "version": "2.6.0", "wheel": null}
+{"project": "eth-typing", "version": "6.0.0", "wheel": null}
+{"project": "google-generativeai", "version": "0.8.6", "wheel": null}
+{"project": "fabric", "version": "3.2.3", "wheel": null}
+{"project": "daytona-api-client", "version": "0.244.0", "wheel": null}
+{"project": "pytest-testmon", "version": "2.4.2", "wheel": null}
+{"project": "daytona-api-client-async", "version": "0.244.0", "wheel": null}
+{"project": "python-stdnum", "version": "2.2", "wheel": null}
+{"project": "tree-sitter-c-sharp", "version": "0.25.1", "wheel": "tree_sitter_c_sharp-0.25.1-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "parse-type", "version": "0.6.6", "wheel": null}
+{"project": "google-cloud-texttospeech", "version": "2.38.0", "wheel": null}
+{"project": "waitress", "version": "3.0.2", "wheel": null}
+{"project": "bazel-runfiles", "version": "2.5.2", "wheel": null}
+{"project": "xmlschema", "version": "4.3.2", "wheel": null}
+{"project": "daytona-toolbox-api-client", "version": "0.244.0", "wheel": null}
+{"project": "daytona-toolbox-api-client-async", "version": "0.244.0", "wheel": null}
+{"project": "scp", "version": "0.16.2", "wheel": null}
+{"project": "configparser", "version": "7.3.0", "wheel": null}
+{"project": "azure-ai-projects", "version": "2.12.1", "wheel": null}
+{"project": "dagster-webserver", "version": "1.13.35", "wheel": null}
+{"project": "types-aiofiles", "version": "25.1.0.20261220", "wheel": null}
+{"project": "pyopengl", "version": "4.0.0", "wheel": null}
+{"project": "apache-tvm-ffi", "version": "0.1.16", "wheel": "apache_tvm_ffi-0.1.16-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 3}
+{"project": "opentelemetry-instrumentation-kafka-python", "version": "0.67b2", "wheel": null}
+{"project": "types-markdown", "version": "3.11.5.20261229", "wheel": null}
+{"project": "pyluach", "version": "2.3.0", "wheel": null}
+{"project": "pkgutil-resolve-name", "version": "1.3.10", "wheel": null}
+{"project": "latex2mathml", "version": "3.81.1", "wheel": null}
+{"project": "django-celery-beat", "version": "2.9.0", "wheel": null}
+{"project": "nats-py", "version": "2.17.0", "wheel": null}
+{"project": "requests-ntlm", "version": "1.3.0", "wheel": null}
+{"project": "autobahn", "version": "26.12.1", "wheel": "autobahn-26.12.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 2}
+{"project": "multitasking", "version": "0.0.13", "wheel": null}
+{"project": "mypy-protobuf", "version": "5.1.0", "wheel": null}
+{"project": "aiormq", "version": "7.2.8", "wheel": null}
+{"project": "aio-pika", "version": "10.2.8", "wheel": null}
+{"project": "highspy", "version": "1.16.1", "wheel": "highspy-1.16.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "rasterio", "version": "1.5.2", "wheel": "rasterio-1.5.2-cp312-cp312-manylinux_2_28_x86_64.whl", "bundled": ["libLerc-17aa7e54.so.4", "libaec-20f18167.so.0.1.7", "libblosc-2bdcfb88.so.1.21.6", "libcrypto-3e935f69.so.3", "libcurl-1b090cdb.so.4.8.0", "libdeflate-61867c2b.so.0", "libgdal-61394b7a.so.38.3.12.2", "libgeos-3ec8fbdb.so.3.14.1", "libgeos_c-0be36666.so.1.20.5", "libgif-27d51287.so.7.2.0", "libhdf5-307ef779.so.320.2.0", "libhdf5_hl-1f0804b7.so.320.0.3", "libjpeg-845ffad7.so.8.3.2", "libjson-c-11896cf8.so.5.4.0", "liblzma-0493143e.so.5.8.3", "libnetcdf-120a7e99.so.22", "libnghttp2-3f1aa529.so.14.29.4", "libopenjp2-41d0985a.so.2.5.4", "libpcre2-8-f7de90d5.so.0.15.0", "libpng16-7033bb8d.so.16.58.0", "libproj-00dfde79.so.25.9.8.1", "libsharpyuv-83be2868.so.0.1.2", "libsqlite3-92e655b6.so.3.53.1", "libssl-2559e99e.so.3", "libsz-9fbed1a9.so.2.0.1", "libtiff-cb5bec6f.so.6.2.0", "libwebp-4aaa3d40.so.7.2.0", "libzstd-9a32f660.so.1.5.7"], "so_files": 43}
+{"project": "python3-saml", "version": "1.16.0", "wheel": null}
+{"project": "catboost", "version": "1.2.10", "wheel": "catboost-1.2.10-cp312-cp312-manylinux2014_x86_64.whl", "bundled": [], "so_files": 2}
+{"project": "funcy", "version": "2.1", "wheel": null}
+{"project": "poethepoet", "version": "0.49.0", "wheel": null}
+{"project": "mangum", "version": "0.22.0", "wheel": null}
+{"project": "grpcio-reflection", "version": "1.86.1", "wheel": null}
+{"project": "jsondiff", "version": "2.2.1", "wheel": null}
+{"project": "pebble", "version": "5.2.3", "wheel": null}
+{"project": "pynndescent", "version": "0.8.2", "wheel": null}
+{"project": "umap-learn", "version": "0.6.1", "wheel": null}
+{"project": "ddgs", "version": "9.16.3", "wheel": null}
+{"project": "sqlalchemy-bigquery", "version": "1.19.0", "wheel": null}
+{"project": "sqlite-vec", "version": "0.1.9", "wheel": "sqlite_vec-0.1.9-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux1_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "xyzservices", "version": "2026.9.1", "wheel": null}
+{"project": "rustworkx", "version": "0.18.1", "wheel": "rustworkx-0.18.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "deepmerge", "version": "4.0.1", "wheel": null}
+{"project": "jinja2-humanize-extension", "version": "0.4.1", "wheel": null}
+{"project": "python-oxmsg", "version": "0.0.2", "wheel": null}
+{"project": "pep517", "version": "0.13.1", "wheel": null}
+{"project": "aiocache", "version": "0.12.3", "wheel": null}
+{"project": "asteval", "version": "1.0.10", "wheel": null}
+{"project": "aws-cdk-lib", "version": "2.280.0", "wheel": null}
+{"project": "affine", "version": "3.0.1", "wheel": null}
+{"project": "mkdocstrings", "version": "1.0.8", "wheel": null}
+{"project": "txaio", "version": "26.12.1", "wheel": null}
+{"project": "mkdocs-autorefs", "version": "1.4.5", "wheel": null}
+{"project": "daytona", "version": "2.22.0", "wheel": null}
+{"project": "circuitbreaker", "version": "2.3.0", "wheel": null}
+{"project": "bedrock-agentcore", "version": "1.30.0", "wheel": null}
+{"project": "mkdocstrings-python", "version": "2.0.12", "wheel": null}
+{"project": "flask-limiter", "version": "4.1.1", "wheel": null}
+{"project": "eth-abi", "version": "6.0.0", "wheel": null}
+{"project": "codespell", "version": "2.4.3", "wheel": null}
+{"project": "mixpanel", "version": "5.6.0", "wheel": null}
+{"project": "audioread", "version": "3.1.0", "wheel": null}
+{"project": "rapidocr", "version": "3.10.1", "wheel": null}
+{"project": "types-webencodings", "version": "0.6.0.20261223", "wheel": null}
+{"project": "jq", "version": "1.13.0", "wheel": "jq-1.13.0-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pyahocorasick", "version": "2.3.1", "wheel": "pyahocorasick-2.3.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "python-decouple", "version": "3.8", "wheel": null}
+{"project": "allure-python-commons", "version": "2.17.0", "wheel": null}
+{"project": "python-telegram-bot", "version": "22.8", "wheel": null}
+{"project": "hexbytes", "version": "2.0.0", "wheel": null}
+{"project": "msgraph-sdk", "version": "1.68.0", "wheel": null}
+{"project": "django-ipware", "version": "9.0.1", "wheel": null}
+{"project": "google-cloud-language", "version": "2.22.0", "wheel": null}
+{"project": "rlp", "version": "5.0.0", "wheel": null}
+{"project": "aniso8601", "version": "10.0.1", "wheel": null}
+{"project": "imagehash", "version": "5.0.3", "wheel": null}
+{"project": "aws-cdk-cloud-assembly-schema", "version": "56.3.0", "wheel": null}
+{"project": "channels", "version": "4.3.2", "wheel": null}
+{"project": "fake-useragent", "version": "2.2.0", "wheel": null}
+{"project": "rdkit", "version": "2026.9.3", "wheel": "rdkit-2026.9.3-cp312-cp312-manylinux_2_28_x86_64.whl", "bundled": ["libRDKitAbbreviations-0e788053.so.1", "libRDKitAlignment-144b43a2.so.1", "libRDKitAvalonLib-472c55a4.so.1", "libRDKitCIPLabeler-91016193.so.1", "libRDKitCatalogs-ffa69fea.so.1", "libRDKitChemDraw-d9a627fa.so.1", "libRDKitChemReactions-92cf9a0d.so.1", "libRDKitChemTransforms-f58261b2.so.1", "libRDKitChemicalFeatures-a01a1a2f.so.1", "libRDKitDataStructs-42a2d957.so.1", "libRDKitDepictor-ed30884a.so.1", "libRDKitDeprotect-0f96e390.so.1", "libRDKitDescriptors-8fcd5c72.so.1", "libRDKitDetermineBonds-4dd585ab.so.1", "libRDKitDistGeomHelpers-07be8448.so.1", "libRDKitDistGeometry-12e8207c.so.1", "libRDKitEHTLib-f3dff9ac.so.1", "libRDKitEigenSolvers-ec919013.so.1", "libRDKitEnumerateStereoisomers-565aa5e3.so.1", "libRDKitFMCS-e6241666.so.1", "libRDKitFileParsers-2824ec91.so.1", "libRDKitFilterCatalog-b8134a99.so.1", "libRDKitFingerprints-d5df0b3d.so.1", "libRDKitForceField-28e73168.so.1", "libRDKitForceFieldHelpers-a6460a5a.so.1", "libRDKitFragCatalog-3a793d19.so.1", "libRDKitFreeSASALib-6181411c.so.1", "libRDKitGaussianShape-467dd76f.so.1", "libRDKitGeneralizedSubstruct-6be29a3f.so.1", "libRDKitGenericGroups-b3e8c037.so.1", "libRDKitGraphMol-ab7ed763.so.1", "libRDKitInchi-8c4b694f.so.1", "libRDKitInfoTheory-9cfd1046.so.1", "libRDKitMMPA-bf742b56.so.1", "libRDKitMarvinParser-133bd57a.so.1", "libRDKitMolAlign-146084ed.so.1", "libRDKitMolCatalog-34c18a45.so.1", "libRDKitMolChemicalFeatures-4f4aa682.so.1", "libRDKitMolDraw2D-2fb0dce9.so.1", "libRDKitMolEnumerator-b95f32ec.so.1", "libRDKitMolHash-109bbe88.so.1", "libRDKitMolInteractionFields-e05ff967.so.1", "libRDKitMolInterchange-f8c8beb0.so.1", "libRDKitMolProcessing-15a0a137.so.1", "libRDKitMolStandardize-23749563.so.1", "libRDKitMolTransforms-40cb53f0.so.1", "libRDKitO3AAlign-d73d455c.so.1", "libRDKitOptimizer-b5ff1387.so.1", "libRDKitPartialCharges-85935bb1.so.1", "libRDKitPubChemShape-ae62e32c.so.1", "libRDKitRDBoost-366720ab.so.1", "libRDKitRDChemDrawLib-b35708c2.so.1", "libRDKitRDChemDrawReactionLib-7be37610.so.1", "libRDKitRDGeneral-f3b8519e.so.1", "libRDKitRDGeometryLib-f1b4130b.so.1", "libRDKitRDInchiLib-b2ab567d.so.1", "libRDKitRDStreams-9f7022d9.so.1", "libRDKitRGroupDecomposition-1d3ef46c.so.1", "libRDKitRascalMCES-9cbf00f1.so.1", "libRDKitReducedGraphs-e12e096b.so.1", "libRDKitRingDecomposerLib-3a66c1bf.so.1", "libRDKitSLNParse-587e6533.so.1", "libRDKitScaffoldNetwork-4fd553cd.so.1", "libRDKitShapeHelpers-296e4ef8.so.1", "libRDKitSimDivPickers-02b97f36.so.1", "libRDKitSmilesParse-0912577c.so.1", "libRDKitSubgraphs-546cd253.so.1", "libRDKitSubstructLibrary-480507b9.so.1", "libRDKitSubstructMatch-a0b12829.so.1", "libRDKitSynthonSpaceSearch-dea95865.so.1", "libRDKitTautomerQuery-84ace3d9.so.1", "libRDKitTrajectory-905f737a.so.1", "libRDKitavalon_clib-ae945d19.so.1", "libRDKitcoordgen-02396492.so.1", "libRDKitfreesasa_clib-6831924c.so.1", "libRDKitga-11ca8bd4.so.1", "libRDKithc-382cc1c1.so.1", "libRDKitmaeparser-f6546b27.so.1", "libRDKitpubchem_align3d-34a2fb41.so.1", "libboost_iostreams-81076d2d.so.1.85.0", "libboost_numpy312-67106888.so.1.85.0", "libboost_python312-ed6a74e7.so.1.85.0", "libboost_random-3da82ab7.so.1.85.0", "libboost_regex-698c79a6.so.1.85.0", "libboost_serialization-bb58c08f.so.1.85.0", "libboost_wserialization-f1b355ed.so.1.85.0"], "so_files": 149}
+{"project": "publicsuffixlist", "version": "1.1.2.20261224", "wheel": null}
+{"project": "marko", "version": "2.2.6", "wheel": null}
+{"project": "django-allauth", "version": "65.23.4", "wheel": null}
+{"project": "aws-cdk-asset-node-proxy-agent-v6", "version": "2.1.3", "wheel": null}
+{"project": "dagster-postgres", "version": "0.29.35", "wheel": null}
+{"project": "url-normalize", "version": "4.1.0", "wheel": null}
+{"project": "lance-namespace-urllib3-client", "version": "0.13.0", "wheel": null}
+{"project": "sqlalchemy-spanner", "version": "1.21.1", "wheel": null}
+{"project": "zstd", "version": "1.5.7.2", "wheel": "zstd-1.5.7.2-cp312-cp312-manylinux_2_14_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "lance-namespace", "version": "0.13.0", "wheel": null}
+{"project": "yt-dlp-ejs", "version": "0.9.0", "wheel": null}
+{"project": "strawberry-graphql", "version": "0.350.0", "wheel": null}
+{"project": "tokenize-rt", "version": "6.2.0", "wheel": null}
+{"project": "django-phonenumber-field", "version": "9.1.0", "wheel": null}
+{"project": "starkbank-ecdsa", "version": "3.0.1", "wheel": null}
+{"project": "userpath", "version": "1.9.2", "wheel": null}
+{"project": "cachelib", "version": "0.17.2", "wheel": null}
+{"project": "editorconfig", "version": "0.17.1", "wheel": null}
+{"project": "pprintpp", "version": "0.4.0", "wheel": null}
+{"project": "anytree", "version": "2.13.0", "wheel": null}
+{"project": "google-cloud-videointelligence", "version": "2.21.0", "wheel": null}
+{"project": "langchain-mcp-adapters", "version": "0.3.2", "wheel": null}
+{"project": "enum-compat", "version": "0.0.3", "wheel": null}
+{"project": "exa-py", "version": "2.31.0", "wheel": null}
+{"project": "screeninfo", "version": "0.9.0", "wheel": null}
+{"project": "crc32c", "version": "2.9.post0", "wheel": "crc32c-2.9.post0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "types-defusedxml", "version": "0.7.0.20261226", "wheel": null}
+{"project": "types-tqdm", "version": "4.70.0.20261227", "wheel": null}
+{"project": "python-ipware", "version": "5.0.1", "wheel": null}
+{"project": "selectolax", "version": "1.0.2", "wheel": "selectolax-1.0.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "ciso8601", "version": "2.4.1", "wheel": "ciso8601-2.4.1-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "google-cloud-dataplex", "version": "2.22.0", "wheel": null}
+{"project": "nanoid", "version": "2.0.0", "wheel": null}
+{"project": "firecrawl-py", "version": "4.63.0", "wheel": null}
+{"project": "pyfiglet", "version": "1.0.4", "wheel": null}
+{"project": "tree-sitter-cpp", "version": "0.23.4", "wheel": "tree_sitter_cpp-0.23.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pyzstd", "version": "0.20.1", "wheel": null}
+{"project": "zxing-cpp", "version": "3.2.3", "wheel": "zxing_cpp-3.2.3-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pydantic-ai", "version": "2.85.0", "wheel": null}
+{"project": "azure-kusto-data", "version": "7.0.0", "wheel": null}
+{"project": "jinxed", "version": "2.1.1", "wheel": null}
+{"project": "python3-openid", "version": "3.2.0", "wheel": null}
+{"project": "exchange-calendars", "version": "4.13.4", "wheel": null}
+{"project": "presidio-analyzer", "version": "2.2.366", "wheel": null}
+{"project": "databricks-cli", "version": "0.18.0", "wheel": null}
+{"project": "unicodecsv", "version": "0.14.1", "wheel": null}
+{"project": "numpy-financial", "version": "1.1.0", "wheel": "numpy_financial-1.1.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "django-oauth-toolkit", "version": "3.4.2", "wheel": null}
+{"project": "tavily-python", "version": "0.8.5", "wheel": null}
+{"project": "zarr", "version": "3.5.0", "wheel": null}
+{"project": "sh", "version": "2.4.0", "wheel": null}
+{"project": "dbt-snowflake", "version": "1.12.6", "wheel": null}
+{"project": "osqp", "version": "1.1.3", "wheel": "osqp-1.1.3-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "disposable-email-domains", "version": "0.0.308", "wheel": null}
+{"project": "openai-whisper", "version": "20250625", "wheel": null}
+{"project": "timezonefinder", "version": "9.3.0", "wheel": "timezonefinder-9.3.0-cp312-abi3-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "jsbeautifier", "version": "2.0.3", "wheel": null}
+{"project": "dlt", "version": "1.34.0", "wheel": null}
+{"project": "optree", "version": "0.20.0", "wheel": "optree-0.20.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "fastapi-sso", "version": "0.23.1", "wheel": null}
+{"project": "azure-mgmt-authorization", "version": "4.0.0", "wheel": null}
+{"project": "dspy", "version": "3.5.1", "wheel": null}
+{"project": "latex2sympy2-extended", "version": "1.11.0", "wheel": null}
+{"project": "pulp", "version": "4.4.0", "wheel": "pulp-4.4.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pipenv", "version": "2026.19.0", "wheel": null}
+{"project": "eth-keys", "version": "0.8.0", "wheel": null}
+{"project": "choreographer", "version": "1.4.0", "wheel": null}
+{"project": "azure-keyvault", "version": "4.2.0", "wheel": null}
+{"project": "docling-core", "version": "2.110.0", "wheel": null}
+{"project": "opentelemetry-sdk-extension-aws", "version": "2.1.0", "wheel": null}
+{"project": "asyncio", "version": "4.0.0", "wheel": null}
+{"project": "tree-sitter-yaml", "version": "0.7.2", "wheel": "tree_sitter_yaml-0.7.2-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "diffusers", "version": "0.44.0", "wheel": null}
+{"project": "discord-py", "version": "2.7.1", "wheel": null}
+{"project": "diff-match-patch", "version": "20241021", "wheel": null}
+{"project": "arabic-reshaper", "version": "3.1.0", "wheel": null}
+{"project": "subprocess-tee", "version": "0.4.2", "wheel": null}
+{"project": "eth-account", "version": "0.14.0", "wheel": null}
+{"project": "types-tabulate", "version": "0.10.0.20261223", "wheel": null}
+{"project": "allure-pytest", "version": "2.17.0", "wheel": null}
+{"project": "math-verify", "version": "0.9.0", "wheel": null}
+{"project": "vtk", "version": "9.7.3", "wheel": "vtk-9.7.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 376}
+{"project": "azure-mgmt-network", "version": "34.0.0", "wheel": null}
+{"project": "mypy-boto3-ssm", "version": "1.45.0", "wheel": null}
+{"project": "opentelemetry-instrumentation-starlette", "version": "0.67b2", "wheel": null}
+{"project": "eth-rlp", "version": "3.0.0", "wheel": null}
+{"project": "schedule", "version": "1.2.2", "wheel": null}
+{"project": "ansible-compat", "version": "26.11.1", "wheel": null}
+{"project": "glfw", "version": "2.11.1", "wheel": "glfw-2.11.1-py2.py3-none-manylinux2014_x86_64.whl", "bundled": [], "so_files": 2}
+{"project": "arq", "version": "0.28.0", "wheel": null}
+{"project": "gradio-client", "version": "2.7.2", "wheel": null}
+{"project": "opentelemetry-instrumentation-pymongo", "version": "0.67b2", "wheel": null}
+{"project": "dataclasses", "version": "0.8", "wheel": null}
+{"project": "opentelemetry-instrumentation-asyncio", "version": "0.67b2", "wheel": null}
+{"project": "types-aioboto3", "version": "15.5.0", "wheel": null}
+{"project": "apache-airflow-providers-common-compat", "version": "1.24.0", "wheel": null}
+{"project": "mujoco", "version": "4.2.0", "wheel": null}
+{"project": "docker-pycreds", "version": "0.4.0", "wheel": null}
+{"project": "eth-keyfile", "version": "0.10.0", "wheel": null}
+{"project": "protego", "version": "0.7.0", "wheel": null}
+{"project": "mypy-boto3-glue", "version": "1.45.1", "wheel": null}
+{"project": "avro-python3", "version": "1.10.2", "wheel": null}
+{"project": "ckzg", "version": "2.1.8", "wheel": "ckzg-2.1.8-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "asynctest", "version": "0.13.0", "wheel": null}
+{"project": "sphinx-rtd-theme", "version": "3.1.1", "wheel": null}
+{"project": "google-cloud-build", "version": "3.44.0", "wheel": null}
+{"project": "valkey", "version": "6.2.0", "wheel": null}
+{"project": "tree-sitter-language-pack", "version": "2.3.0", "wheel": "tree_sitter_language_pack-2.3.0-cp311-abi3-manylinux_2_34_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "databricks-labs-dqx", "version": "0.17.2", "wheel": null}
+{"project": "construct", "version": "2.10.70", "wheel": null}
+{"project": "myst-parser", "version": "5.2.1", "wheel": null}
+{"project": "cross-web", "version": "0.9.0", "wheel": null}
+{"project": "apted", "version": "1.1.0", "wheel": null}
+{"project": "gradio", "version": "6.34.0", "wheel": null}
+{"project": "phonenumberslite", "version": "9.0.46", "wheel": null}
+{"project": "odfpy", "version": "1.4.1", "wheel": null}
+{"project": "turbopuffer", "version": "3.5.1", "wheel": null}
+{"project": "codeowners", "version": "0.9.0", "wheel": null}
+{"project": "voluptuous", "version": "0.16.0", "wheel": null}
+{"project": "jieba", "version": "0.42.1", "wheel": null}
+{"project": "xgrammar", "version": "0.2.9", "wheel": "xgrammar-0.2.9-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "zss", "version": "1.2.0", "wheel": null}
+{"project": "pydicom", "version": "3.0.2", "wheel": null}
+{"project": "wadler-lindig", "version": "0.1.8", "wheel": null}
+{"project": "lancedb", "version": "0.42.1", "wheel": "lancedb-0.42.1-cp311-abi3-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "python-crfsuite", "version": "0.9.12", "wheel": "python_crfsuite-0.9.12-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "logfire-sdk", "version": "6.3.0", "wheel": null}
+{"project": "kaitaistruct", "version": "0.11", "wheel": null}
+{"project": "webdriver-manager", "version": "4.1.2", "wheel": null}
+{"project": "spdx-tools", "version": "0.8.5", "wheel": null}
+{"project": "addict", "version": "2.4.0", "wheel": null}
+{"project": "functions-framework", "version": "3.10.3", "wheel": null}
+{"project": "torchaudio", "version": "2.11.1", "wheel": "torchaudio-2.11.1-py3-none-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 3}
+{"project": "azure-appconfiguration", "version": "1.10.1", "wheel": null}
+{"project": "tach", "version": "0.35.3", "wheel": "tach-0.35.3-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "svglib", "version": "2.6.0", "wheel": null}
+{"project": "oldest-supported-numpy", "version": "2023.12.21", "wheel": null}
+{"project": "channels-redis", "version": "4.3.0", "wheel": null}
+{"project": "pastel", "version": "0.2.1", "wheel": null}
+{"project": "flask-babel", "version": "5.1.0", "wheel": null}
+{"project": "python-box", "version": "8.3.0", "wheel": "python_box-8.3.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 9}
+{"project": "pyhanko", "version": "0.38.2", "wheel": null}
+{"project": "schemathesis", "version": "4.36.5", "wheel": null}
+{"project": "hypothesis-graphql", "version": "0.13.7", "wheel": null}
+{"project": "sphinxcontrib-jquery", "version": "4.1", "wheel": null}
+{"project": "blobfile", "version": "4.0.0", "wheel": null}
+{"project": "jaxtyping", "version": "0.3.11", "wheel": null}
+{"project": "unittest-xml-reporting", "version": "4.0.0", "wheel": null}
+{"project": "regress", "version": "2026.9.1", "wheel": "regress-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "azure-mgmt-keyvault", "version": "14.1.0", "wheel": null}
+{"project": "apache-airflow-providers-snowflake", "version": "6.22.1", "wheel": null}
+{"project": "pyside6-essentials", "version": "6.12.1", "wheel": "pyside6_essentials-6.12.1-cp310-abi3-manylinux_2_34_x86_64.whl", "bundled": [], "so_files": 270}
+{"project": "harfile", "version": "0.8.0", "wheel": "harfile-0.8.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "shellcheck-py", "version": "0.12.0.1", "wheel": "shellcheck_py-0.12.0.1-py2.py3-none-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 0}
+{"project": "google-cloud-batch", "version": "0.22.8", "wheel": null}
+{"project": "nvidia-cutlass-dsl-libs-base", "version": "4.9.1", "wheel": null}
+{"project": "enum34", "version": "1.1.10", "wheel": null}
+{"project": "bokeh", "version": "3.10.2", "wheel": null}
+{"project": "github3-py", "version": "4.0.1", "wheel": null}
+{"project": "slackclient", "version": "2.9.4", "wheel": null}
+{"project": "pydantic-ai-harness", "version": "1.1.0", "wheel": null}
+{"project": "cligj", "version": "0.7.2", "wheel": null}
+{"project": "databricks-connect", "version": "19.4.0", "wheel": null}
+{"project": "google-cloud-discoveryengine", "version": "0.20.9", "wheel": null}
+{"project": "opentelemetry-instrumentation-sqlite3", "version": "0.67b2", "wheel": null}
+{"project": "apache-airflow", "version": "3.4.1", "wheel": null}
+{"project": "litellm-proxy-extras", "version": "0.4.130", "wheel": null}
+{"project": "pympler", "version": "1.1", "wheel": null}
+{"project": "uv-dynamic-versioning", "version": "0.14.1", "wheel": null}
+{"project": "daytona-analytics-api-client", "version": "0.244.0", "wheel": null}
+{"project": "daytona-analytics-api-client-async", "version": "0.244.0", "wheel": null}
+{"project": "geoalchemy2", "version": "0.21.0", "wheel": null}
+{"project": "rfc3987", "version": "1.3.8", "wheel": null}
+{"project": "opentelemetry-exporter-gcp-monitoring", "version": "1.15.0a0", "wheel": null}
+{"project": "google-cloud-container", "version": "2.67.0", "wheel": null}
+{"project": "doclang", "version": "0.12.0", "wheel": null}
+{"project": "appium-python-client", "version": "6.8.3", "wheel": null}
+{"project": "multimethod", "version": "2.1", "wheel": null}
+{"project": "azure-search-documents", "version": "12.1.0", "wheel": null}
+{"project": "janus", "version": "2.1.1", "wheel": null}
+{"project": "looker-sdk", "version": "26.24.0", "wheel": null}
+{"project": "bitstring", "version": "5.0.0", "wheel": null}
+{"project": "intervaltree", "version": "3.2.1", "wheel": null}
+{"project": "func-timeout", "version": "4.3.5", "wheel": null}
+{"project": "celery-redbeat", "version": "2.4.2", "wheel": null}
+{"project": "pyhanko-certvalidator", "version": "0.33.2", "wheel": null}
+{"project": "mpire", "version": "2.10.2", "wheel": null}
+{"project": "apispec", "version": "6.10.1", "wheel": null}
+{"project": "pygtrie", "version": "2.6.2", "wheel": null}
+{"project": "lxml-stubs", "version": "0.5.1", "wheel": null}
+{"project": "azure-mgmt-datafactory", "version": "10.0.0", "wheel": null}
+{"project": "pyshp", "version": "3.2.0", "wheel": null}
+{"project": "mypy-boto3-bedrock-runtime", "version": "1.45.0", "wheel": null}
+{"project": "litellm-enterprise", "version": "0.1.97", "wheel": null}
+{"project": "pyhcl", "version": "0.4.5", "wheel": null}
+{"project": "premailer", "version": "3.10.0", "wheel": null}
+{"project": "pylsqpack", "version": "1.2.1", "wheel": "pylsqpack-1.2.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "titlecase", "version": "2.4.1", "wheel": null}
+{"project": "mathruler", "version": "0.1.0", "wheel": null}
+{"project": "mistral-common", "version": "1.13.1", "wheel": null}
+{"project": "aioquic", "version": "1.10.0", "wheel": null}
+{"project": "zxcvbn", "version": "4.5.0", "wheel": null}
+{"project": "types-pymysql", "version": "1.2.4.20261229", "wheel": null}
+{"project": "speechrecognition", "version": "3.19.0", "wheel": null}
+{"project": "pyhive", "version": "0.7.0", "wheel": null}
+{"project": "pydantic-monty", "version": "1.7.0", "wheel": null}
+{"project": "pulumi", "version": "3.283.0", "wheel": null}
+{"project": "checkov", "version": "3.4.20", "wheel": null}
+{"project": "port-for", "version": "1.1.1", "wheel": null}
+{"project": "configobj", "version": "5.0.9", "wheel": null}
+{"project": "pytest-dotenv", "version": "0.5.2", "wheel": null}
+{"project": "voyageai", "version": "0.6.1", "wheel": null}
+{"project": "donfig", "version": "0.8.1.post1", "wheel": null}
+{"project": "pyarrow-stubs", "version": "26.0.1.20261224", "wheel": null}
+{"project": "python-tds", "version": "1.17.1", "wheel": null}
+{"project": "ansible-lint", "version": "26.11.1", "wheel": null}
+{"project": "orderedmultidict", "version": "1.0.2", "wheel": null}
+{"project": "opencensus-ext-azure", "version": "1.1.15", "wheel": null}
+{"project": "dirtyjson", "version": "1.0.8", "wheel": null}
+{"project": "django-otp", "version": "1.8.1", "wheel": null}
+{"project": "azure-mgmt-cosmosdb", "version": "10.1.0", "wheel": null}
+{"project": "tablib", "version": "3.10.0", "wheel": null}
+{"project": "mirakuru", "version": "4.0.0", "wheel": null}
+{"project": "furl", "version": "2.1.4", "wheel": null}
+{"project": "browser-use-sdk", "version": "3.16.0", "wheel": null}
+{"project": "azure-mgmt-containerregistry", "version": "16.0.0", "wheel": null}
+{"project": "imbalanced-learn", "version": "0.14.2", "wheel": null}
+{"project": "llama-index-core", "version": "0.14.26", "wheel": null}
+{"project": "rapidocr-onnxruntime", "version": "1.4.4", "wheel": null}
+{"project": "stamina", "version": "26.2.0", "wheel": null}
+{"project": "azure-mgmt-monitor", "version": "7.0.0", "wheel": null}
+{"project": "blockbuster", "version": "1.5.29", "wheel": null}
+{"project": "nose", "version": "1.3.7", "wheel": null}
+{"project": "biopython", "version": "1.89", "wheel": "biopython-1.89-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 13}
+{"project": "opentelemetry-processor-baggage", "version": "0.67b2", "wheel": null}
+{"project": "polib", "version": "1.2.0", "wheel": null}
+{"project": "shiboken6", "version": "6.12.1", "wheel": "shiboken6-6.12.1-cp310-abi3-manylinux_2_34_x86_64.whl", "bundled": [], "so_files": 2}
+{"project": "google-analytics-data", "version": "0.23.3", "wheel": null}
+{"project": "social-auth-core", "version": "7.4.0", "wheel": null}
+{"project": "azure-mgmt-web", "version": "11.1.0", "wheel": null}
+{"project": "pyaml", "version": "26.7.0", "wheel": null}
+{"project": "django-celery-results", "version": "2.6.0", "wheel": null}
+{"project": "mail-parser", "version": "4.19.0", "wheel": null}
+{"project": "azure-functions", "version": "2.4.0", "wheel": null}
+{"project": "pyiceberg-core", "version": "0.11.0", "wheel": "pyiceberg_core-0.11.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "expression", "version": "7.0.0", "wheel": null}
+{"project": "grpcio-gcp", "version": "0.2.2", "wheel": null}
+{"project": "azure-storage-common", "version": "2.1.0", "wheel": null}
+{"project": "clarabel", "version": "0.11.1", "wheel": "clarabel-0.11.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "dbt-postgres", "version": "1.11.0", "wheel": null}
+{"project": "aioresponses", "version": "0.7.9", "wheel": null}
+{"project": "web3", "version": "8.0.0", "wheel": null}
+{"project": "anyascii", "version": "0.3.3", "wheel": null}
+{"project": "tensorflow-estimator", "version": "2.15.0", "wheel": null}
+{"project": "mypy-boto3-ecs", "version": "1.45.2", "wheel": null}
+{"project": "django-simple-history", "version": "3.13.0", "wheel": null}
+{"project": "rembg", "version": "2.0.98", "wheel": null}
+{"project": "tensorboardx", "version": "2.6.5", "wheel": null}
+{"project": "aiohttp-socks", "version": "0.12.0", "wheel": null}
+{"project": "cftime", "version": "1.6.7", "wheel": "cftime-1.6.7-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "google-cloud-bigquery-datatransfer", "version": "3.24.0", "wheel": null}
+{"project": "azure-mgmt-msi", "version": "7.1.0", "wheel": null}
+{"project": "curlify", "version": "3.0.0", "wheel": null}
+{"project": "nvidia-nvshmem-cu12", "version": "3.9.1", "wheel": "nvidia_nvshmem_cu12-3.9.1-py3-none-manylinux_2_27_x86_64.whl", "bundled": [], "so_files": 39}
+{"project": "bubus", "version": "1.5.6", "wheel": null}
+{"project": "pyaes", "version": "1.6.1", "wheel": null}
+{"project": "pymatting", "version": "1.1.16", "wheel": null}
+{"project": "azure-mgmt-containerservice", "version": "41.10.0", "wheel": null}
+{"project": "celery-types", "version": "0.26.0", "wheel": null}
+{"project": "weaviate-client", "version": "4.25.1", "wheel": null}
+{"project": "django-ninja", "version": "1.8.0", "wheel": null}
+{"project": "probableparsing", "version": "0.0.1", "wheel": null}
+{"project": "scs", "version": "3.4.0", "wheel": "scs-3.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": ["libgfortran-5fb651e6.so.5.0.0", "libopenblas-r0-11edc3fa.3.15.so", "libquadmath-b7401560.so.0.0.0"], "so_files": 7}
+{"project": "gguf", "version": "0.19.0", "wheel": null}
+{"project": "docling-parse", "version": "7.29.1", "wheel": "docling_parse-7.29.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "ultralytics", "version": "8.4.265", "wheel": null}
+{"project": "scipy-stubs", "version": "1.18.1.3", "wheel": null}
+{"project": "optype", "version": "0.20.1", "wheel": null}
+{"project": "asgi-correlation-id", "version": "5.0.1", "wheel": null}
+{"project": "oci", "version": "2.195.1", "wheel": null}
+{"project": "dynaconf", "version": "3.3.5", "wheel": null}
+{"project": "nvidia-cutlass-dsl", "version": "4.9.1", "wheel": null}
+{"project": "cuda-python", "version": "13.5.1", "wheel": null}
+{"project": "opentelemetry-instrumentation-aiokafka", "version": "0.67b2", "wheel": null}
+{"project": "publicsuffix2", "version": "2.20191221", "wheel": null}
+{"project": "bashlex", "version": "0.18", "wheel": null}
+{"project": "cvxpy", "version": "1.10.0", "wheel": "cvxpy-1.10.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pytest-aiohttp", "version": "1.1.1", "wheel": null}
+{"project": "social-auth-app-django", "version": "8.3.0", "wheel": null}
+{"project": "logistro", "version": "2.0.1", "wheel": null}
+{"project": "mypy-boto3-iam", "version": "1.45.3", "wheel": null}
+{"project": "bc-detect-secrets", "version": "1.5.55", "wheel": null}
+{"project": "livekit-blingfire", "version": "1.2.1", "wheel": "livekit_blingfire-1.2.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "opentelemetry-util-genai", "version": "1.4b0", "wheel": null}
+{"project": "cuda-core", "version": "1.3.1", "wheel": "cuda_core-1.3.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 100}
+{"project": "pyhumps", "version": "3.8.0", "wheel": null}
+{"project": "semchunk", "version": "4.1.1", "wheel": null}
+{"project": "usaddress", "version": "0.5.16", "wheel": null}
+{"project": "livekit-agents", "version": "1.9.7", "wheel": null}
+{"project": "yapf", "version": "0.43.0", "wheel": null}
+{"project": "patchright", "version": "1.66.1", "wheel": "patchright-1.66.1-py3-none-manylinux1_x86_64.whl", "bundled": [], "so_files": 0}
+{"project": "daphne", "version": "4.2.3", "wheel": null}
+{"project": "dependency-groups", "version": "1.3.2", "wheel": null}
+{"project": "patch-ng", "version": "1.19.1", "wheel": null}
+{"project": "moviepy", "version": "2.2.1", "wheel": null}
+{"project": "netcdf4", "version": "1.7.6", "wheel": "netcdf4-1.7.6-cp311-abi3-manylinux_2_28_x86_64.whl", "bundled": ["libaec-4c4d2108.so.0.1.8", "libblosc-5f0b5556.so.1.21.6", "libbz2-a1e77c99.so.1.0.6", "libcrypto-b94b6414.so.3", "libcurl-7f1692d5.so.4.8.0", "libhdf5-2877ca18.so.320.2.0", "libhdf5_hl-d4b518f2.so.320.0.3", "libnetcdf-9460c8c3.so.22", "libssl-a140065d.so.3", "libsz-91870ce3.so.2.0.1", "libzstd-3084d8a0.so.1.5.7"], "so_files": 21}
+{"project": "pytest-postgresql", "version": "11.0.0", "wheel": null}
+{"project": "libtmux", "version": "0.70.0", "wheel": null}
+{"project": "aiomultiprocess", "version": "0.9.1", "wheel": null}
+{"project": "proglog", "version": "0.1.12", "wheel": null}
+{"project": "pydantic-monty-runtime", "version": "1.7.0", "wheel": "pydantic_monty_runtime-1.7.0-py3-none-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 0}
+{"project": "aws-encryption-sdk", "version": "4.0.7", "wheel": null}
+{"project": "sqlparams", "version": "6.2.0", "wheel": null}
+{"project": "yaspin", "version": "3.5.1", "wheel": null}
+{"project": "google-cloud-storage-transfer", "version": "1.22.0", "wheel": null}
+{"project": "pyyaml-ft", "version": "8.0.0", "wheel": "pyyaml_ft-8.0.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pytest-forked", "version": "1.7.5", "wheel": null}
+{"project": "google-cloud-dataform", "version": "0.11.8", "wheel": null}
+{"project": "azure-mgmt-containerinstance", "version": "12.0.0", "wheel": null}
+{"project": "pytest-order", "version": "1.5.0", "wheel": null}
+{"project": "numpy-typing-compat", "version": "20261209.2.6", "wheel": null}
+{"project": "policy-sentry", "version": "0.17.0", "wheel": null}
+{"project": "asyncstdlib", "version": "3.14.0", "wheel": null}
+{"project": "sly", "version": "0.5", "wheel": null}
+{"project": "azure-ai-agents", "version": "1.1.0", "wheel": null}
+{"project": "memory-profiler", "version": "0.61.0", "wheel": null}
+{"project": "namex", "version": "0.1.0", "wheel": null}
+{"project": "pipdeptree", "version": "4.2.23", "wheel": "pipdeptree-4.2.23-cp311-abi3-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pydantic-monty-client", "version": "1.7.0", "wheel": "pydantic_monty_client-1.7.0-cp312-cp312-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "a2wsgi", "version": "1.10.11", "wheel": null}
+{"project": "iso3166", "version": "3.0.0", "wheel": null}
+{"project": "formulas", "version": "1.3.4", "wheel": null}
+{"project": "dbos", "version": "3.9.0", "wheel": null}
+{"project": "azure-devops", "version": "7.1.0b4", "wheel": null}
+{"project": "dagster-cloud-cli", "version": "1.13.35", "wheel": null}
+{"project": "pycurl", "version": "7.49.1", "wheel": "pycurl-7.49.1-cp312-cp312-manylinux_2_28_x86_64.whl", "bundled": ["libbrotlicommon-779a354d.so.1.2.1", "libbrotlidec-8a9f8e0c.so.1.2.1", "libcom_err-04a6d4a9.so.3.0", "libcrypto-bb0fbf28.so.3", "libcurl-752d5767.so.4.8.0", "libgssapi_krb5-28e2337c.so.2.2", "libidn2-4b35c59c.so.0.4.0", "libk5crypto-56d2c042.so.3.1", "libkrb5-f4b12555.so.3.3", "libkrb5support-a5360099.so.0.1", "libnghttp2-b37cd5ab.so.14.30.0", "libnghttp3-9271c13d.so.9.9.1", "libngtcp2-d63bf17d.so.16.12.0", "libngtcp2_crypto_ossl-1389b882.so.0.3.2", "libpsl-3b278850.so.5.3.5", "libsfparse-e1f35c00.so", "libssh2-84b33939.so.1.0.1", "libssl-94ddeb41.so.3", "libunistring-dfbe0280.so.5.1.0"], "so_files": 20}
+{"project": "sherpa-onnx", "version": "2.0.4", "wheel": "sherpa_onnx-2.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": ["libasound-fb5348bf.so.2.0.0"], "so_files": 2}
+{"project": "bc-python-hcl2", "version": "0.4.5", "wheel": null}
+{"project": "lru-dict", "version": "1.4.1", "wheel": "lru_dict-1.4.1-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "applicationinsights", "version": "0.11.10", "wheel": null}
+{"project": "cloudsplaining", "version": "0.9.1", "wheel": null}
+{"project": "thrift-sasl", "version": "0.4.3", "wheel": null}
+{"project": "pycep-parser", "version": "0.7.1", "wheel": null}
+{"project": "schedula", "version": "1.6.15", "wheel": null}
+{"project": "dictdiffer", "version": "0.10.0", "wheel": null}
+{"project": "hubspot-api-client", "version": "13.0.0", "wheel": null}
+{"project": "sherpa-onnx-core", "version": "2.0.4", "wheel": "sherpa_onnx_core-2.0.4-py3-none-manylinux2014_x86_64.whl", "bundled": [], "so_files": 3}
+{"project": "pex", "version": "2.109.6", "wheel": null}
+{"project": "capstone", "version": "5.0.9", "wheel": "capstone-5.0.9-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "databricks-agents", "version": "1.13.0", "wheel": null}
+{"project": "opentelemetry-instrumentation-boto3sqs", "version": "0.67b2", "wheel": null}
+{"project": "rouge-score", "version": "0.1.2", "wheel": null}
+{"project": "flask-caching", "version": "2.5.1", "wheel": null}
+{"project": "apache-airflow-providers-slack", "version": "9.11.2", "wheel": null}
+{"project": "jaconv", "version": "0.5.0", "wheel": null}
+{"project": "flask-jwt-extended", "version": "4.7.4", "wheel": null}
+{"project": "apache-airflow-providers-ssh", "version": "7.0.3", "wheel": null}
+{"project": "docling-slim", "version": "2.159.2", "wheel": null}
+{"project": "docxtpl", "version": "0.20.2", "wheel": null}
+{"project": "lingua-language-detector", "version": "2.2.0", "wheel": "lingua_language_detector-2.2.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "django-axes", "version": "9.1.1", "wheel": null}
+{"project": "zeroconf", "version": "0.154.1", "wheel": "zeroconf-0.154.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 18}
+{"project": "terminaltables", "version": "3.1.10", "wheel": null}
+{"project": "opentelemetry-instrumentation-jinja2", "version": "0.67b2", "wheel": null}
+{"project": "onnx-ir", "version": "1.2.0", "wheel": null}
+{"project": "pure-sasl", "version": "0.6.2", "wheel": null}
+{"project": "urwid", "version": "5.4.0", "wheel": null}
+{"project": "setuptools-rust", "version": "1.14.0", "wheel": null}
+{"project": "docling-ibm-models", "version": "4.0.6", "wheel": null}
+{"project": "djlint", "version": "1.55.1", "wheel": "djlint-1.55.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 63}
+{"project": "google-cloud-workflows", "version": "1.24.0", "wheel": null}
+{"project": "bc-jsonpath-ng", "version": "1.6.1", "wheel": null}
+{"project": "sgmllib3k", "version": "1.0.0", "wheel": null}
+{"project": "stringcase", "version": "1.2.0", "wheel": null}
+{"project": "ndg-httpsclient", "version": "0.5.1", "wheel": null}
+{"project": "gprof2dot", "version": "2026.12.5", "wheel": null}
+{"project": "dagster-aws", "version": "0.29.35", "wheel": null}
+{"project": "mypy-boto3-ecr", "version": "1.45.0", "wheel": null}
+{"project": "requests-cache", "version": "1.4.0", "wheel": null}
+{"project": "llguidance", "version": "1.11.0", "wheel": "llguidance-1.11.0-cp315-abi3.abi3t-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "reductoai", "version": "0.28.0", "wheel": null}
+{"project": "ultralytics-thop", "version": "2.2.7", "wheel": null}
+{"project": "flask-session", "version": "0.8.0", "wheel": null}
+{"project": "polyleven", "version": "0.12.0", "wheel": "polyleven-0.12.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "clang-format", "version": "23.1.8", "wheel": "clang_format-23.1.8-py2.py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 0}
+{"project": "pygit2", "version": "1.21.1", "wheel": "pygit2-1.21.1-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", "bundled": ["libcrypto-16bcabe8.so.3", "libgit2-c274cd0e.so.1.9.8", "libpcre-0dd207b5.so.1.2.10", "libssh2-470cf730.so.1.0.1", "libssl-e0481620.so.3"], "so_files": 7}
+{"project": "connect-python", "version": "0.9.0", "wheel": null}
+{"project": "recurring-ical-events", "version": "3.10.3", "wheel": null}
+{"project": "django-prometheus", "version": "2.5.0", "wheel": null}
+{"project": "lightning", "version": "2.6.6", "wheel": null}
+{"project": "banks", "version": "2.5.2", "wheel": null}
+{"project": "x-wr-timezone", "version": "3.0.0", "wheel": null}
+{"project": "pymsteams", "version": "0.2.5", "wheel": null}
+{"project": "dbt-spark", "version": "1.11.1", "wheel": null}
+{"project": "safehttpx", "version": "0.2.3", "wheel": null}
+{"project": "gcloud-aio-bigquery", "version": "7.3.1", "wheel": null}
+{"project": "azure-mgmt-sql", "version": "4.0.0", "wheel": null}
+{"project": "cadquery-ocp-proxy", "version": "8.0.1.2.0", "wheel": null}
+{"project": "apache-airflow-providers-cncf-kubernetes", "version": "12.1.0", "wheel": null}
+{"project": "pytest-recording", "version": "0.15.0", "wheel": null}
+{"project": "types-aiobotocore-sqs", "version": "3.10.0", "wheel": null}
+{"project": "pdfkit", "version": "1.0.0", "wheel": null}
+{"project": "gymnasium", "version": "1.4.0", "wheel": null}
+{"project": "azure-mgmt-redis", "version": "14.5.0", "wheel": null}
+{"project": "llama-index-workflows", "version": "2.26.1", "wheel": null}
+{"project": "openfeature-sdk", "version": "0.11.0", "wheel": null}
+{"project": "autoevals", "version": "0.6.2", "wheel": null}
+{"project": "django-csp", "version": "4.0", "wheel": null}
+{"project": "django-model-utils", "version": "5.0.0", "wheel": null}
+{"project": "google-cloud-datastore", "version": "2.27.2", "wheel": null}
+{"project": "pwdlib", "version": "0.4.2", "wheel": null}
+{"project": "astropy", "version": "8.0.3", "wheel": "astropy-8.0.3-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 18}
+{"project": "livekit-local-inference", "version": "0.3.2", "wheel": "livekit_local_inference-0.3.2-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "prance", "version": "26.7.19.0", "wheel": null}
+{"project": "apache-airflow-providers-smtp", "version": "3.2.3", "wheel": null}
+{"project": "mitmproxy", "version": "12.3.2", "wheel": null}
+{"project": "pytest-subtests", "version": "0.15.0", "wheel": null}
+{"project": "azure-mgmt-loganalytics", "version": "14.1.0", "wheel": null}
+{"project": "django-appconf", "version": "1.2.0", "wheel": null}
+{"project": "pi-heif", "version": "1.4.0", "wheel": "pi_heif-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "bundled": ["libde265-90fb0ce1.so.0.2.0", "libheif-7a3e919c.so.1.23.0"], "so_files": 3}
+{"project": "py-cpuinfo2", "version": "10.1.1", "wheel": null}
+{"project": "mdformat", "version": "1.0.0", "wheel": null}
+{"project": "distributed", "version": "2026.11.0", "wheel": null}
+{"project": "portkey-ai", "version": "2.3.4", "wheel": null}
+{"project": "types-six", "version": "1.17.0.20261008", "wheel": null}
+{"project": "cadquery-ocp", "version": "8.0.1.2.0", "wheel": "cadquery_ocp-8.0.1.2.0-cp312-cp312-manylinux_2_28_x86_64.whl", "bundled": ["libHalf-5862efe9.so.12.0.0", "libIex-2_2-8dec6053.so.12.0.0", "libIexMath-2_2-78da3f71.so.12.0.0", "libIlmImf-2_2-f73e7954.so.22.0.0", "libIlmThread-2_2-df9f9db2.so.12.0.0", "libImath-2_2-e63a2f25.so.12.0.0", "libTKBO-7e3d8ce0.so.8.0.1", "libTKBRep-6da95aa3.so.8.0.1", "libTKBin-b5794680.so.8.0.1", "libTKBinL-29dbe5a0.so.8.0.1", "libTKBinTObj-02137f0e.so.8.0.1", "libTKBinXCAF-a6f5ecdd.so.8.0.1", "libTKBool-d0b588ae.so.8.0.1", "libTKCAF-91c56915.so.8.0.1", "libTKCDF-efdf2e90.so.8.0.1", "libTKDE-a81b0fcb.so.8.0.1", "libTKDECascade-37837275.so.8.0.1", "libTKDEGLTF-981a1651.so.8.0.1", "libTKDEIGES-5ffd095a.so.8.0.1", "libTKDEOBJ-ae27eefb.so.8.0.1", "libTKDEPLY-90ebb982.so.8.0.1", "libTKDESTEP-d86a398d.so.8.0.1", "libTKDESTL-c80d4d57.so.8.0.1", "libTKDEVRML-22ed132b.so.8.0.1", "libTKExpress-e59880f8.so.8.0.1", "libTKFeat-25898fc6.so.8.0.1", "libTKFillet-4009f035.so.8.0.1", "libTKG2d-3cc06106.so.8.0.1", "libTKG3d-6e7f31a9.so.8.0.1", "libTKGeomAlgo-92c8e470.so.8.0.1", "libTKGeomBase-c01ccccb.so.8.0.1", "libTKHLR-72102384.so.8.0.1", "libTKHelix-095081c7.so.8.0.1", "libTKIVtk-8e5b2874.so.8.0.1", "libTKLCAF-a8583cfe.so.8.0.1", "libTKMath-75bf3d53.so.8.0.1", "libTKMesh-cad1aa38.so.8.0.1", "libTKMeshVS-c8ca36a4.so.8.0.1", "libTKOffset-0cc8e253.so.8.0.1", "libTKOpenGl-d7fcc1de.so.8.0.1", "libTKPrim-33683fd2.so.8.0.1", "libTKRWMesh-80eced57.so.8.0.1", "libTKService-ce937e62.so.8.0.1", "libTKShHealing-4d055e25.so.8.0.1", "libTKStd-0c10c9e1.so.8.0.1", "libTKStdL-33ff7077.so.8.0.1", "libTKTObj-2b5196fc.so.8.0.1", "libTKTopAlgo-18265c89.so.8.0.1", "libTKV3d-92e92ec9.so.8.0.1", "libTKVCAF-0e39e127.so.8.0.1", "libTKXCAF-8b68a406.so.8.0.1", "libTKXMesh-7a7147e4.so.8.0.1", "libTKXSBase-75e88183.so.8.0.1", "libTKXml-fc2e52d6.so.8.0.1", "libTKXmlL-3b32ee94.so.8.0.1", "libTKXmlTObj-38b35f12.so.8.0.1", "libTKXmlXCAF-8a556a20.so.8.0.1", "libTKernel-b8621df7.so.8.0.1", "libbz2-a1e77c99.so.1.0.6", "libfmt-8375f6bf.so.6.2.1", "libfontconfig-dcb2ce6c.so.1.12.0", "libfreeimage-3-69ba4c2d.17.0.so", "libfreetype-2f3b32b6.so.6.16.1", "libgomp-cb35b7ff.so.1.0.0", "libjasper-61dc4fbf.so.4.0.0", "libjpeg-e87d2658.so.62.2.0", "libjpegxr-d3532616.so.0.0.0", "libjxrglue-9249a84a.so.0.0.0", "liblcms2-2a3d7c52.so.2.0.8", "liblzma-51a76f52.so.5.2.4", "libopenjp2-88dcb7ba.so.2.4.0", "libpng16-ebd1fa42.so.16.34.0", "libraw-37b1f733.so.19.0.2", "libtiff-92a88e40.so.5.3.0", "libuuid-402f0897.so.1.3.0", "libwebp-78a6964e.so.7.0.2", "libwebpmux-489e612a.so.3.0.2"], "so_files": 78}
+{"project": "openapi-python-client", "version": "0.30.0", "wheel": null}
+{"project": "pyhocon", "version": "0.3.63", "wheel": null}
+{"project": "teradatasql", "version": "20.0.0.76", "wheel": null}
+{"project": "editor", "version": "2.0.1", "wheel": null}
+{"project": "pyte", "version": "0.8.2", "wheel": null}
+{"project": "vercel-runtime", "version": "0.29.0", "wheel": null}
+{"project": "llama-index-instrumentation", "version": "0.6.0", "wheel": null}
+{"project": "xmod", "version": "1.10.0", "wheel": null}
+{"project": "apache-airflow-providers-mysql", "version": "6.8.1", "wheel": null}
+{"project": "pycocotools", "version": "2.0.11", "wheel": "pycocotools-2.0.11-cp312-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "multipledispatch", "version": "1.0.0", "wheel": null}
+{"project": "opentelemetry-propagator-b3", "version": "1.46.2", "wheel": null}
+{"project": "pip-licenses", "version": "6.0.2", "wheel": null}
+{"project": "parver", "version": "1.0.1.post0", "wheel": null}
+{"project": "nvidia-cutlass-dsl-libs-cu12", "version": "4.9.1", "wheel": "nvidia_cutlass_dsl_libs_cu12-4.9.1-cp312-cp312-manylinux_2_28_x86_64.whl", "bundled": [], "so_files": 4}
+{"project": "kestra", "version": "2.1.0", "wheel": null}
+{"project": "onepassword-sdk", "version": "0.5.0", "wheel": "onepassword_sdk-0.5.0-cp312-cp312-manylinux_2_32_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "autoflake", "version": "2.4.0", "wheel": null}
+{"project": "google-cloud-redis", "version": "2.23.0", "wheel": null}
+{"project": "dbt-bigquery", "version": "1.12.5", "wheel": null}
+{"project": "aiologic", "version": "0.17.1", "wheel": null}
+{"project": "pinecone", "version": "11.1.0", "wheel": "pinecone-11.1.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "bundled": [], "so_files": 1}
+{"project": "pytest-httpserver", "version": "1.2.1", "wheel": null}
+{"project": "click-log", "version": "0.4.0", "wheel": null}
+{"project": "dagster-k8s", "version": "0.29.35", "wheel": null}
+{"project": "lmnr", "version": "0.9.6", "wheel": null}
+{"project": "azure-mgmt-recoveryservices", "version": "4.3.0", "wheel": null}
+{"project": "fastapi-pagination", "version": "0.17.1", "wheel": null}
+{"project": "icdiff", "version": "2.0.10", "wheel": null}

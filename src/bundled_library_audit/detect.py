@@ -3,7 +3,7 @@
 A file is identified by its name (auditwheel, delocate and delvewheel keep the library's name and add a hash:
 ``libcrypto-5d91a9a8.so.1.1``, ``libwebp.7.dylib``, ``libcrypto-3-x64-5d91a9a8.dll``), its version by the most
 reliable evidence the library offers: a version string compiled into it (OpenSSL, libpng, libtiff, libjpeg-turbo,
-Kerberos, FFmpeg), or the shared library's version number where it is the
+Kerberos, FFmpeg, curl), or the shared library's version number where it is the
 release version (GEOS, zstd, Brotli, xz, OpenJPEG, Little CMS, libpng) or encodes it (HarfBuzz). Where neither
 tells the release (libwebp, libtiff and FreeType number their sonames independently of releases), the version is
 None: not guessed.
@@ -84,9 +84,11 @@ LIBRARIES: tuple[_Library, ...] = (
     _Library("libxml2", ("libxml2",)),
     _Library("libxslt", ("libxslt", "libexslt")),
     _Library("zlib", ("libz",)),
-    _Library("curl", ("libcurl",)),
+    _Library("curl", ("libcurl",), re.compile(rb"libcurl/(\d+\.\d+\.\d+)")),
     _Library("expat", ("libexpat",)),
-    _Library("sqlite", ("libsqlite3",)),
+    # Builds that number the shared library with the release (libsqlite3.so.3.53.4, pyproj's); libtool's default
+    # numbering (libsqlite3.so.0.8.6) is not the release.
+    _Library("sqlite", ("libsqlite3",), None, lambda v: v if re.fullmatch(r"3\.\d+\.\d+", v) else None),
     _Library("openblas", ("libopenblas", "libscipy_openblas", "libscipy_openblas64_")),
     _Library("libpq", ("libpq",)),
     _Library("openldap", ("libldap", "liblber", "libldap_r")),

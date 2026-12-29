@@ -13,6 +13,8 @@ from bundled_library_audit.detect import identify, library_of
     ("Pillow.libs/libjpeg-6d18ab84.so.62.3.0", b"\x00libjpeg-turbo version 2.1.5.1 (build 20230701)\x00", "libjpeg-turbo", "2.1.5.1"),
     ("psycopg2_binary.libs/libkrb5-fcafa220.so.3.3", b"\x00KRB5_BRAND: krb5-1.15.1-final 1.15.1 20170302\x00", "kerberos", "1.15.1"),
     ("opencv_python_headless.libs/libavcodec-f4f7a259.so.63.1.102", b"\x00FFmpeg version 9.0.2\x00", "ffmpeg", "9.0.2"),
+    # pycurl 7.49.1.
+    ("pycurl.libs/libcurl-752d5767.so.4.8.0", b"\x00libcurl/8.24.0\x00", "curl", "8.24.0"),
 ])
 def test_version_strings(name: str, data: bytes, library: str, version: str) -> None:
     found = identify(name, data)
@@ -29,6 +31,8 @@ def test_version_strings(name: str, data: bytes, library: str, version: str) -> 
     ("Pillow.libs/libharfbuzz-2aec4091.so.0.60730.0", "harfbuzz", "7.3.0"),
     ("pillow.libs/libharfbuzz-fb49c9fc.so.0.61450.0", "harfbuzz", "14.5.0"),
     ("shapely.libs/libgeos-d1e818bb.so.3.14.1", "geos", "3.14.1"),
+    # pyproj 3.7.x: its version string says 3.53.4 too.
+    ("pyproj.libs/libsqlite3-59ea7a87.so.3.53.4", "sqlite", "3.53.4"),
 ])
 def test_shared_library_versions(name: str, library: str, version: str) -> None:
     found = identify(name, b"")
@@ -41,6 +45,7 @@ def test_shared_library_versions(name: str, library: str, version: str) -> None:
     ("Pillow.libs/libfreetype-aaad44f2.so.6.20.0", "freetype"),
     ("shapely.libs/libgeos_c-ac38a227.so.1.20.5", "geos"),
     ("psycopg2_binary.libs/libpq-a17e3caa.so.5.17", "libpq"),
+    ("x.libs/libsqlite3-12345678.so.0.8.6", "sqlite"),
     # macOS (delocate) and Windows (delvewheel) names.
     ("PIL/.dylibs/libwebp.7.dylib", "libwebp"),
     ("pillow.libs/libwebp-7-5d91a9a8.dll", "libwebp"),
