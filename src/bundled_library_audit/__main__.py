@@ -51,9 +51,11 @@ def main(argv: list[str] | None = None) -> int:
     # A directory of JARs (no Python or npm installation in it): its JARs.
     for s in list(sites):
         d = Path(s)
-        if d.is_dir() and d.name != "node_modules" and not (d / "node_modules").is_dir() and not any(d.glob("*.dist-info")) and any(d.glob("*.jar")):
-            jars += sorted(str(j) for j in d.glob("*.jar"))
-            sites.remove(s)
+        if d.is_dir() and d.name != "node_modules" and not (d / "node_modules").is_dir() and not any(d.glob("*.dist-info")):
+            found_jars = sorted(str(j) for j in d.rglob("*") if j.suffix.lower() == ".jar" and j.is_file())
+            if found_jars:
+                jars += found_jars
+                sites.remove(s)
     scanned = 0  # wheels read, plus installed distributions found
     if python is not None and args:
         print("bundled-library-audit: --python scans that interpreter's environment; it cannot be combined with wheels or directories", file=sys.stderr)
@@ -74,13 +76,17 @@ def main(argv: list[str] | None = None) -> int:
         if not Path(s).is_dir():
             warnings.append(f"{s}: not a directory")
     # node_modules directories (or a project directory with one): npm packages.
-    npm_dirs = [s for s in sites if Path(s).is_dir() and (Path(s).name == "node_modules" or (Path(s) / "node_modules").is_dir())]
+    npm_dirs = [s for s in sites if Path(s).is_dir() and not any(Path(s).glob("*.dist-info")) and (Path(s).name == "node_modules" or (Path(s) / "node_modules").is_dir())]
     for d in npm_dirs:
         nm = Path(d) if Path(d).name == "node_modules" else Path(d) / "node_modules"
         result = scan_node_modules(nm)
         bundled += result.bundled
         warnings += result.warnings
         scanned += result.distributions
+        if result.distributions == 0:
+            warnings.append(f"{nm}: no npm packages found")
+        if (Path(d) / ".venv").is_dir():
+            warnings.append(f"{d}: only its node_modules was scanned; for the Python environment use --python {Path(d) / '.venv' / 'bin' / 'python'} or its site-packages")
     sites = [s for s in sites if s not in npm_dirs]
     if sites or not (wheels or npm_dirs or jars):
         try:

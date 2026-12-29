@@ -28,7 +28,8 @@ def _coordinates(z: zipfile.ZipFile, fallback: str) -> tuple[str, str]:
         kv = dict(line.split("=", 1) for line in text.splitlines() if "=" in line and not line.startswith("#"))
         if kv.get("groupId") and kv.get("artifactId"):
             return f"{kv['groupId'].strip()}:{kv['artifactId'].strip()}", kv.get("version", "").strip()
-    m = re.fullmatch(r"(.+?)-(\d[\w.\-]*)\.jar", fallback)
+    # The version from the file name, without a platform classifier (netty-tcnative-...-2.0.65.Final-linux-x86_64.jar).
+    m = re.fullmatch(r"(.+?)-(\d[\w.]*?)(?:-(?:linux|osx|macos|windows|win|darwin|freebsd)[\w-]*)?\.jar", fallback, re.I)
     return (m.group(1), m.group(2)) if m else (fallback, "")
 
 
@@ -41,20 +42,33 @@ def scan_jar(jar: str | os.PathLike[str] | IO[bytes], name: str | None = None, w
     with zipfile.ZipFile(jar) as z:
         dist, version = _coordinates(z, label)
         found: list[Bundled] = []
+        budget_noted = False
         for info in z.infolist():
             n = info.filename
-            if info.file_size > 1024 * 1024 and info.file_size > MAX_RATIO * max(1, info.compress_size):
-                warn(f"{label}!{n}: decompresses to {info.file_size} bytes from {info.compress_size}: not read")
+            nested = n.lower().endswith(".jar") and _depth == 0
+            if not nested and not _NATIVE.search(n):
                 continue
+            bomb = info.file_size > 1024 * 1024 and info.file_size > MAX_RATIO * max(1, info.compress_size)
+            if bomb:
+                warn(f"{label}!{n}: decompresses to {info.file_size} bytes from {info.compress_size}: not read")
+            if budget[0] <= 0 and not budget_noted:
+                warn(f"{label}: read budget spent; later files identified by name only")
+                budget_noted = True
+            readable = not bomb and budget[0] > 0
             try:
-                if n.lower().endswith(".jar") and _depth == 0 and info.file_size <= NESTED_MAX and budget[0] > 0:
-                    data = z.read(info)
-                    budget[0] -= len(data)
-                    out.extend(scan_jar(io.BytesIO(data), os.path.basename(n), warnings, _depth + 1, budget))
-                    continue
-                if not _NATIVE.search(n) or budget[0] <= 0:
+                if nested:
+                    if readable and info.file_size <= NESTED_MAX:
+                        data = z.read(info)
+                        budget[0] -= len(data)
+                        out.extend(scan_jar(io.BytesIO(data), os.path.basename(n), warnings, _depth + 1, budget))
                     continue
                 named = library_of(n)
+                if not readable:
+                    if named is not None:
+                        x = identify_stream(n, None)
+                        if x is not None:
+                            found.append(Bundled(dist, version, f"{label}!{n}", x))
+                    continue
                 with z.open(info) as f:
                     if named is not None:
                         x = identify_stream(n, f, budget)

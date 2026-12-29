@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
 
 from .browsers import playwright_browsers, puppeteer_browsers
@@ -20,16 +21,28 @@ __all__ = ["SHARP_NAMES", "scan_node_modules"]
 
 # sharp-libvips versions.json names -> library names (the vulnerability data's); unlisted names are kept as they are.
 SHARP_NAMES = {
-    "png": "libpng", "webp": "libwebp", "tiff": "libtiff", "xml2": "libxml2", "heif": "libheif", "lcms": "lcms2",
+    "png": "libpng", "webp": "libwebp", "tiff": "libtiff", "xml2": "libxml2", "xml": "libxml2", "heif": "libheif", "lcms": "lcms2",
     "exif": "libexif", "rsvg": "librsvg", "archive": "libarchive", "ffi": "libffi", "vips": "libvips",
 }
 # Not release versions (mozjpeg is written as a commit).
 _SKIP = {"mozjpeg", "proxy-libintl"}
+# Packages that ship sharp's versions.json next to libvips (Linux and macOS: sharp-libvips-*; Windows and wasm: the
+# sharp-* binding packages themselves).
+_SHARP = re.compile(r"^@img/(?:sharp-libvips-.+|sharp-win32-.+|sharp-wasm32)$")
+_VERSION = re.compile(r"^[\w.+-]{1,64}$")
+_SMALL = 1_000_000
+
+
+def _read(path: Path) -> str:
+    with open(path, "rb") as f:
+        return f.read(_SMALL).decode("utf-8", "replace")
 
 
 def _packages(root: Path):
-    """Package directories under node_modules (scoped packages and nested node_modules included)."""
+    """Package directories under node_modules: scoped packages, nested node_modules, and pnpm's layout (packages in
+    node_modules/.pnpm/NAME@VERSION/node_modules/, reached through symlinks); each real directory once."""
     stack = [root]
+    seen: set[str] = set()
     while stack:
         d = stack.pop()
         try:
@@ -37,12 +50,25 @@ def _packages(root: Path):
         except OSError:
             continue
         for e in entries:
-            if not e.is_dir(follow_symlinks=False) or e.name.startswith("."):
+            try:
+                if not e.is_dir(follow_symlinks=True):
+                    continue
+            except OSError:
                 continue
             p = Path(e.path)
+            if e.name == ".pnpm":
+                stack.extend(sorted(x / "node_modules" for x in p.iterdir() if (x / "node_modules").is_dir()))
+                continue
+            if e.name.startswith("."):
+                continue
             if e.name.startswith("@"):
                 stack.append(p)
-            elif (p / "package.json").is_file():
+                continue
+            if (p / "package.json").is_file():
+                real = os.path.realpath(p)
+                if real in seen:
+                    continue
+                seen.add(real)
                 yield p
                 if (p / "node_modules").is_dir():
                     stack.append(p / "node_modules")
@@ -54,7 +80,7 @@ def scan_node_modules(root: str | os.PathLike[str]) -> Scan:
     budget = [BUDGET]
     for pkg in _packages(Path(root)):
         try:
-            meta = json.loads((pkg / "package.json").read_text("utf-8", "replace")[:1_000_000])
+            meta = json.loads(_read(pkg / "package.json"))
         except (OSError, ValueError) as e:
             result.warnings.append(f"{pkg / 'package.json'}: not read ({e})")
             continue
@@ -68,19 +94,22 @@ def scan_node_modules(root: str | os.PathLike[str]) -> Scan:
         for rel in browser_files:
             f = pkg / rel
             if f.is_file():
-                text = f.read_text("utf-8", "replace")[:1_000_000]
+                text = _read(f)
                 parsed = playwright_browsers(text) if rel.endswith(".json") else puppeteer_browsers(text)
                 result.bundled.extend(Bundled(name, version, str(f), x) for x in parsed)
                 break
         manifest = pkg / "versions.json"
-        if name.startswith("@img/sharp-libvips-") and manifest.is_file():
+        # sharp before 0.33 downloaded libvips into node_modules/sharp/vendor/VERSION/PLATFORM/versions.json.
+        if name == "sharp" and not manifest.is_file():
+            manifest = next(iter(sorted((pkg / "vendor").glob("*/*/versions.json"))), manifest) if (pkg / "vendor").is_dir() else manifest
+        if (_SHARP.match(name) or name == "sharp") and manifest.is_file():
             try:
-                versions = json.loads(manifest.read_text("utf-8", "replace")[:1_000_000])
+                versions = json.loads(_read(manifest))
             except (OSError, ValueError) as e:
                 result.warnings.append(f"{manifest}: not read ({e})")
                 versions = {}
             for key, ver in sorted(versions.items()) if isinstance(versions, dict) else []:
-                if key in _SKIP or not isinstance(ver, str):
+                if key in _SKIP or not isinstance(ver, str) or not _VERSION.match(ver) or not _VERSION.match(str(key)):
                     continue
                 found.append(Bundled(name, version, str(manifest), Found(SHARP_NAMES.get(key, key), ver, "the package's versions.json")))
             result.bundled.extend(found)
@@ -108,3 +137,4 @@ def scan_node_modules(root: str | os.PathLike[str]) -> Scan:
                     result.warnings.append(f"{path}: not read ({e})")
         result.bundled.extend(_siblings(found))
     return result
+

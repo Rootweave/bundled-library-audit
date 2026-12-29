@@ -19,57 +19,8 @@ import zipfile
 # library: (CNA short name, product). Chrome's CNA records are Chromium's (Playwright and Puppeteer download Chromium).
 SOURCES = {"openssl": ("openssl", "openssl"), "curl": ("curl", "curl"), "chromium": ("Chrome", "chrome"), "firefox": ("mozilla", "firefox")}
 
-V = r"\d+\.\d+\.\d+[a-z]*"
-
-
-def text_ranges(ver):
-    """OpenSSL's early records write versions as text: "Fixed in OpenSSL 1.1.1m (Affected 1.1.1-1.1.1l)", "(Affected
-    3.0.0,3.0.1)", "openssl-1.1.0", "1.1.0 - 1.1.0f", "Affects OpenSSL 3.0.4". Unreadable text gives no ranges."""
-    m = re.search(rf"\(Affected ({V})-({V})\)", ver) or re.fullmatch(rf"({V}) ?- ?({V})", ver)
-    if m:
-        return [{"introduced": m.group(1), "last_affected": m.group(2)}]
-    m = re.search(rf"\(Affected ((?:{V},)*{V})\)", ver)
-    if m:
-        return [{"version": x} for x in m.group(1).split(",")]
-    m = re.fullmatch(rf"(?:openssl-|Affects OpenSSL )({V})", ver)
-    return [{"version": m.group(1)}] if m else []
-
-
-def vkey(v):
-    return [int(x) for x in v.split(".")]
-
-
-def complement(unaffected):
-    """Mozilla's records list only unaffected ranges ("140.10.1" up to "140.*", "150" up to "*"); every other version
-    is affected. The affected ranges are the gaps between them, as introduced/fixed pairs."""
-    spans = []
-    for lo, hi in unaffected:
-        if not re.fullmatch(r"\d+(\.\d+)*", lo):
-            return []
-        if hi == "*":
-            end = None
-        elif re.fullmatch(r"\d+\.\*", hi):
-            end = str(int(hi.split(".")[0]) + 1)
-        elif re.fullmatch(r"\d+(\.\d+)*", hi):
-            return []  # an inclusive end would need the next version: not used by Mozilla's records
-        else:
-            return []
-        spans.append((lo, end))
-    spans.sort(key=lambda x: vkey(x[0]))
-    out, cursor = [], "0"
-    for lo, end in spans:
-        if cursor is None:
-            break
-        if vkey(lo) > vkey(cursor):
-            out.append({"introduced": cursor, "fixed": lo})
-        if end is None:
-            cursor = None
-        elif vkey(end) > vkey(cursor):
-            cursor = end
-    if cursor is not None:
-        out.append({"introduced": cursor})
-    return out
-
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
+from bundled_library_audit.cverecords import complement, entry_range  # noqa: E402
 
 out = {name: [] for name in SOURCES}
 unparsed = {name: set() for name in SOURCES}  # CVEs with version text that could not be read: NVD fills in
@@ -95,29 +46,23 @@ with zipfile.ZipFile(sys.argv[1]) as outer:
                     if str(a.get("product", "")).strip().lower() != product:
                         continue
                     vs = [v for v in a.get("versions", []) or [] if isinstance(v, dict)]
-                    if vs and all(v.get("status") == "unaffected" for v in vs):
-                        ranges.extend(complement([(str(v.get("version", "")), str(v.get("lessThanOrEqual", v.get("lessThan", "")))) for v in vs]))
+                    if vs and all(v.get("status") == "unaffected" for v in vs) and a.get("defaultStatus") in (None, "affected"):
+                        comp = complement([(str(v.get("version", "")), str(v.get("lessThanOrEqual", v.get("lessThan", ""))), "lessThanOrEqual" in v) for v in vs])
+                        if comp is None:
+                            unparsed[lib].add(meta["cveId"])
+                            print(f"{meta['cveId']}: unaffected ranges not read: {vs!r}"[:300], file=sys.stderr)
+                        else:
+                            ranges.extend(comp)
                         continue
-                    for v in a.get("versions", []) or []:
-                        if not isinstance(v, dict) or v.get("status") != "affected" or v.get("versionType") == "git":
+                    for v in vs:
+                        if v.get("status") != "affected" or v.get("versionType") == "git":
                             continue
-                        ver = str(v.get("version", "")).strip()
-                        if not re.fullmatch(r"[\d.]+[a-z]*", ver) and ver not in ("", "0"):
-                            parsed = text_ranges(ver)
-                            if not parsed:
-                                unparsed[lib].add(meta["cveId"])
-                                print(f"{meta['cveId']}: version text not read: {ver!r}", file=sys.stderr)
-                            ranges.extend(parsed)
-                            continue
-                        if "lessThan" in v:
-                            fixed = str(v["lessThan"]).strip()
-                            # Chrome's CNA writes {"version": X, "lessThan": X} for every version below X (only there:
-                            # elsewhere start = end is a typo, as in OpenSSL's CVE-2023-2650, and matches nothing).
-                            ranges.append({"introduced": "0" if ver == fixed and cna == "Chrome" else ver, "fixed": fixed})
-                        elif "lessThanOrEqual" in v:
-                            ranges.append({"introduced": ver, "last_affected": str(v["lessThanOrEqual"]).strip()})
-                        elif ver:
-                            ranges.append({"version": ver})
+                        got = entry_range(v, cna)
+                        if got is None:
+                            unparsed[lib].add(meta["cveId"])
+                            print(f"{meta['cveId']}: version text not read: {v.get('version')!r}", file=sys.stderr)
+                        else:
+                            ranges.extend(got)
                 if ranges:
                     cna_c = r["containers"]["cna"]
                     out[lib].append({"id": meta["cveId"], "published": meta.get("datePublished"), "summary": cna_c.get("title"), "ranges": ranges})

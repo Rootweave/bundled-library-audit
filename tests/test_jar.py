@@ -32,3 +32,11 @@ def test_nested_jar_and_file_name(tmp_path: Path) -> None:
     outer.write_bytes(_jar({"BOOT-INF/lib/netty-tcnative-openssl-2.0.1.jar": inner}))
     got = [(b.distribution, b.distribution_version, b.found.library, b.found.version) for b in scan_jar(outer)]
     assert got == [("netty-tcnative-openssl", "2.0.1", "openssl", "1.1.1w")]
+
+
+def test_jar_name_without_platform(tmp_path: Path) -> None:
+    jar = tmp_path / "netty-tcnative-boringssl-static-2.0.65.Final-linux-x86_64.jar"
+    jar.write_bytes(_jar({"META-INF/native/libnetty_tcnative_linux_x86_64.so": b"\x00OpenSSL 3.0.1 14 Dec 2021\x00", "README": b"x" * 10_000_000}))
+    warnings: list[str] = []
+    (b,) = scan_jar(jar, warnings=warnings)
+    assert (b.distribution, b.distribution_version) == ("netty-tcnative-boringssl-static", "2.0.65.Final") and warnings == []

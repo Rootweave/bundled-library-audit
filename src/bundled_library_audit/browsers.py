@@ -22,12 +22,14 @@ def playwright_browsers(text: str) -> list[Found]:
     except ValueError:
         return []
     out: dict[tuple[str, str], Found] = {}
-    for b in data.get("browsers", []) if isinstance(data, dict) else []:
-        if not isinstance(b, dict):
+    browsers = data.get("browsers") if isinstance(data, dict) else None
+    for b in browsers if isinstance(browsers, list) else []:
+        # Only those Playwright installs by default (not chromium-tip-of-tree and the like).
+        if not isinstance(b, dict) or b.get("installByDefault") is False:
             continue
         name, version = str(b.get("name", "")), b.get("browserVersion")
         lib = "chromium" if name.startswith("chromium") else "firefox" if name == "firefox" else None
-        if lib and isinstance(version, str) and re.fullmatch(r"\d+(\.\d+)+", version):
+        if lib and isinstance(version, str) and re.fullmatch(r"\d+(\.\d+){1,3}", version):
             out[(lib, version)] = Found(lib, version, _EVIDENCE.format("browsers.json"))
     return list(out.values())
 
