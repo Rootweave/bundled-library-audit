@@ -84,12 +84,23 @@ def main(argv: list[str] | None = None) -> int:
     if as_json:
         print(json.dumps(rows, indent=1))
     else:
-        for r in sorted(rows, key=lambda r: (r["distribution"].lower(), r["library"], r["path"])):
+        # One line per distribution, library and version (a library's files: libssl and libcrypto, one per platform in
+        # a JAR); --json lists every file.
+        groups: dict[tuple, list[dict]] = {}
+        for r in rows:
+            key = (r["distribution"].lower(), r["distribution"], r["distribution_version"], r["library"], r["version"] or "", tuple(r["vulnerabilities"]), r["build_image"] or "", r["vulnerability_data"])
+            groups.setdefault(key, []).append(r)
+        for key in sorted(groups):
+            members = groups[key]
+            r = members[0]
             note = f"{len(r['vulnerabilities'])} known vulnerabilities: {', '.join(r['vulnerabilities'][:5])}{' ...' if len(r['vulnerabilities']) > 5 else ''}" if r["vulnerabilities"] \
                 else "version unknown" if r["version"] is None \
                 else f"the version {r['build_image']} packages: probably that package, whose backported fixes the version does not show; not checked" if r["build_image"] \
                 else "no vulnerability data for this library yet" if not r["vulnerability_data"] else "none known"
-            print(f"{r['distribution']} {r['distribution_version']}: {r['library']} {r['version'] or '?'} ({Path(r['path']).name}) - {note}")
+            names = sorted({Path(m["path"]).name for m in members})
+            more = len(members) - 1
+            where = names[0] if more == 0 else f"{names[0]} and {more} more file{'s' if more > 1 else ''}"
+            print(f"{r['distribution']} {r['distribution_version']}: {r['library']} {r['version'] or '?'} ({where}) - {note}")
         print(f"{len(rows)} bundled library files in {len({r['distribution'] for r in rows})} distributions; {sum(1 for r in rows if r['vulnerabilities'])} with known vulnerabilities.")
     if any(r["vulnerabilities"] for r in rows):
         return 1
