@@ -87,7 +87,7 @@ LIBRARIES: tuple[_Library, ...] = (
     _Library("libxml2", ("libxml2",)),
     _Library("libxslt", ("libxslt", "libexslt")),
     _Library("zlib", ("libz",)),
-    _Library("curl", ("libcurl",), re.compile(rb"libcurl/(\d+\.\d+\.\d+)")),
+    _Library("curl", ("libcurl",), re.compile(rb"libcurl[/ ](\d+\.\d+\.\d+)")),
     _Library("expat", ("libexpat",)),
     # Builds that number the shared library with the release (libsqlite3.so.3.53.4, pyproj's); libtool's default
     # numbering (libsqlite3.so.0.8.6) is not the release.
@@ -106,7 +106,7 @@ _BY_STEM = {stem: lib for lib in LIBRARIES for stem in lib.stems}
 
 # auditwheel: libcrypto-5d91a9a8.so.1.1 (also two hashes: libgfortran-040039e1-0352e75f.so.5.0.0);
 # delocate: libwebp.7.dylib; delvewheel: libcrypto-3-x64-5d91a9a8.dll or libwebp-7-5d91a9a8.dll.
-_ELF = re.compile(r"^(?P<stem>lib[A-Za-z0-9_+]+?)(?:-[0-9a-f]{8})*\.so(?:\.(?P<ver>\d+(?:\.\d+)*))?$")
+_ELF = re.compile(r"^(?P<stem>lib[A-Za-z0-9_+]+?)(?:-[0-9a-f]{8})*\.so(?:\.(?P<ver>\d+(?:\.\d+)*[a-z]{0,2}))?$")
 _MACHO = re.compile(r"^(?P<stem>lib[A-Za-z0-9_+]+?)(?:\.(?P<ver>\d+(?:\.\d+)*))?\.dylib$")
 _PE = re.compile(r"^(?P<stem>(?:lib)?[A-Za-z0-9_+]+?)(?:-\d+)?(?:-x64|-arm64)?(?:-[0-9a-f]{8,32})?\.dll$", re.I)
 
@@ -126,7 +126,7 @@ def library_of(filename: str) -> tuple[_Library, str | None] | None:
 
 # Libraries whose main file's shared library version maps to releases by a table (data/sonames.json, from the
 # libtool version-info at each upstream release tag: scripts/soname-tables.py): library -> its main file's stem.
-_TABLE_STEMS = {"libwebp": "libwebp", "freetype": "libfreetype"}
+_TABLE_STEMS = {"libwebp": "libwebp", "freetype": "libfreetype", "zeromq": "libzmq", "libsodium": "libsodium", "libavif": "libavif"}
 
 
 @cache

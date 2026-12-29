@@ -8,10 +8,29 @@ import subprocess
 import sys
 import urllib.request
 
-# library: (GitHub repository, tag pattern -> release, file at the tag, version-info pattern)
+def libtool(pattern):
+    """version-info current:revision:age -> the Linux shared library version (current-age).age.revision."""
+    def f(text):
+        m = re.search(pattern, text)
+        if not m:
+            return None
+        current, revision, age = (int(x) for x in m.groups())
+        return f"{current - age}.{age}.{revision}"
+    return f
+
+
+def cmake_avif(text):
+    parts = [re.search(rf"set\(LIBRARY_VERSION_{k} (\d+)\)", text) for k in ("MAJOR", "MINOR", "PATCH")]
+    return ".".join(p.group(1) for p in parts) if all(parts) else None
+
+
+# library: (GitHub repository, tag pattern -> release, file at the tag, shared library version from the file)
 TABLES = {
-    "libwebp": ("webmproject/libwebp", r"^v(\d+\.\d+\.\d+)$", "src/Makefile.am", r"libwebp_la_LDFLAGS[^\n]*-version-info (\d+):(\d+):(\d+)"),
-    "freetype": ("freetype/freetype", r"^VER-(\d+)-(\d+)-(\d+)$", "builds/unix/configure.raw", r"version_info='(\d+):(\d+):(\d+)'"),
+    "libwebp": ("webmproject/libwebp", r"^v(\d+\.\d+\.\d+)$", "src/Makefile.am", libtool(r"libwebp_la_LDFLAGS[^\n]*-version-info (\d+):(\d+):(\d+)")),
+    "freetype": ("freetype/freetype", r"^VER-(\d+)-(\d+)-(\d+)$", "builds/unix/configure.raw", libtool(r"version_info='(\d+):(\d+):(\d+)'")),
+    "zeromq": ("zeromq/libzmq", r"^v(\d+\.\d+\.\d+)$", "configure.ac", libtool(r'LTVER="(\d+):(\d+):(\d+)"')),
+    "libsodium": ("jedisct1/libsodium", r"^(\d+\.\d+\.\d+)-RELEASE$", "configure.ac", libtool(r"SODIUM_LIBRARY_VERSION=(\d+):(\d+):(\d+)")),
+    "libavif": ("AOMediaCodec/libavif", r"^v(\d+\.\d+\.\d+)$", "CMakeLists.txt", cmake_avif),
 }
 
 
@@ -21,7 +40,7 @@ def tags(repo):
 
 
 result = {}
-for lib, (repo, tag_re, path, info_re) in TABLES.items():
+for lib, (repo, tag_re, path, extract) in TABLES.items():
     table = {}
     for tag in tags(repo):
         m = re.match(tag_re, tag)
@@ -33,11 +52,9 @@ for lib, (repo, tag_re, path, info_re) in TABLES.items():
                 text = r.read().decode("utf-8", "replace")
         except Exception:  # noqa: BLE001
             continue
-        v = re.search(info_re, text)
-        if not v:
-            continue
-        current, revision, age = (int(x) for x in v.groups())
-        table.setdefault(f"{current - age}.{age}.{revision}", []).append(release)
+        so = extract(text)
+        if so is not None:
+            table.setdefault(so, []).append(release)
     result[lib] = {k: sorted(v, key=lambda x: [int(p) for p in x.split(".")]) for k, v in sorted(table.items())}
     print(lib, len(result[lib]), "shared library versions", file=sys.stderr)
 with open(sys.argv[1], "w", encoding="utf-8") as f:
