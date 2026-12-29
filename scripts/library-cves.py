@@ -117,6 +117,6 @@ if nvd_dir:
 
 data = {"built": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "cvelist": release, "sources": {**{k: f"CVE records of CNA {v[0]}" for k, v in SOURCES.items()}, **{k: f"NVD CPE configurations ({', '.join(v)})" for k, v in NVD_PRODUCTS.items() if nvd_dir}}, "libraries": out}
 with open(sys.argv[2], "w", encoding="utf-8") as f:
-    json.dump(data, f, separators=(",", ":"), sort_keys=True)
+    json.dump(data, f, indent=0, sort_keys=True)
     f.write("\n")
 print({k: len(v) for k, v in out.items()})

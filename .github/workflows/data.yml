@@ -1,0 +1,53 @@
+name: data
+
+# Rebuilds src/bundled_library_audit/data/ (library vulnerabilities from the CVE list and NVD's feeds; shared library
+# release tables from the libraries' upstream tags) and commits it when it changed. Releases are tagged by hand;
+# release.yml packs the committed data.
+on:
+  schedule:
+    - cron: "10 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+        with:
+          python-version: "3.13"
+      - name: Download the CVE list and NVD's feeds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p work/nvd
+          tag=$(gh release view --repo CVEProject/cvelistV5 --json tagName --jq .tagName)
+          echo "CVELIST_RELEASE=$tag" >> "$GITHUB_ENV"
+          gh release download "$tag" --repo CVEProject/cvelistV5 --pattern '*_all_CVEs_at_midnight.zip.zip' --dir work
+          for y in $(seq 2002 "$(date -u +%Y)"); do
+            curl -sfL --retry 3 -o "work/nvd/nvdcve-2.0-$y.json.gz" "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-$y.json.gz"
+            sleep 1
+          done
+      - name: Build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NVD_DIR=work/nvd python3 -I scripts/library-cves.py work/*_all_CVEs_at_midnight.zip.zip src/bundled_library_audit/data/vulnerabilities.json
+          python3 -I scripts/soname-tables.py src/bundled_library_audit/data/sonames.json
+      - name: Test
+        run: uv run --with pytest==9.2.0 pytest
+      - name: Commit the data if it changed
+        run: |
+          git add src/bundled_library_audit/data/vulnerabilities.json src/bundled_library_audit/data/sonames.json
+          # The build time alone is not a change.
+          if python3 -I -c 'import json, subprocess, sys; f = "src/bundled_library_audit/data/vulnerabilities.json"; old = json.loads(subprocess.run(["git", "show", "HEAD:" + f], capture_output=True, text=True).stdout or "{}"); new = json.load(open(f)); [d.pop(k, None) for d in (old, new) for k in ("built", "cvelist")]; sys.exit(0 if old == new else 1)' && git diff --cached --quiet -- src/bundled_library_audit/data/sonames.json; then echo "data unchanged"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Data: ${CVELIST_RELEASE}"
+          git push
