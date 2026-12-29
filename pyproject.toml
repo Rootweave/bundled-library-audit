@@ -29,12 +29,13 @@ bundled-library-audit = "bundled_library_audit.__main__:main"
 [project.urls]
 Homepage = "https://github.com/Rootweave/bundled-library-audit"
 Issues = "https://github.com/Rootweave/bundled-library-audit/issues"
+Changelog = "https://github.com/Rootweave/bundled-library-audit/blob/main/CHANGELOG.md"
 
 [tool.hatch.version]
 path = "src/bundled_library_audit/__init__.py"
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "tests", "README.md", "LICENSE", "pyproject.toml"]
+include = ["src", "tests", "README.md", "CHANGELOG.md", "LICENSE", "pyproject.toml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
