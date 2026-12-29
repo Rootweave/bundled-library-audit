@@ -1,0 +1,102 @@
+"""Bundled libraries in wheel files and in installed environments.
+
+A wheel's bundled libraries are its members that name a known library (auditwheel's ``PKG.libs/``, delocate's
+``.dylibs/``, delvewheel's ``PKG.libs``, or a library a project ships next to its modules). In an installed
+environment, each distribution's ``RECORD`` lists its files, so a bundled library is attributed to the
+distribution that installed it.
+"""
+
+from __future__ import annotations
+
+import csv
+import io
+import os
+import sys
+import zipfile
+from collections.abc import Iterable, Iterator
+from dataclasses import dataclass
+from pathlib import Path
+from typing import IO
+
+from .detect import Found, identify, library_of
+
+__all__ = ["Bundled", "scan_environment", "scan_wheel"]
+
+# Bundled libraries are rarely larger than this; bigger files are read only up to it (version strings sit early
+# enough in the read-only data of every library checked so far).
+MAX_READ = 64 * 1024 * 1024
+
+
+@dataclass(frozen=True)
+class Bundled:
+    """A library file bundled by a distribution."""
+
+    distribution: str
+    distribution_version: str
+    path: str
+    found: Found
+
+
+def _metadata(text: str) -> tuple[str, str]:
+    name = version = ""
+    for line in text.splitlines():
+        if not line.strip():
+            break
+        if line.startswith("Name:") and not name:
+            name = line[5:].strip()
+        elif line.startswith("Version:") and not version:
+            version = line[8:].strip()
+    return name, version
+
+
+def scan_wheel(wheel: str | os.PathLike[str] | IO[bytes]) -> list[Bundled]:
+    """The bundled libraries of a wheel file (a path or a binary file object, which may be a lazy remote file)."""
+    with zipfile.ZipFile(wheel) as z:
+        names = z.namelist()
+        meta = next((n for n in names if n.count("/") == 1 and n.endswith(".dist-info/METADATA")), None)
+        dist, version = _metadata(z.read(meta).decode("utf-8", "replace")) if meta else ("", "")
+        out = []
+        for n in names:
+            if n.endswith("/") or library_of(n) is None:
+                continue
+            with z.open(n) as f:
+                data = f.read(MAX_READ)
+            found = identify(n, data)
+            if found is not None:
+                out.append(Bundled(dist, version, n, found))
+        return out
+
+
+def _records(site: Path) -> Iterator[tuple[str, str, list[str]]]:
+    for info in sorted(site.glob("*.dist-info")):
+        try:
+            name, version = _metadata((info / "METADATA").read_text("utf-8", "replace"))
+            rows = list(csv.reader(io.StringIO((info / "RECORD").read_text("utf-8", "replace"))))
+        except OSError:
+            continue
+        yield name, version, [r[0] for r in rows if r]
+
+
+def scan_environment(paths: Iterable[str] | None = None) -> list[Bundled]:
+    """The bundled libraries of the distributions installed in ``paths`` (default: ``sys.path``'s directories)."""
+    out = []
+    seen: set[Path] = set()
+    for p in paths if paths is not None else sys.path:
+        site = Path(p or ".").resolve()
+        if site in seen or not site.is_dir():
+            continue
+        seen.add(site)
+        for name, version, files in _records(site):
+            for rel in files:
+                if library_of(rel) is None:
+                    continue
+                path = (site / rel).resolve()
+                try:
+                    with open(path, "rb") as f:
+                        data = f.read(MAX_READ)
+                except OSError:
+                    continue
+                found = identify(rel, data)
+                if found is not None:
+                    out.append(Bundled(name, version, str(path), found))
+    return out
