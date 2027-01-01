@@ -32,8 +32,13 @@ jobs:
           tag=$(gh release view --repo CVEProject/cvelistV5 --json tagName --jq .tagName)
           echo "CVELIST_RELEASE=$tag" >> "$GITHUB_ENV"
           gh release download "$tag" --repo CVEProject/cvelistV5 --pattern '*_all_CVEs_at_midnight.zip.zip' --dir work
-          for y in $(seq 2002 "$(date -u +%Y)"); do
-            curl -sfL --retry 3 -o "work/nvd/nvdcve-2.0-$y.json.gz" "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-$y.json.gz"
+          # The current year's feed can be missing (NVD publishes it some hours into 1 January): optional, the
+          # earlier years are required.
+          this_year=$(date -u +%Y)
+          for y in $(seq 2002 "$this_year"); do
+            if ! curl -sfL --retry 3 -o "work/nvd/nvdcve-2.0-$y.json.gz" "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-$y.json.gz"; then
+              if [ "$y" = "$this_year" ]; then echo "::warning::NVD feed $y not available yet"; rm -f "work/nvd/nvdcve-2.0-$y.json.gz"; else exit 1; fi
+            fi
             sleep 1
           done
       - name: Build
